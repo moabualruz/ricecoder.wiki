@@ -1,1 +1,91 @@
-Welcome to the ricecoder wiki!
+# RiceCoder Wiki
+
+Welcome to the RiceCoder Wiki! This is the central hub for documentation about RiceCoder - a terminal-first, spec-driven coding assistant.
+
+## Overview
+
+This wiki provides comprehensive documentation for RiceCoder, including getting started guides, feature documentation, configuration guides, and troubleshooting resources. Whether you're a new user, experienced developer, or contributor, you'll find everything you need to use and extend RiceCoder effectively.
+
+## Quick Navigation
+
+### Getting Started
+- [What is RiceCoder?](./What-is-RiceCoder)
+- [Installation & Setup](./Installation-Setup)
+- [Quick Start Guide](./Quick-Start)
+
+### Core Concepts
+- [Spec-Driven Development](./Spec-Driven-Development)
+- [Project Structure](./Project-Structure)
+- [Configuration](./Configuration)
+
+### Features
+- [CLI Commands](./CLI-Commands)
+- [TUI Interface](./TUI-Interface)
+- [AI Providers](./AI-Providers)
+- [Local Models (Ollama)](./Local-Models)
+- [Custom Commands](./Custom-Commands)
+- [Templates & Boilerplates](./Templates-Boilerplates)
+
+### Advanced Topics
+- [Multi-Agent Framework](./Multi-Agent-Framework)
+- [Workflows & Execution](./Workflows-Execution)
+- [Sessions & Modes](./Sessions-Modes)
+- [LSP Integration](./LSP-Integration)
+- [Hooks System](./Hooks-System)
+
+### Development
+- [Development Roadmap](./Development-Roadmap)
+- [Architecture Overview](./Architecture-Overview)
+- [Contributing Guide](./Contributing)
+- [Phase 1 Completion](./Phase-1-Completion)
+
+### Reference
+- [Glossary](./Glossary)
+- [FAQ](./FAQ)
+- [Troubleshooting](./Troubleshooting)
+
+---
+
+## Project Status
+
+**Current Phase**: Phase 1 - Alpha Foundation ✅ COMPLETE
+
+**Latest Update**: December 3, 2025
+
+All Phase 1 features have been implemented and archived. See [Phase 1 Completion](./Phase-1-Completion) for details.
+
+---
+
+## Key Resources
+
+- **Main Repository**: [ricecoder](https://github.com/your-org/ricecoder)
+- **Issue Tracker**: [GitHub Issues](https://github.com/your-org/ricecoder/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/your-org/ricecoder/discussions)
+
+---
+
+## Latest News
+
+- **Dec 3, 2025**: Phase 1 Alpha Foundation complete! All 11 core features implemented and tested.
+- **Dec 2, 2025**: Archived all Phase 1 completed specs to `.kiro/specs/ricecoder/done-specs/`
+- **Dec 1, 2025**: All 25 feature specs complete with requirements, design, and tasks
+
+---
+
+## Quick Links
+
+- [View Specs](https://github.com/your-org/ricecoder/tree/main/.kiro/specs)
+- [View Source Code](https://github.com/your-org/ricecoder/tree/main/projects/ricecoder)
+- [View Tests](https://github.com/your-org/ricecoder/tree/main/projects/ricecoder/tests)
+
+## See Also
+
+- [What is RiceCoder?](./What-is-RiceCoder.md) - Introduction to RiceCoder
+- [Quick Start Guide](./Quick-Start.md) - Get started in 5 minutes
+- [Installation & Setup](./Installation-Setup.md) - Installation instructions
+- [Development Roadmap](./Development-Roadmap.md) - Feature roadmap and timeline
+- [Contributing Guide](./Contributing.md) - How to contribute
+
+---
+
+*Last updated: December 3, 2025*
