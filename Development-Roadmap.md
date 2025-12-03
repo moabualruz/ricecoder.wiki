@@ -74,18 +74,15 @@ rice config set provider ollama
 
 **Status**: Planning and design complete
 
-### Planned Features
+### Completed Features
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| Code Generation | Spec-driven code generation | 📋 Planned |
-| Multi-Agent | Specialized agents framework | 📋 Planned |
-| Workflows | Declarative workflow execution | 📋 Planned |
-| Execution Plans | Risk scoring and validation | 📋 Planned |
-| Sessions | Multi-session persistence | 📋 Planned |
-| Modes | Code/Ask/Vibe modes | 📋 Planned |
+| Code Generation | Spec-driven code generation | ✅ Complete |
 
-### Code Generation
+**Learn more**: [Code Generation Guide](./Code-Generation.md)
+
+### Code Generation ✅
 
 Generate code directly from specifications:
 
@@ -101,10 +98,23 @@ rice gen --spec my-feature
 ```
 
 **Capabilities**:
+
 - Spec-driven generation
 - Multi-language support
 - Code validation and linting
 - Preview and approval workflow
+- Conflict detection and resolution
+- Rollback support
+
+### Planned Features
+
+| Feature | Description | Status |
+|---------|-------------|--------|
+| Multi-Agent | Specialized agents framework | 📋 Planned |
+| Workflows | Declarative workflow execution | 📋 Planned |
+| Execution Plans | Risk scoring and validation | 📋 Planned |
+| Sessions | Multi-session persistence | 📋 Planned |
+| Modes | Code/Ask/Vibe modes | 📋 Planned |
 
 ### Multi-Agent Framework
 
@@ -335,7 +345,8 @@ MVP Release: End of Week 16
 - [x] Files can be read/written safely
 
 ### Phase 2 🚀
-- [ ] Code generation from specs works
+
+- [x] Code generation from specs works
 - [ ] Multi-agent framework operational
 - [ ] Sessions persist across restarts
 - [ ] Modes (code/ask/vibe) switchable
@@ -392,7 +403,8 @@ See [Contributing Guide](./Contributing) for details.
 - ✅ Local model support
 
 ### Beta Release (End of Phase 2)
-- [ ] Code generation working
+
+- [x] Code generation working
 - [ ] Multi-agent framework
 - [ ] Workflow execution
 - [ ] Session persistence

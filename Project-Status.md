@@ -71,17 +71,17 @@ rice gen --spec my-feature
 
 ---
 
-## Phase 2: Beta Enhanced Features 🚀 STARTING
+## Phase 2: Beta Enhanced Features 🚀 IN PROGRESS
 
 **Duration**: Weeks 7-12
 
-**Status**: Design complete, implementation starting
+**Status**: Code Generation complete, other features in progress
 
 ### Planned Features
 
 | # | Feature | Description | Status |
 |---|---------|-------------|--------|
-| 1 | Code Generation | Spec-driven code generation | 📋 Planned |
+| 1 | Code Generation | Spec-driven code generation | ✅ Complete |
 | 2 | Multi-Agent | Specialized agents framework | 📋 Planned |
 | 3 | Workflows | Declarative workflow execution | 📋 Planned |
 | 4 | Execution Plans | Risk scoring and validation | 📋 Planned |
@@ -234,6 +234,7 @@ Memory Usage: 5-50MB
 
 ### Planned Documentation
 
+- ✅ [Code Generation Guide](./Code-Generation.md)
 - 📋 Custom Commands Guide
 - 📋 Templates & Boilerplates Guide
 - 📋 Multi-Agent Framework Guide
@@ -288,9 +289,9 @@ Memory Usage: 5-50MB
 - [x] 82% code coverage
 - [x] Zero clippy warnings
 
-### Phase 2 🚀 STARTING
+### Phase 2 🚀 IN PROGRESS
 
-- [ ] Code generation from specs works
+- [x] Code generation from specs works
 - [ ] Multi-agent framework operational
 - [ ] Sessions persist across restarts
 - [ ] Modes (code/ask/vibe) switchable

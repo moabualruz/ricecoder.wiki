@@ -21,6 +21,7 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 ### Features
 - [CLI Commands](./CLI-Commands)
 - [TUI Interface](./TUI-Interface)
+- [Code Generation](./Code-Generation)
 - [AI Providers](./AI-Providers)
 - [Local Models (Ollama)](./Local-Models)
 - [Custom Commands](./Custom-Commands)
@@ -48,11 +49,11 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 
 ## Project Status
 
-**Current Phase**: Phase 1 - Alpha Foundation ✅ COMPLETE
+**Current Phase**: Phase 2 - Beta Enhanced Features 🚀 IN PROGRESS
 
 **Latest Update**: December 3, 2025
 
-All Phase 1 features have been implemented and archived. See [Phase 1 Completion](./Phase-1-Completion) for details.
+Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implemented. See [Phase 1 Completion](./Phase-1-Completion) for Phase 1 details and [Development Roadmap](./Development-Roadmap) for Phase 2 progress.
 
 ---
 
@@ -66,6 +67,7 @@ All Phase 1 features have been implemented and archived. See [Phase 1 Completion
 
 ## Latest News
 
+- **Dec 3, 2025**: Code Generation feature complete! ✅ See [Code Generation Guide](./Code-Generation.md) for details.
 - **Dec 3, 2025**: Phase 1 Alpha Foundation complete! All 11 core features implemented and tested.
 - **Dec 2, 2025**: Archived all Phase 1 completed specs to `.kiro/specs/ricecoder/done-specs/`
 - **Dec 1, 2025**: All 25 feature specs complete with requirements, design, and tasks
