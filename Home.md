@@ -35,7 +35,10 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 - [Modes](./Modes.md) ✅
 
 ### Phase 3+ Features (Advanced)
-- [LSP Integration](./LSP-Integration)
+- [LSP Integration](./LSP-Integration) ✅
+  - [LSP Configuration Guide](./LSP-Configuration)
+  - [LSP Architecture](./LSP-Architecture)
+  - [LSP Language Support](./LSP-Language-Support)
 - [Hooks System](./Hooks-System)
 
 ### Development
