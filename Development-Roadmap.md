@@ -106,17 +106,31 @@ rice gen --spec my-feature
 - Conflict detection and resolution
 - Rollback support
 
+### Completed Features (continued)
+
+| Feature | Description | Status |
+|---------|-------------|--------|
+| Multi-Agent | Specialized agents framework | ✅ Complete |
+
+**Learn more**: [Multi-Agent Framework Guide](./Multi-Agent-Framework.md)
+
+### Completed Features (continued)
+
+| Feature | Description | Status |
+|---------|-------------|--------|
+| Workflows | Declarative workflow execution | ✅ Complete |
+
+**Learn more**: [Workflows & Execution Guide](./Workflows-Execution.md)
+
 ### Planned Features
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| Multi-Agent | Specialized agents framework | 📋 Planned |
-| Workflows | Declarative workflow execution | 📋 Planned |
 | Execution Plans | Risk scoring and validation | 📋 Planned |
 | Sessions | Multi-session persistence | 📋 Planned |
 | Modes | Code/Ask/Vibe modes | 📋 Planned |
 
-### Multi-Agent Framework
+### Multi-Agent Framework ✅
 
 Specialized agents for different tasks:
 
@@ -132,34 +146,52 @@ rice doc --generate
 ```
 
 **Agents**:
-- Code Review Agent
-- Test Generation Agent
-- Documentation Agent
-- Refactoring Agent
+- Code Review Agent (MVP)
+- Test Generation Agent (Phase 2)
+- Documentation Agent (Phase 2)
+- Refactoring Agent (Phase 2)
 
-### Workflows & Execution
+**Capabilities**:
+- Parallel and sequential agent execution
+- Agent isolation and error handling
+- Result aggregation and conflict resolution
+- Configurable agent behavior
+- Comprehensive logging and metrics
+
+### Workflows & Execution ✅
 
 Define and execute complex workflows:
 
 ```yaml
 # workflow.yaml
-name: Build Feature
+id: code-review-workflow
+name: Code Review Workflow
 steps:
-  - name: Generate Code
-    agent: generation
-  - name: Run Tests
-    agent: test
-  - name: Review Code
-    agent: review
-  - name: Generate Docs
-    agent: documentation
+  - id: analyze
+    name: Analyze Code
+    type: agent
+    agent: code-review
+  - id: approval
+    name: Review Approval
+    type: approval
+    dependencies: [analyze]
+  - id: apply-fixes
+    name: Apply Fixes
+    type: agent
+    agent: refactor
+    dependencies: [approval]
 ```
 
 **Capabilities**:
-- Declarative workflow definition
-- Sequential and parallel execution
-- Conditional branching
+- Declarative workflow definition (YAML)
+- Sequential, parallel, and conditional execution
 - State management and persistence
+- Pause/resume functionality
+- Error handling with retry and rollback
+- Approval gates for critical operations
+- Risk scoring and safety constraints
+- Real-time progress tracking
+- Complete activity logging
 
 ### Sessions & Modes
 
@@ -347,7 +379,7 @@ MVP Release: End of Week 16
 ### Phase 2 🚀
 
 - [x] Code generation from specs works
-- [ ] Multi-agent framework operational
+- [x] Multi-agent framework operational
 - [ ] Sessions persist across restarts
 - [ ] Modes (code/ask/vibe) switchable
 

@@ -28,8 +28,8 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 - [Templates & Boilerplates](./Templates-Boilerplates)
 
 ### Advanced Topics
-- [Multi-Agent Framework](./Multi-Agent-Framework)
-- [Workflows & Execution](./Workflows-Execution)
+- [Multi-Agent Framework](./Multi-Agent-Framework.md)
+- [Workflows & Execution](./Workflows-Execution.md)
 - [Sessions & Modes](./Sessions-Modes)
 - [LSP Integration](./LSP-Integration)
 - [Hooks System](./Hooks-System)
@@ -67,6 +67,8 @@ Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implement
 
 ## Latest News
 
+- **Dec 4, 2025**: Workflows & Execution feature complete! ✅ See [Workflows & Execution Guide](./Workflows-Execution.md) for details.
+- **Dec 3, 2025**: Multi-Agent Framework complete! ✅ See [Multi-Agent Framework Guide](./Multi-Agent-Framework.md) for details.
 - **Dec 3, 2025**: Code Generation feature complete! ✅ See [Code Generation Guide](./Code-Generation.md) for details.
 - **Dec 3, 2025**: Phase 1 Alpha Foundation complete! All 11 core features implemented and tested.
 - **Dec 2, 2025**: Archived all Phase 1 completed specs to `.kiro/specs/ricecoder/done-specs/`
