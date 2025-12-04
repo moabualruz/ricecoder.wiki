@@ -138,11 +138,13 @@ rice gen --spec my-feature
 
 **Learn more**: [Sessions Guide](./Sessions.md)
 
-### Planned Features
+### Completed Features (continued)
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| Modes | Code/Ask/Vibe modes | 📋 Planned |
+| Modes | Code/Ask/Vibe modes with Think More | ✅ Complete |
+
+**Learn more**: [Modes Guide](./Modes.md)
 
 ### Multi-Agent Framework ✅
 
@@ -424,7 +426,7 @@ MVP Release: End of Week 16
 - [x] Multi-agent framework operational
 - [x] Execution plans with risk scoring
 - [x] Sessions persist across restarts
-- [ ] Modes (code/ask/vibe) switchable
+- [x] Modes (code/ask/vibe) switchable with Think More
 
 ### Phase 3 📋
 - [ ] LSP provides semantic understanding

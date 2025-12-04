@@ -32,6 +32,7 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 - [Multi-Agent Framework](./Multi-Agent-Framework.md) ✅
 - [Workflows & Execution](./Workflows-Execution.md) ✅
 - [Sessions](./Sessions.md) ✅
+- [Modes](./Modes.md) ✅
 
 ### Phase 3+ Features (Advanced)
 - [LSP Integration](./LSP-Integration)
@@ -71,6 +72,7 @@ Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implement
 
 ## Latest News
 
+- **Dec 4, 2025**: Modes feature complete! ✅ See [Modes Guide](./Modes.md) for details.
 - **Dec 4, 2025**: Sessions feature complete! ✅ See [Sessions Guide](./Sessions.md) for details.
 - **Dec 4, 2025**: Execution Plans feature complete! ✅ See [Execution Plans Guide](./Execution-Plans.md) for details.
 - **Dec 4, 2025**: Workflows & Execution feature complete! ✅ See [Workflows & Execution Guide](./Workflows-Execution.md) for details.
