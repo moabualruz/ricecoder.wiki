@@ -2,7 +2,7 @@
 
 **Current Status**: Phase 1 Complete ✅ | Phase 2 Starting 🚀
 
-**Last Updated**: December 3, 2025
+**Last Updated**: December 4, 2025
 
 ---
 
@@ -130,11 +130,18 @@ rice gen --spec my-feature
 
 **Learn more**: [Execution Plans Guide](./Execution-Plans.md)
 
+### Completed Features (continued)
+
+| Feature | Description | Status |
+|---------|-------------|--------|
+| Sessions | Multi-session persistence | ✅ Complete |
+
+**Learn more**: [Sessions Guide](./Sessions.md)
+
 ### Planned Features
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| Sessions | Multi-session persistence | 📋 Planned |
 | Modes | Code/Ask/Vibe modes | 📋 Planned |
 
 ### Multi-Agent Framework ✅
@@ -416,7 +423,7 @@ MVP Release: End of Week 16
 - [x] Code generation from specs works
 - [x] Multi-agent framework operational
 - [x] Execution plans with risk scoring
-- [ ] Sessions persist across restarts
+- [x] Sessions persist across restarts
 - [ ] Modes (code/ask/vibe) switchable
 
 ### Phase 3 📋
@@ -476,7 +483,7 @@ See [Contributing Guide](./Contributing) for details.
 - [x] Multi-agent framework
 - [x] Workflow execution
 - [x] Execution plans with risk scoring
-- [ ] Session persistence
+- [x] Session persistence
 
 ### MVP Release (End of Phase 3)
 - [ ] LSP integration
@@ -509,4 +516,4 @@ Have ideas or feedback? Join the discussion:
 
 ---
 
-*Last updated: December 3, 2025*
+*Last updated: December 4, 2025*

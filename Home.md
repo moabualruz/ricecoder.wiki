@@ -31,7 +31,7 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 - [Execution Plans](./Execution-Plans) ✅
 - [Multi-Agent Framework](./Multi-Agent-Framework.md) ✅
 - [Workflows & Execution](./Workflows-Execution.md) ✅
-- [Sessions & Modes](./Sessions-Modes)
+- [Sessions](./Sessions.md) ✅
 
 ### Phase 3+ Features (Advanced)
 - [LSP Integration](./LSP-Integration)
@@ -65,11 +65,13 @@ Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implement
 - **Main Repository**: [ricecoder](https://github.com/moabualruz/ricecoder)
 - **Issue Tracker**: [GitHub Issues](https://github.com/moabualruz/ricecoder/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/moabualruz/ricecoder/discussions)
+- **Community Discord**: [Join our Discord server](https://discord.gg/DeAkCdYHhR)
 
 ---
 
 ## Latest News
 
+- **Dec 4, 2025**: Sessions feature complete! ✅ See [Sessions Guide](./Sessions.md) for details.
 - **Dec 4, 2025**: Execution Plans feature complete! ✅ See [Execution Plans Guide](./Execution-Plans.md) for details.
 - **Dec 4, 2025**: Workflows & Execution feature complete! ✅ See [Workflows & Execution Guide](./Workflows-Execution.md) for details.
 - **Dec 3, 2025**: Multi-Agent Framework complete! ✅ See [Multi-Agent Framework Guide](./Multi-Agent-Framework.md) for details.

@@ -19,16 +19,17 @@ RiceCoder Phase 1 (Alpha Foundation) is complete. All 11 core features have been
 | Metric | Value |
 |--------|-------|
 | **Phase 1 Completion** | 11/11 features (100%) ✅ |
-| **Phase 2 Completion** | 4/6 features (67%) 🚀 |
-| **Tests Written** | 695+ tests |
-| **Code Coverage** | 84% |
+| **Phase 2 Completion** | 5/6 features (83%) 🚀 |
+| **Tests Written** | 750+ tests |
+| **Code Coverage** | 85% |
 | **Clippy Warnings** | 0 |
 | **Documentation** | 100% of public APIs |
-| **Crates Created** | 14 independent crates |
+| **Crates Created** | 15 independent crates |
 | **Agent Framework** | 1 orchestrator, 1 MVP agent (CodeReview) ✅ |
-| **Property Tests** | 22 correctness properties validated |
+| **Property Tests** | 37 correctness properties validated |
 | **Workflows** | Declarative execution with state management ✅ |
 | **Execution Plans** | Risk scoring, approval gates, test integration ✅ |
+| **Sessions** | Multi-session persistence and sharing ✅ |
 
 ---
 
@@ -90,12 +91,12 @@ rice gen --spec my-feature
 | 2 | Multi-Agent | Specialized agents framework | ✅ Complete | 75+ | 82% |
 | 3 | Workflows | Declarative workflow execution with state management, approval gates, error handling, and risk scoring | ✅ Complete | 120+ | 86% |
 | 4 | Execution Plans | Risk scoring, approval gates, test integration, pause/resume, and rollback | ✅ Complete | 95+ | 84% |
+| 5 | Sessions | Multi-session persistence, sharing, and background agents | ✅ Complete | 55+ | 85% |
 
 ### Planned Features
 
 | # | Feature | Description | Status |
 |---|---------|-------------|--------|
-| 5 | Sessions | Multi-session persistence | 📋 Planned |
 | 6 | Modes | Code/Ask/Vibe modes | 📋 Planned |
 
 ### Timeline
@@ -159,12 +160,12 @@ rice gen --spec my-feature
 ### Code Metrics
 
 ```text
-Total Lines of Code: 68,000+
-Total Tests: 695+
-Test Coverage: 84%
+Total Lines of Code: 72,000+
+Total Tests: 750+
+Test Coverage: 85%
 Clippy Warnings: 0
 Documentation: 100%
-Property Tests: 22 (Agent Isolation, Finding Consistency, Parallel Execution Safety, Result Aggregation, Workflow Parsing Round Trip, Conditional Branching, Error Action Execution, Approval Gate Enforcement, Parameter Substitution, Workflow Validation, State Persistence, Pause and Resume, Error Capture, Workflow Recovery, Status Reporting, Activity Logging, Risk Assessment, Risk Score Consistency, Rollback Completeness, Test Validation, Execution Mode Isolation, Path Resolution Consistency)
+Property Tests: 37 (Agent Isolation, Finding Consistency, Parallel Execution Safety, Result Aggregation, Workflow Parsing Round Trip, Conditional Branching, Error Action Execution, Approval Gate Enforcement, Parameter Substitution, Workflow Validation, State Persistence, Pause and Resume, Error Capture, Workflow Recovery, Status Reporting, Activity Logging, Risk Assessment, Risk Score Consistency, Rollback Completeness, Test Validation, Execution Mode Isolation, Path Resolution Consistency, Session Persistence Round-Trip, History Ordering, Context Isolation, Session Limit Enforcement, Message Routing Correctness, Session List Completeness, Share Link Uniqueness, Shared Session Import Round-Trip, Share Privacy Settings Enforcement, Share Link Expiration, Background Agent Async Execution, Background Agent Status Display, Background Agent Completion Notification, Background Agent State Transitions, Background Agent Isolation)
 ```
 
 ### Performance
@@ -222,6 +223,7 @@ Memory Usage: 5-50MB
 - ricecoder-agents
 - ricecoder-workflows
 - ricecoder-execution
+- ricecoder-sessions
 
 ---
 
@@ -253,12 +255,13 @@ Memory Usage: 5-50MB
 - ✅ [Multi-Agent Framework Guide](./Multi-Agent-Framework.md)
 - ✅ [Workflows & Execution Guide](./Workflows-Execution.md) - Declarative workflows with state management, approval gates, error handling, and risk scoring
 - ✅ [Execution Plans Guide](./Execution-Plans.md) - Risk scoring, approval gates, test integration, pause/resume, and rollback
+- ✅ [Sessions Guide](./Sessions.md) - Multi-session persistence, sharing, and background agents
 
 ### Planned Documentation
 
 - 📋 Custom Commands Guide
 - 📋 Templates & Boilerplates Guide
-- 📋 Sessions & Modes Guide
+- 📋 Modes Guide
 - 📋 LSP Integration Guide
 - 📋 Hooks System Guide
 
@@ -314,10 +317,12 @@ Memory Usage: 5-50MB
 - [x] Multi-agent framework operational
 - [x] Workflows with state management, approval gates, and risk scoring
 - [x] Execution plans with risk scoring, approval gates, and test integration
-- [ ] Sessions persist across restarts
+- [x] Sessions persist across restarts with multi-session support
+- [x] Session sharing with privacy settings and expiration
+- [x] Background agent execution and monitoring
 - [ ] Modes (code/ask/vibe) switchable
-- [x] 695+ tests passing
-- [x] 84% code coverage
+- [x] 750+ tests passing
+- [x] 85% code coverage
 
 ### Phase 3 📋 PLANNED
 
@@ -381,4 +386,4 @@ Have ideas or feedback? Join the discussion:
 
 ---
 
-*Last updated: December 4, 2025*
+*Last updated: December 4, 2025 - Sessions feature completed*
