@@ -39,6 +39,9 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
   - [LSP Configuration Guide](./LSP-Configuration)
   - [LSP Architecture](./LSP-Architecture)
   - [LSP Language Support](./LSP-Language-Support)
+- [Code Completion](./Code-Completion) ✅
+  - [Completion Configuration Guide](./Completion-Configuration)
+  - [Completion Architecture](./Completion-Architecture)
 - [Hooks System](./Hooks-System)
 
 ### Development
@@ -75,6 +78,7 @@ Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implement
 
 ## Latest News
 
+- **Dec 4, 2025**: Code Completion feature complete! ✅ See [Code Completion Guide](./Code-Completion.md) for details.
 - **Dec 4, 2025**: Modes feature complete! ✅ See [Modes Guide](./Modes.md) for details.
 - **Dec 4, 2025**: Sessions feature complete! ✅ See [Sessions Guide](./Sessions.md) for details.
 - **Dec 4, 2025**: Execution Plans feature complete! ✅ See [Execution Plans Guide](./Execution-Plans.md) for details.
