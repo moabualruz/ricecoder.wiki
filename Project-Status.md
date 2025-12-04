@@ -288,9 +288,9 @@ Memory Usage: 5-50MB
 
 ## Key Resources
 
-- **GitHub Repository**: [ricecoder](https://github.com/your-org/ricecoder)
-- **Issue Tracker**: [GitHub Issues](https://github.com/your-org/ricecoder/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/ricecoder/discussions)
+- **GitHub Repository**: [ricecoder](https://github.com/moabualruz/ricecoder)
+- **Issue Tracker**: [GitHub Issues](https://github.com/moabualruz/ricecoder/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/moabualruz/ricecoder/discussions)
 - **Wiki**: [RiceCoder Wiki](./Home.md)
 
 ---
@@ -352,8 +352,8 @@ Memory Usage: 5-50MB
 
 Have ideas or feedback? Join the discussion:
 
-- **GitHub Issues**: [Report bugs or request features](https://github.com/your-org/ricecoder/issues)
-- **GitHub Discussions**: [General discussion](https://github.com/your-org/ricecoder/discussions)
+- **GitHub Issues**: [Report bugs or request features](https://github.com/moabualruz/ricecoder/issues)
+- **GitHub Discussions**: [General discussion](https://github.com/moabualruz/ricecoder/discussions)
 - **Discord**: [Community chat](https://discord.gg/your-invite)
 
 ---

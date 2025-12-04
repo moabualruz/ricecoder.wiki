@@ -62,9 +62,9 @@ Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implement
 
 ## Key Resources
 
-- **Main Repository**: [ricecoder](https://github.com/your-org/ricecoder)
-- **Issue Tracker**: [GitHub Issues](https://github.com/your-org/ricecoder/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/ricecoder/discussions)
+- **Main Repository**: [ricecoder](https://github.com/moabualruz/ricecoder)
+- **Issue Tracker**: [GitHub Issues](https://github.com/moabualruz/ricecoder/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/moabualruz/ricecoder/discussions)
 
 ---
 
@@ -82,9 +82,9 @@ Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implement
 
 ## Quick Links
 
-- [View Specs](https://github.com/your-org/ricecoder/tree/main/.kiro/specs)
-- [View Source Code](https://github.com/your-org/ricecoder/tree/main/projects/ricecoder)
-- [View Tests](https://github.com/your-org/ricecoder/tree/main/projects/ricecoder/tests)
+- [View Specs](https://github.com/moabualruz/ricecoder/tree/main/.kiro/specs)
+- [View Source Code](https://github.com/moabualruz/ricecoder/tree/main/projects/ricecoder)
+- [View Tests](https://github.com/moabualruz/ricecoder/tree/main/projects/ricecoder/tests)
 
 ## See Also
 

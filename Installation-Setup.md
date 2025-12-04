@@ -19,7 +19,7 @@ This guide walks you through installing RiceCoder on your system and configuring
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/ricecoder.git
+git clone https://github.com/moabualruz/ricecoder.git
 cd ricecoder
 
 # Build and install
@@ -322,8 +322,8 @@ rm -rf .agent/
 ## Getting Help
 
 - **Documentation**: [RiceCoder Wiki](./Home)
-- **Issues**: [GitHub Issues](https://github.com/your-org/ricecoder/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/ricecoder/discussions)
+- **Issues**: [GitHub Issues](https://github.com/moabualruz/ricecoder/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/moabualruz/ricecoder/discussions)
 
 ## See Also
 

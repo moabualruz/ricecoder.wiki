@@ -266,11 +266,11 @@
 
 - **File**: Contributing.md
   - **Text**: Ask a question
-  - **URL**: https://github.com/your-org/ricecoder/issues
+  - **URL**: https://github.com/moabualruz/ricecoder/issues
 
 - **File**: Contributing.md
   - **Text**: General discussion
-  - **URL**: https://github.com/your-org/ricecoder/discussions
+  - **URL**: https://github.com/moabualruz/ricecoder/discussions
 
 - **File**: Contributing.md
   - **Text**: Community chat
@@ -278,11 +278,11 @@
 
 - **File**: Development-Roadmap.md
   - **Text**: Report bugs or request features
-  - **URL**: https://github.com/your-org/ricecoder/issues
+  - **URL**: https://github.com/moabualruz/ricecoder/issues
 
 - **File**: Development-Roadmap.md
   - **Text**: General discussion
-  - **URL**: https://github.com/your-org/ricecoder/discussions
+  - **URL**: https://github.com/moabualruz/ricecoder/discussions
 
 - **File**: Development-Roadmap.md
   - **Text**: Community chat
@@ -290,47 +290,47 @@
 
 - **File**: FAQ.md
   - **Text**: GitHub Discussions
-  - **URL**: https://github.com/your-org/ricecoder/discussions
+  - **URL**: https://github.com/moabualruz/ricecoder/discussions
 
 - **File**: FAQ.md
   - **Text**: Report bugs
-  - **URL**: https://github.com/your-org/ricecoder/issues
+  - **URL**: https://github.com/moabualruz/ricecoder/issues
 
 - **File**: FAQ.md
   - **Text**: Ask questions
-  - **URL**: https://github.com/your-org/ricecoder/discussions
+  - **URL**: https://github.com/moabualruz/ricecoder/discussions
 
 - **File**: Home.md
   - **Text**: ricecoder
-  - **URL**: https://github.com/your-org/ricecoder
+  - **URL**: https://github.com/moabualruz/ricecoder
 
 - **File**: Home.md
   - **Text**: GitHub Issues
-  - **URL**: https://github.com/your-org/ricecoder/issues
+  - **URL**: https://github.com/moabualruz/ricecoder/issues
 
 - **File**: Home.md
   - **Text**: GitHub Discussions
-  - **URL**: https://github.com/your-org/ricecoder/discussions
+  - **URL**: https://github.com/moabualruz/ricecoder/discussions
 
 - **File**: Home.md
   - **Text**: View Specs
-  - **URL**: https://github.com/your-org/ricecoder/tree/main/.kiro/specs
+  - **URL**: https://github.com/moabualruz/ricecoder/tree/main/.kiro/specs
 
 - **File**: Home.md
   - **Text**: View Source Code
-  - **URL**: https://github.com/your-org/ricecoder/tree/main/projects/ricecoder
+  - **URL**: https://github.com/moabualruz/ricecoder/tree/main/projects/ricecoder
 
 - **File**: Home.md
   - **Text**: View Tests
-  - **URL**: https://github.com/your-org/ricecoder/tree/main/projects/ricecoder/tests
+  - **URL**: https://github.com/moabualruz/ricecoder/tree/main/projects/ricecoder/tests
 
 - **File**: Installation-Setup.md
   - **Text**: GitHub Issues
-  - **URL**: https://github.com/your-org/ricecoder/issues
+  - **URL**: https://github.com/moabualruz/ricecoder/issues
 
 - **File**: Installation-Setup.md
   - **Text**: GitHub Discussions
-  - **URL**: https://github.com/your-org/ricecoder/discussions
+  - **URL**: https://github.com/moabualruz/ricecoder/discussions
 
 - **File**: Local-Models.md
   - **Text**: Ollama Official Site
@@ -338,23 +338,23 @@
 
 - **File**: Project-Status.md
   - **Text**: ricecoder
-  - **URL**: https://github.com/your-org/ricecoder
+  - **URL**: https://github.com/moabualruz/ricecoder
 
 - **File**: Project-Status.md
   - **Text**: GitHub Issues
-  - **URL**: https://github.com/your-org/ricecoder/issues
+  - **URL**: https://github.com/moabualruz/ricecoder/issues
 
 - **File**: Project-Status.md
   - **Text**: GitHub Discussions
-  - **URL**: https://github.com/your-org/ricecoder/discussions
+  - **URL**: https://github.com/moabualruz/ricecoder/discussions
 
 - **File**: Project-Status.md
   - **Text**: Report bugs or request features
-  - **URL**: https://github.com/your-org/ricecoder/issues
+  - **URL**: https://github.com/moabualruz/ricecoder/issues
 
 - **File**: Project-Status.md
   - **Text**: General discussion
-  - **URL**: https://github.com/your-org/ricecoder/discussions
+  - **URL**: https://github.com/moabualruz/ricecoder/discussions
 
 - **File**: Project-Status.md
   - **Text**: Community chat
@@ -362,19 +362,19 @@
 
 - **File**: Quick-Start.md
   - **Text**: GitHub Issues
-  - **URL**: https://github.com/your-org/ricecoder/issues
+  - **URL**: https://github.com/moabualruz/ricecoder/issues
 
 - **File**: Quick-Start.md
   - **Text**: GitHub Discussions
-  - **URL**: https://github.com/your-org/ricecoder/discussions
+  - **URL**: https://github.com/moabualruz/ricecoder/discussions
 
 - **File**: Troubleshooting.md
   - **Text**: GitHub Issues
-  - **URL**: https://github.com/your-org/ricecoder/issues
+  - **URL**: https://github.com/moabualruz/ricecoder/issues
 
 - **File**: Troubleshooting.md
   - **Text**: GitHub Discussions
-  - **URL**: https://github.com/your-org/ricecoder/discussions
+  - **URL**: https://github.com/moabualruz/ricecoder/discussions
 
 - **File**: Troubleshooting.md
   - **Text**: Discord

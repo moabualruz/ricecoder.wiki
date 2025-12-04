@@ -8,7 +8,7 @@
 
 ## Overview
 
-This page answers common questions about RiceCoder. If you don't find your answer here, check the [Troubleshooting Guide](./Troubleshooting.md) or visit our [GitHub Discussions](https://github.com/your-org/ricecoder/discussions).
+This page answers common questions about RiceCoder. If you don't find your answer here, check the [Troubleshooting Guide](./Troubleshooting.md) or visit our [GitHub Discussions](https://github.com/moabualruz/ricecoder/discussions).
 
 ---
 
@@ -20,7 +20,7 @@ This page answers common questions about RiceCoder. If you don't find your answe
 
 ```bash
 # From source
-git clone https://github.com/your-org/ricecoder.git
+git clone https://github.com/moabualruz/ricecoder.git
 cd ricecoder
 cargo install --path projects/ricecoder
 
@@ -579,14 +579,14 @@ See [Architecture Overview](./Architecture-Overview.md) for extension details.
 - **Documentation**: [RiceCoder Wiki](./Home.md)
 - **Quick Start**: [Quick Start Guide](./Quick-Start.md)
 - **Troubleshooting**: [Troubleshooting Guide](./Troubleshooting.md)
-- **GitHub Issues**: [Report bugs](https://github.com/your-org/ricecoder/issues)
-- **GitHub Discussions**: [Ask questions](https://github.com/your-org/ricecoder/discussions)
+- **GitHub Issues**: [Report bugs](https://github.com/moabualruz/ricecoder/issues)
+- **GitHub Discussions**: [Ask questions](https://github.com/moabualruz/ricecoder/discussions)
 
 ### Q: How do I report a bug?
 
 **A:** Report bugs on GitHub:
 
-1. Visit https://github.com/your-org/ricecoder/issues
+1. Visit https://github.com/moabualruz/ricecoder/issues
 2. Click "New Issue"
 3. Describe the bug with:
    - Steps to reproduce
@@ -598,7 +598,7 @@ See [Architecture Overview](./Architecture-Overview.md) for extension details.
 
 **A:** Request features on GitHub:
 
-1. Visit https://github.com/your-org/ricecoder/discussions
+1. Visit https://github.com/moabualruz/ricecoder/discussions
 2. Click "New Discussion"
 3. Describe the feature with:
    - Use case

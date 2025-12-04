@@ -583,9 +583,9 @@ This guide helps you resolve common issues with RiceCoder. Issues are organized 
 
 ### Getting Support
 
-**GitHub Issues**: Report bugs and request features on [GitHub Issues](https://github.com/your-org/ricecoder/issues)
+**GitHub Issues**: Report bugs and request features on [GitHub Issues](https://github.com/moabualruz/ricecoder/issues)
 
-**GitHub Discussions**: Ask questions and discuss RiceCoder on [GitHub Discussions](https://github.com/your-org/ricecoder/discussions)
+**GitHub Discussions**: Ask questions and discuss RiceCoder on [GitHub Discussions](https://github.com/moabualruz/ricecoder/discussions)
 
 **Community Chat**: Join our community on [Discord](https://discord.gg/your-invite-code) (if available)
 
