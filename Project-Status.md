@@ -19,15 +19,16 @@ RiceCoder Phase 1 (Alpha Foundation) is complete. All 11 core features have been
 | Metric | Value |
 |--------|-------|
 | **Phase 1 Completion** | 11/11 features (100%) ✅ |
-| **Phase 2 Completion** | 3/6 features (50%) 🚀 |
-| **Tests Written** | 600+ tests |
+| **Phase 2 Completion** | 4/6 features (67%) 🚀 |
+| **Tests Written** | 695+ tests |
 | **Code Coverage** | 84% |
 | **Clippy Warnings** | 0 |
 | **Documentation** | 100% of public APIs |
-| **Crates Created** | 13 independent crates |
+| **Crates Created** | 14 independent crates |
 | **Agent Framework** | 1 orchestrator, 1 MVP agent (CodeReview) ✅ |
-| **Property Tests** | 17 correctness properties validated |
+| **Property Tests** | 22 correctness properties validated |
 | **Workflows** | Declarative execution with state management ✅ |
+| **Execution Plans** | Risk scoring, approval gates, test integration ✅ |
 
 ---
 
@@ -79,7 +80,7 @@ rice gen --spec my-feature
 
 **Duration**: Weeks 7-12
 
-**Status**: Code Generation, Multi-Agent Framework, and Workflows complete (50% of Phase 2)
+**Status**: Code Generation, Multi-Agent Framework, Workflows, and Execution Plans complete (67% of Phase 2)
 
 ### Completed Features
 
@@ -88,12 +89,12 @@ rice gen --spec my-feature
 | 1 | Code Generation | Spec-driven code generation | ✅ Complete | 80+ | 85% |
 | 2 | Multi-Agent | Specialized agents framework | ✅ Complete | 75+ | 82% |
 | 3 | Workflows | Declarative workflow execution with state management, approval gates, error handling, and risk scoring | ✅ Complete | 120+ | 86% |
+| 4 | Execution Plans | Risk scoring, approval gates, test integration, pause/resume, and rollback | ✅ Complete | 95+ | 84% |
 
 ### Planned Features
 
 | # | Feature | Description | Status |
 |---|---------|-------------|--------|
-| 4 | Execution Plans | Risk scoring and validation | 📋 Planned |
 | 5 | Sessions | Multi-session persistence | 📋 Planned |
 | 6 | Modes | Code/Ask/Vibe modes | 📋 Planned |
 
@@ -158,12 +159,12 @@ rice gen --spec my-feature
 ### Code Metrics
 
 ```text
-Total Lines of Code: 62,000+
-Total Tests: 600+
+Total Lines of Code: 68,000+
+Total Tests: 695+
 Test Coverage: 84%
 Clippy Warnings: 0
 Documentation: 100%
-Property Tests: 17 (Agent Isolation, Finding Consistency, Parallel Execution Safety, Result Aggregation, Workflow Parsing Round Trip, Conditional Branching, Error Action Execution, Approval Gate Enforcement, Parameter Substitution, Workflow Validation, State Persistence, Pause and Resume, Error Capture, Workflow Recovery, Status Reporting, Activity Logging, Risk Assessment)
+Property Tests: 22 (Agent Isolation, Finding Consistency, Parallel Execution Safety, Result Aggregation, Workflow Parsing Round Trip, Conditional Branching, Error Action Execution, Approval Gate Enforcement, Parameter Substitution, Workflow Validation, State Persistence, Pause and Resume, Error Capture, Workflow Recovery, Status Reporting, Activity Logging, Risk Assessment, Risk Score Consistency, Rollback Completeness, Test Validation, Execution Mode Isolation, Path Resolution Consistency)
 ```
 
 ### Performance
@@ -219,6 +220,8 @@ Memory Usage: 5-50MB
 - ricecoder-templates
 - ricecoder-research
 - ricecoder-agents
+- ricecoder-workflows
+- ricecoder-execution
 
 ---
 
@@ -240,6 +243,7 @@ Memory Usage: 5-50MB
 - ✅ [AI Providers Guide](./AI-Providers.md)
 - ✅ [Local Models Guide](./Local-Models.md)
 - ✅ [Spec-Driven Development Guide](./Spec-Driven-Development.md)
+- ✅ [Execution Plans Guide](./Execution-Plans.md)
 - ✅ [FAQ](./FAQ.md)
 - ✅ [Troubleshooting Guide](./Troubleshooting.md)
 
@@ -248,6 +252,7 @@ Memory Usage: 5-50MB
 - ✅ [Code Generation Guide](./Code-Generation.md)
 - ✅ [Multi-Agent Framework Guide](./Multi-Agent-Framework.md)
 - ✅ [Workflows & Execution Guide](./Workflows-Execution.md) - Declarative workflows with state management, approval gates, error handling, and risk scoring
+- ✅ [Execution Plans Guide](./Execution-Plans.md) - Risk scoring, approval gates, test integration, pause/resume, and rollback
 
 ### Planned Documentation
 
@@ -308,9 +313,10 @@ Memory Usage: 5-50MB
 - [x] Code generation from specs works
 - [x] Multi-agent framework operational
 - [x] Workflows with state management, approval gates, and risk scoring
+- [x] Execution plans with risk scoring, approval gates, and test integration
 - [ ] Sessions persist across restarts
 - [ ] Modes (code/ask/vibe) switchable
-- [x] 600+ tests passing
+- [x] 695+ tests passing
 - [x] 84% code coverage
 
 ### Phase 3 📋 PLANNED

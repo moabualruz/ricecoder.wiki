@@ -122,11 +122,18 @@ rice gen --spec my-feature
 
 **Learn more**: [Workflows & Execution Guide](./Workflows-Execution.md)
 
+### Completed Features (continued)
+
+| Feature | Description | Status |
+|---------|-------------|--------|
+| Execution Plans | Risk scoring and validation | ✅ Complete |
+
+**Learn more**: [Execution Plans Guide](./Execution-Plans.md)
+
 ### Planned Features
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| Execution Plans | Risk scoring and validation | 📋 Planned |
 | Sessions | Multi-session persistence | 📋 Planned |
 | Modes | Code/Ask/Vibe modes | 📋 Planned |
 
@@ -192,6 +199,34 @@ steps:
 - Risk scoring and safety constraints
 - Real-time progress tracking
 - Complete activity logging
+
+### Execution Plans ✅
+
+Safe, controlled execution with risk assessment:
+
+```bash
+# Generate execution plan
+rice plan --spec my-feature
+
+# Review plan with risk scoring
+rice plan review
+
+# Execute with approval gates
+rice plan execute --mode step-by-step
+
+# Dry-run preview
+rice plan execute --mode dry-run
+```
+
+**Capabilities**:
+- Automatic execution plan generation
+- Risk scoring and assessment
+- Approval gates based on risk level
+- Multiple execution modes (automatic, step-by-step, dry-run)
+- Test running integration
+- Rollback on failure
+- Pause/resume support
+- Progress tracking and reporting
 
 ### Sessions & Modes
 
@@ -380,6 +415,7 @@ MVP Release: End of Week 16
 
 - [x] Code generation from specs works
 - [x] Multi-agent framework operational
+- [x] Execution plans with risk scoring
 - [ ] Sessions persist across restarts
 - [ ] Modes (code/ask/vibe) switchable
 
@@ -437,8 +473,9 @@ See [Contributing Guide](./Contributing) for details.
 ### Beta Release (End of Phase 2)
 
 - [x] Code generation working
-- [ ] Multi-agent framework
-- [ ] Workflow execution
+- [x] Multi-agent framework
+- [x] Workflow execution
+- [x] Execution plans with risk scoring
 - [ ] Session persistence
 
 ### MVP Release (End of Phase 3)

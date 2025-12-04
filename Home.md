@@ -18,19 +18,22 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 - [Project Structure](./Project-Structure)
 - [Configuration](./Configuration)
 
-### Features
+### Phase 1 Features (Alpha Foundation)
 - [CLI Commands](./CLI-Commands)
 - [TUI Interface](./TUI-Interface)
-- [Code Generation](./Code-Generation)
 - [AI Providers](./AI-Providers)
 - [Local Models (Ollama)](./Local-Models)
 - [Custom Commands](./Custom-Commands)
 - [Templates & Boilerplates](./Templates-Boilerplates)
 
-### Advanced Topics
-- [Multi-Agent Framework](./Multi-Agent-Framework.md)
-- [Workflows & Execution](./Workflows-Execution.md)
+### Phase 2 Features (Beta Enhanced)
+- [Code Generation](./Code-Generation) ✅
+- [Execution Plans](./Execution-Plans) ✅
+- [Multi-Agent Framework](./Multi-Agent-Framework.md) ✅
+- [Workflows & Execution](./Workflows-Execution.md) ✅
 - [Sessions & Modes](./Sessions-Modes)
+
+### Phase 3+ Features (Advanced)
 - [LSP Integration](./LSP-Integration)
 - [Hooks System](./Hooks-System)
 
@@ -51,7 +54,7 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 
 **Current Phase**: Phase 2 - Beta Enhanced Features 🚀 IN PROGRESS
 
-**Latest Update**: December 3, 2025
+**Latest Update**: December 4, 2025
 
 Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implemented. See [Phase 1 Completion](./Phase-1-Completion) for Phase 1 details and [Development Roadmap](./Development-Roadmap) for Phase 2 progress.
 
@@ -67,6 +70,7 @@ Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implement
 
 ## Latest News
 
+- **Dec 4, 2025**: Execution Plans feature complete! ✅ See [Execution Plans Guide](./Execution-Plans.md) for details.
 - **Dec 4, 2025**: Workflows & Execution feature complete! ✅ See [Workflows & Execution Guide](./Workflows-Execution.md) for details.
 - **Dec 3, 2025**: Multi-Agent Framework complete! ✅ See [Multi-Agent Framework Guide](./Multi-Agent-Framework.md) for details.
 - **Dec 3, 2025**: Code Generation feature complete! ✅ See [Code Generation Guide](./Code-Generation.md) for details.
@@ -92,4 +96,4 @@ Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implement
 
 ---
 
-*Last updated: December 3, 2025*
+*Last updated: December 4, 2025*
