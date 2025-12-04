@@ -287,7 +287,7 @@ When contributing, keep performance in mind:
 
 - **GitHub Issues**: [Ask a question](https://github.com/moabualruz/ricecoder/issues)
 - **GitHub Discussions**: [General discussion](https://github.com/moabualruz/ricecoder/discussions)
-- **Discord**: [Community chat](https://discord.gg/DeAkCdYHhR)
+- **Discord**: [Community chat](https://discord.gg/BRsr7bDX)
 
 ## Recognition
 

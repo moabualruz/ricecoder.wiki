@@ -1,19 +1,34 @@
 # Development Roadmap
 
-**Current Status**: Phase 1 Complete ✅ | Phase 2 Starting 🚀
+**Current Status**: Phase 2 Complete ✅ | Phase 3 Starting ⏳
 
 **Last Updated**: December 4, 2025
 
 ---
 
+## Release Strategy
+
+RiceCoder follows a phased release strategy with extended Beta testing before production release:
+
+- **Alpha (v0.1.0)** ✅ - Phase 1: Foundation features
+- **Beta (v0.2.0)** ✅ - Phase 2: Enhanced features (current)
+- **Beta (v0.3.0)** ⏳ - Phase 3: MVP features (next)
+- **Beta (v0.4.0)** 📋 - Phase 4: Polished and hardened (future)
+- **Production (v1.0.0)** 📋 - Phase 5: Production release (future)
+
+**Why Extended Beta?** We're gathering user feedback, identifying edge cases, optimizing performance, and hardening security before the production release.
+
+---
+
 ## Overview
 
-RiceCoder development is organized into 4 phases, each building on the previous one:
+RiceCoder development is organized into 5 phases, each building on the previous one:
 
-- **Phase 1**: Alpha Foundation (Weeks 1-6) ✅ COMPLETE
-- **Phase 2**: Beta Enhanced Features (Weeks 7-12) 🚀 STARTING
-- **Phase 3**: MVP Production Ready (Weeks 13-16) 📋 PLANNED
-- **Phase 4**: Post-MVP Advanced Features (Weeks 17+) 📋 PLANNED
+- **Phase 1**: Alpha Foundation (Weeks 1-6) ✅ COMPLETE (v0.1.0)
+- **Phase 2**: Beta Enhanced Features (Weeks 7-12) ✅ COMPLETE (v0.2.0)
+- **Phase 3**: Beta MVP Features (Weeks 13-16) ⏳ IN PROGRESS (v0.3.0)
+- **Phase 4**: Beta Polishing (Post-Phase 3) 📋 PLANNED (v0.4.0)
+- **Phase 5**: Production Release (Post-Phase 4) 📋 PLANNED (v1.0.0)
 
 ---
 
@@ -263,11 +278,13 @@ rice chat --mode think-more
 
 ---
 
-## Phase 3: MVP Production Ready 📋 PLANNED
+## Phase 3: Beta MVP Features ⏳ IN PROGRESS
 
-**Duration**: Weeks 13-16
+**Duration**: Weeks 13-16 (January 16 - February 13, 2026)
 
-**Status**: Design complete
+**Status**: Design complete, implementation starting
+
+**Release**: Beta v0.3.0 (not production)
 
 ### Planned Features
 
@@ -336,23 +353,207 @@ hooks:
 
 ---
 
-## Phase 4: Post-MVP Advanced Features 📋 PLANNED
+## Phase 4: Beta Polishing 📋 PLANNED
 
-**Duration**: Weeks 17+
+**Duration**: Post-Phase 3 (after Phase 3 completion)
 
 **Status**: Design complete
+
+**Release**: Beta v0.4.0 (still Beta, not production)
+
+**Note**: Phase 4 remains in Beta. After community feedback and contributions are gathered, we'll move to Phase 5 for production release.
 
 ### Planned Features
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| Learning | Pattern capture and rule promotion | 📋 Planned |
-| GitHub | Auto PR, issue assignment | 📋 Planned |
-| Orchestration | Multi-project operations | 📋 Planned |
-| Refactoring | Safe refactoring with impact analysis | 📋 Planned |
-| IDE Integration | VS Code, JetBrains plugins | 📋 Planned |
-| Teams | Team collaboration features | 📋 Planned |
-| Domain Agents | Web, backend, DevOps agents | 📋 Planned |
+| Performance Optimization | Profiling, caching, memory optimization | 📋 Planned |
+| Security Hardening | Security audit, best practices, hardening | 📋 Planned |
+| User Experience Polish | Error messages, onboarding, accessibility | 📋 Planned |
+| Documentation & Support | Comprehensive docs, guides, support resources | 📋 Planned |
+| Beta Release | Beta v0.4.0 release, feedback gathering | 📋 Planned |
+
+### Performance Optimization
+
+Profiling and optimization for production:
+
+```bash
+# Profile CLI startup
+rice profile --target cli
+
+# Profile TUI rendering
+rice profile --target tui
+
+# Profile workflow execution
+rice profile --target workflows
+```
+
+**Focus Areas**:
+- CLI startup time
+- TUI rendering performance
+- Workflow execution speed
+- Memory usage optimization
+- Caching strategies
+
+### Security Hardening
+
+Security audit and hardening:
+
+```bash
+# Run security audit
+rice security audit
+
+# Check for vulnerabilities
+rice security check
+
+# Generate security report
+rice security report
+```
+
+**Focus Areas**:
+- Input validation
+- Secret handling
+- File permissions
+- Network communication
+- Audit logging
+
+### User Experience Polish
+
+Improved error messages and onboarding:
+
+```bash
+# Interactive setup wizard
+rice setup --interactive
+
+# View tutorials
+rice tutorial list
+
+# Run example project
+rice example run
+```
+
+**Focus Areas**:
+- Error message clarity
+- Actionable suggestions
+- Interactive onboarding
+- Example projects
+- Accessibility improvements
+
+### Documentation & Support
+
+Comprehensive documentation and support:
+
+- Complete API documentation
+- User guide and tutorials
+- Developer guide
+- Deployment guides
+- FAQ and troubleshooting
+- Community support resources
+
+---
+
+## Phase 5: Production Release 📋 PLANNED
+
+**Duration**: Post-Phase 4 (after Phase 4 completion and community feedback)
+
+**Status**: Design complete
+
+**Release**: Production v1.0.0
+
+**Note**: Phase 5 begins after Beta v0.4.0 release. We'll integrate community feedback and contributions before moving to production.
+
+### Planned Features
+
+| Feature | Description | Status |
+|---------|-------------|--------|
+| Feedback Integration | Incorporate community feedback from Beta | 📋 Planned |
+| Contributions | Integrate community contributions | 📋 Planned |
+| Final Validation | Comprehensive testing and validation | 📋 Planned |
+| Production Release | Official v1.0.0 release | 📋 Planned |
+
+### Feedback Integration
+
+Incorporate community feedback from Beta releases:
+
+```bash
+# Review feedback
+rice feedback list
+
+# Prioritize issues
+rice feedback prioritize
+
+# Plan fixes
+rice feedback plan
+```
+
+**Focus Areas**:
+- Community issue resolution
+- Feature requests evaluation
+- Performance improvements
+- Security enhancements
+
+### Final Validation
+
+Comprehensive testing before production:
+
+```bash
+# Run full test suite
+cargo test --all
+
+# Run security audit
+rice security audit
+
+# Run performance benchmarks
+cargo bench --all
+
+# Validate documentation
+rice doc validate
+```
+
+**Focus Areas**:
+- All tests passing
+- Security audit complete
+- Performance targets met
+- Documentation complete
+
+### Production Release
+
+Official v1.0.0 release:
+
+```bash
+# Tag release
+git tag v1.0.0
+
+# Create GitHub release
+# Publish to crates.io
+# Announce production release
+```
+
+**Deliverables**:
+- Official v1.0.0 release
+- Production release notes
+- Deployment guide
+- Support documentation
+
+---
+
+## Phase 6: Advanced Features 📋 FUTURE
+
+**Duration**: Post-v1.0.0 (after production release)
+
+**Status**: Planned for future releases after v1.0.0
+
+### Planned Features
+
+| Feature | Description | Status |
+|---------|-------------|--------|
+| Learning | Pattern capture and rule promotion | 📋 Future |
+| GitHub | Auto PR, issue assignment | 📋 Future |
+| Orchestration | Multi-project operations | 📋 Future |
+| Refactoring | Safe refactoring with impact analysis | 📋 Future |
+| IDE Integration | VS Code, JetBrains plugins | 📋 Future |
+| Teams | Team collaboration features | 📋 Future |
+| Domain Agents | Web, backend, DevOps agents | 📋 Future |
 
 ### Learning System
 
@@ -401,26 +602,30 @@ rice ide install jetbrains
 ## Timeline
 
 ```text
-Week 1-6:   Phase 1 - Alpha Foundation ✅
-Week 7-12:  Phase 2 - Beta Enhanced Features 🚀
-Week 13-16: Phase 3 - MVP Production Ready 📋
-Week 17+:   Phase 4 - Post-MVP Advanced Features 📋
+Week 1-6:   Phase 1 - Alpha Foundation ✅ (v0.1.0)
+Week 7-12:  Phase 2 - Beta Enhanced Features ✅ (v0.2.0)
+Week 13-16: Phase 3 - Beta MVP Features ⏳ (v0.3.0)
+Post-Phase3: Phase 4 - Beta Polishing 📋 (v0.4.0 - still Beta)
+Post-Phase4: Phase 5 - Production Release 📋 (v1.0.0 - after feedback)
+Post-v1.0:  Phase 6 - Advanced Features 📋
 
-MVP Release: End of Week 16
+Beta Release v0.3.0: End of Week 16
+Beta Release v0.4.0: Post-Phase 3 (feedback gathering begins)
+Production Release v1.0.0: Post-Phase 4 (after community feedback integration)
 ```
 
 ---
 
 ## Success Criteria
 
-### Phase 1 ✅
+### Phase 1 ✅ (Alpha v0.1.0)
 - [x] CLI commands work (init, gen, chat, config)
 - [x] TUI displays chat interface
 - [x] At least 3 AI providers work
 - [x] Specs can be loaded and parsed
 - [x] Files can be read/written safely
 
-### Phase 2 🚀
+### Phase 2 ✅ (Beta v0.2.0)
 
 - [x] Code generation from specs works
 - [x] Multi-agent framework operational
@@ -428,13 +633,31 @@ MVP Release: End of Week 16
 - [x] Sessions persist across restarts
 - [x] Modes (code/ask/vibe) switchable with Think More
 
-### Phase 3 📋
+### Phase 3 ⏳ (Beta v0.3.0)
 - [ ] LSP provides semantic understanding
 - [ ] Tab completion works
 - [ ] Hooks trigger on events
 - [ ] Performance targets met (<2s response)
+- [ ] Ready for Beta release (not production)
 
-### Phase 4 📋
+### Phase 4 📋 (Beta v0.4.0)
+- [ ] Performance optimized
+- [ ] Security audit complete and hardened
+- [ ] User experience polished
+- [ ] Documentation comprehensive
+- [ ] Community feedback gathered
+- [ ] Ready for Beta release (v0.4.0)
+
+### Phase 5 📋 (Production v1.0.0)
+- [ ] Community feedback integrated
+- [ ] Community contributions evaluated
+- [ ] Final validation complete
+- [ ] All tests passing
+- [ ] Security audit passed
+- [ ] Performance benchmarks met
+- [ ] Ready for production release
+
+### Phase 6 📋 (Advanced Features)
 - [ ] Learning system captures patterns
 - [ ] GitHub integration works
 - [ ] IDE plugins available
@@ -473,13 +696,13 @@ See [Contributing Guide](./Contributing) for details.
 
 ## Milestones
 
-### Alpha Release (End of Phase 1)
+### Alpha Release (v0.1.0 - End of Phase 1) ✅
 - ✅ Core infrastructure complete
 - ✅ Basic chat functionality
 - ✅ Multi-provider support
 - ✅ Local model support
 
-### Beta Release (End of Phase 2)
+### Beta Release (v0.2.0 - End of Phase 2) ✅
 
 - [x] Code generation working
 - [x] Multi-agent framework
@@ -487,13 +710,28 @@ See [Contributing Guide](./Contributing) for details.
 - [x] Execution plans with risk scoring
 - [x] Session persistence
 
-### MVP Release (End of Phase 3)
+### Beta Release (v0.3.0 - End of Phase 3) ⏳
 - [ ] LSP integration
 - [ ] Code completion
 - [ ] Hooks system
-- [ ] Production-ready performance
+- [ ] Performance targets met
+- [ ] Ready for Beta release (not production)
 
-### v1.0 Release (End of Phase 4)
+### Beta Release (v0.4.0 - End of Phase 4) 📋
+- [ ] Performance optimized
+- [ ] Security hardened
+- [ ] User experience polished
+- [ ] Documentation comprehensive
+- [ ] Ready for Beta release
+
+### Production Release (v1.0.0 - End of Phase 5) 📋
+- [ ] Final validation complete
+- [ ] All tests passing
+- [ ] Security audit passed
+- [ ] Performance benchmarks met
+- [ ] Ready for production release
+
+### Advanced Features (v1.1+ - Phase 6) 📋
 - [ ] Learning system
 - [ ] GitHub integration
 - [ ] IDE plugins

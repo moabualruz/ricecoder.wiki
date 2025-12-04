@@ -66,7 +66,7 @@ Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implement
 - **Main Repository**: [ricecoder](https://github.com/moabualruz/ricecoder)
 - **Issue Tracker**: [GitHub Issues](https://github.com/moabualruz/ricecoder/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/moabualruz/ricecoder/discussions)
-- **Community Discord**: [Join our Discord server](https://discord.gg/DeAkCdYHhR)
+- **Community Discord**: [Join our Discord server](https://discord.gg/BRsr7bDX)
 
 ---
 
