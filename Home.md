@@ -42,7 +42,11 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 - [Code Completion](./Code-Completion) ✅
   - [Completion Configuration Guide](./Completion-Configuration)
   - [Completion Architecture](./Completion-Architecture)
-- [Hooks System](./Hooks-System)
+- [Hooks System](./Hooks-System) ✅
+  - [Hooks Configuration Guide](./Hooks-Configuration)
+  - [Hooks Events Guide](./Hooks-Events)
+  - [Hooks Actions Guide](./Hooks-Actions)
+  - [Hooks Variables Guide](./Hooks-Variables)
 
 ### Development
 - [Development Roadmap](./Development-Roadmap)
