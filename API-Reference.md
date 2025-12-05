@@ -17,6 +17,7 @@ This document provides comprehensive API reference documentation for RiceCoder. 
 - [Session API](#session-api)
 - [Spec API](#spec-api)
 - [Generation API](#generation-api)
+- [Refactoring API](#refactoring-api)
 - [LSP API](#lsp-api)
 - [Completion API](#completion-api)
 - [Hooks API](#hooks-api)
@@ -572,6 +573,190 @@ rice gen --spec my-feature --auto-approve
 ```
 
 **Returns**: Generation result with applied changes
+
+---
+
+## Refactoring API
+
+### Refactoring Request
+
+```json
+{
+  "id": "refactor-uuid",
+  "refactoring_type": "Rename",
+  "target": {
+    "file": "src/main.rs",
+    "symbol": "old_name",
+    "range": null
+  },
+  "options": {
+    "preview": true,
+    "auto_approve": false
+  }
+}
+```
+
+### Refactoring Response
+
+```json
+{
+  "id": "refactor-uuid",
+  "status": "completed",
+  "success": true,
+  "impact": {
+    "affected_files": ["src/main.rs", "src/lib.rs"],
+    "affected_symbols": ["old_name", "call_site_1", "call_site_2"],
+    "risk_level": "low",
+    "estimated_effort": "low"
+  },
+  "diff": {
+    "format": "unified",
+    "hunks": [
+      {
+        "file": "src/main.rs",
+        "content": "--- a/src/main.rs\n+++ b/src/main.rs\n@@ -1,3 +1,3 @@\n-fn old_name() {}\n+fn new_name() {}\n"
+      }
+    ]
+  },
+  "backup_info": {
+    "path": "~/.ricecoder/backups/refactor-uuid",
+    "created_at": "2025-12-05T10:30:00Z"
+  }
+}
+```
+
+### Refactoring Methods
+
+#### Preview Refactoring
+
+```bash
+rice refactor preview --type Rename --file src/main.rs --symbol old_name --new-name new_name
+```
+
+**Returns**: Refactoring preview with impact analysis and diff
+
+#### Execute Refactoring
+
+```bash
+rice refactor execute --type Rename --file src/main.rs --symbol old_name --new-name new_name
+```
+
+**Returns**: Refactoring result with applied changes
+
+#### Analyze Impact
+
+```bash
+rice refactor analyze --type Rename --file src/main.rs --symbol old_name
+```
+
+**Returns**: Impact analysis with affected files and symbols
+
+#### Rollback Refactoring
+
+```bash
+rice refactor rollback --backup-id refactor-uuid
+```
+
+**Returns**: Rollback status
+
+### Refactoring Configuration
+
+```yaml
+refactoring:
+  enabled: true
+  
+  # Language-specific configurations
+  languages:
+    rust:
+      enabled: true
+      rules:
+        - name: "unused_variable"
+          pattern: "let \\w+ = .*;"
+          refactoring_type: "RemoveUnused"
+          enabled: true
+    
+    typescript:
+      enabled: true
+      rules:
+        - name: "unused_import"
+          pattern: "import .* from .*;"
+          refactoring_type: "RemoveUnused"
+          enabled: true
+    
+    python:
+      enabled: true
+      rules:
+        - name: "unused_variable"
+          pattern: "\\w+ = .*"
+          refactoring_type: "RemoveUnused"
+          enabled: true
+  
+  # Backup configuration
+  backup:
+    enabled: true
+    directory: "~/.ricecoder/backups"
+    retention_days: 30
+  
+  # Validation configuration
+  validation:
+    enabled: true
+    run_tests: true
+    check_syntax: true
+```
+
+### Refactoring Types
+
+| Type | Description | Example |
+|------|-------------|---------|
+| `Rename` | Rename a symbol | Rename function from `foo` to `bar` |
+| `Extract` | Extract code into new function | Extract code block into separate method |
+| `Inline` | Inline a function or variable | Inline function call |
+| `Move` | Move symbol to different location | Move function to different module |
+| `ChangeSignature` | Modify function signature | Add/remove parameters |
+| `RemoveUnused` | Remove unused code | Remove unused variables or imports |
+| `Simplify` | Simplify code structures | Simplify conditional logic |
+
+### Refactoring Patterns
+
+#### List Patterns
+
+```bash
+rice refactor patterns list
+```
+
+**Returns**: Array of available patterns
+
+#### Get Pattern
+
+```bash
+rice refactor patterns show rename_function
+```
+
+**Returns**: Pattern object with template and parameters
+
+#### Apply Pattern
+
+```bash
+rice refactor patterns apply rename_function --old-name foo --new-name bar
+```
+
+**Returns**: Refactoring result
+
+#### Export Pattern
+
+```bash
+rice refactor patterns export rename_function --output pattern.yaml
+```
+
+**Returns**: Pattern exported to file
+
+#### Import Pattern
+
+```bash
+rice refactor patterns import --file pattern.yaml
+```
+
+**Returns**: Pattern imported and saved
 
 ---
 
