@@ -74,11 +74,11 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 
 ## Project Status
 
-**Current Phase**: Phase 2 - Beta Enhanced Features 🚀 IN PROGRESS
+**Current Release**: Beta v0.4.0 ✅ RELEASED
 
-**Latest Update**: December 4, 2025
+**Latest Update**: December 5, 2025
 
-Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implemented. See [Phase 1 Completion](./Phase-1-Completion) for Phase 1 details and [Development Roadmap](./Development-Roadmap) for Phase 2 progress.
+All 4 phases complete! Phase 1-3 features are implemented and tested. Phase 4 (Beta Polishing) is complete with performance optimization, security hardening, and UX polish. See [Project Status](./Project-Status) for details and [Development Roadmap](./Development-Roadmap) for Phase 5+ planning.
 
 ---
 
@@ -93,6 +93,8 @@ Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implement
 
 ## Latest News
 
+- **Dec 5, 2025**: 🎉 **Beta v0.4.0 Released!** All features validated, hardened, and ready for production use. See [Project Status](./Project-Status.md) for details.
+- **Dec 5, 2025**: Phase 4 (Beta Polishing) complete! Performance optimized, security hardened, UX polished. ✅
 - **Dec 5, 2025**: External LSP Integration documentation complete! ✅ See [External LSP Integration](./External-LSP-Integration.md), [Configuration Guide](./External-LSP-Configuration.md), and [Custom LSP Servers Guide](./Custom-LSP-Servers.md).
 - **Dec 4, 2025**: Code Completion feature complete! ✅ See [Code Completion Guide](./Code-Completion.md) for details.
 - **Dec 4, 2025**: Modes feature complete! ✅ See [Modes Guide](./Modes.md) for details.

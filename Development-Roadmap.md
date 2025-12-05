@@ -1,6 +1,6 @@
 # Development Roadmap
 
-**Current Status**: Phase 3 Complete ✅ | Beta v0.3.0 Ready 🚀
+**Current Status**: Beta v0.4.0 Released ✅ | All 4 Phases Complete 🎉
 
 **Last Updated**: December 5, 2025
 
@@ -12,9 +12,12 @@ RiceCoder follows a phased release strategy with extended Beta testing before pr
 
 - **Alpha (v0.1.0)** ✅ - Phase 1: Foundation features
 - **Beta (v0.2.0)** ✅ - Phase 2: Enhanced features
-- **Beta (v0.3.0)** ✅ - Phase 3: MVP features (current)
-- **Beta (v0.4.0)** 📋 - Phase 4: Polished and hardened (next)
-- **Production (v1.0.0)** 📋 - Phase 5: Production release (future)
+- **Beta (v0.3.0)** ✅ - Phase 3: MVP features
+- **Beta (v0.4.0)** ✅ - Phase 4: Polished and hardened (current)
+- **Beta (v0.5.0)** 📋 - Phase 5: Foundation features (planned)
+- **Beta (v0.6.0)** 📋 - Phase 6: Infrastructure features (planned)
+- **Beta (v0.7.0)** 📋 - Phase 7: Integration features (planned)
+- **Production (v1.0.0)** 📋 - Production release (future)
 
 **Why Extended Beta?** We're gathering user feedback, identifying edge cases, optimizing performance, and hardening security before the production release.
 
@@ -22,13 +25,16 @@ RiceCoder follows a phased release strategy with extended Beta testing before pr
 
 ## Overview
 
-RiceCoder development is organized into 5 phases, each building on the previous one:
+RiceCoder development is organized into 7 phases, each building on the previous one:
 
 - **Phase 1**: Alpha Foundation (Weeks 1-6) ✅ COMPLETE (v0.1.0)
 - **Phase 2**: Beta Enhanced Features (Weeks 7-12) ✅ COMPLETE (v0.2.0)
 - **Phase 3**: Beta MVP Features (Weeks 13-16) ✅ COMPLETE (v0.3.0)
-- **Phase 4**: Beta Polishing (Post-Phase 3) 📋 PLANNED (v0.4.0)
-- **Phase 5**: Production Release (Post-Phase 4) 📋 PLANNED (v1.0.0)
+- **Phase 4**: Beta Validation and Hardening (Post-Phase 3) ✅ COMPLETE (v0.4.0)
+- **Phase 5**: Beta Foundation Features (Post-Phase 4) 📋 PLANNED (v0.5.0)
+- **Phase 6**: Beta Infrastructure Features (Post-Phase 5) 📋 PLANNED (v0.6.0)
+- **Phase 7**: Beta Integration Features (Post-Phase 6) 📋 PLANNED (v0.7.0)
+- **Production**: Production Release (Post-Phase 7) 📋 PLANNED (v1.0.0)
 
 ---
 
