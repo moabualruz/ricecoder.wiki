@@ -49,6 +49,47 @@ Ghost text shows the top suggestion in a lighter color. You can:
 - **Ignore**: Continue typing to update the suggestion
 - **Partial Accept**: Press Ctrl+Right to accept word-by-word
 
+## External LSP Integration
+
+### Overview
+
+Code completion now integrates with external LSP servers for production-quality semantic completions. When an external LSP server is configured for a language, ricecoder forwards completion requests to the external server and merges the results with internal completions.
+
+### How It Works
+
+1. **Request Forwarding**: When you trigger completion, ricecoder forwards the request to the configured external LSP server
+2. **Response Merging**: External completions are merged with internal completions, with external results prioritized
+3. **Graceful Degradation**: If the external LSP is unavailable, ricecoder falls back to internal completions
+4. **Deduplication**: Duplicate completions are automatically removed
+
+### Supported External LSP Servers
+
+- **Rust**: rust-analyzer (recommended)
+- **TypeScript/JavaScript**: typescript-language-server
+- **Python**: pylsp
+- **Go**: gopls
+- **And many more**: See [External LSP Integration](./External-LSP-Integration.md) for complete list
+
+### Configuration
+
+External LSP servers are configured in `~/.ricecoder/lsp-servers.yaml`. See [External LSP Configuration Guide](./External-LSP-Configuration.md) for detailed configuration options.
+
+### Performance
+
+- **External LSP**: 100-500ms (depends on project size)
+- **Internal Fallback**: 50-100ms
+- **Merged Results**: Displayed within 500ms
+
+### Fallback Behavior
+
+If external LSP is unavailable, ricecoder automatically falls back to internal completions:
+
+- **Completions**: Internal keyword and pattern-based completions
+- **Diagnostics**: Internal syntax checking
+- **Hover**: Internal symbol lookup
+
+This ensures ricecoder remains usable even if external LSP servers are not installed or fail.
+
 ## Configuration
 
 ### Language Configuration
@@ -237,6 +278,8 @@ Performance is optimized through:
 
 ## See Also
 
+- [External LSP Integration](./External-LSP-Integration.md) - External LSP server integration
+- [External LSP Configuration](./External-LSP-Configuration.md) - Configuration reference
 - [Configuration Guide](./Configuration.md) - Configuration options
 - [LSP Integration](./LSP-Integration.md) - Language Server Protocol integration
 - [Architecture Overview](./Architecture-Overview.md) - System architecture
@@ -244,4 +287,4 @@ Performance is optimized through:
 
 ---
 
-*Last updated: December 4, 2025*
+*Last updated: December 5, 2025*

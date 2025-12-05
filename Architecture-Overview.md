@@ -50,6 +50,62 @@ This document describes RiceCoder's architecture, including the layered design, 
 └─────────────────────────────────────────────────────────────┘
 ```
 
+## LSP Proxy Layer
+
+RiceCoder includes an LSP proxy layer that manages external Language Server Protocol servers:
+
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│                         Ricecoder LSP Proxy                              │
+├─────────────────────────────────────────────────────────────────────────┤
+│  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────────────┐ │
+│  │  LSP Server     │  │  Request        │  │  Response               │ │
+│  │  Registry       │  │  Router         │  │  Merger                 │ │
+│  │  (Config)       │  │  (Language)     │  │  (External + Internal)  │ │
+│  └────────┬────────┘  └────────┬────────┘  └────────────┬────────────┘ │
+│           │                    │                        │              │
+│  ┌────────▼────────────────────▼────────────────────────▼────────────┐ │
+│  │                    External LSP Client Pool                        │ │
+│  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐             │ │
+│  │  │ rust-analyzer│  │  tsserver    │  │   pylsp      │  ...        │ │
+│  │  │   Client     │  │   Client     │  │   Client     │             │ │
+│  │  └──────────────┘  └──────────────┘  └──────────────┘             │ │
+│  └───────────────────────────────────────────────────────────────────┘ │
+│                                                                         │
+│  ┌─────────────────────────────────────────────────────────────────┐   │
+│  │                    Process Manager                               │   │
+│  │  - Spawn/terminate LSP server processes                         │   │
+│  │  - Health monitoring and auto-restart                           │   │
+│  │  - Resource management (memory, CPU limits)                     │   │
+│  └─────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+│  ┌─────────────────────────────────────────────────────────────────┐   │
+│  │                    Fallback Provider                             │   │
+│  │  - Internal completion (existing ricecoder-completion)          │   │
+│  │  - Internal diagnostics (existing ricecoder-lsp)                │   │
+│  │  - Used when external LSP unavailable                           │   │
+│  └─────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### Key Components
+
+- **LSP Server Registry**: Manages configuration for all external LSP servers
+- **Request Router**: Routes requests to appropriate external LSP server based on language
+- **Response Merger**: Merges external LSP responses with internal provider results
+- **Process Manager**: Spawns, monitors, and manages external LSP server processes
+- **Fallback Provider**: Internal providers used when external LSP is unavailable
+
+### Features
+
+- **Unlimited LSP Support**: Configure any LSP server through YAML configuration
+- **Graceful Degradation**: Automatically falls back to internal providers on failure
+- **Output Mapping**: Transform non-standard LSP responses using configuration rules
+- **Health Monitoring**: Automatic health checks and restart on failure
+- **Resource Management**: Configurable process limits and idle timeouts
+
+See [External LSP Integration](./External-LSP-Integration.md) for detailed documentation.
+
 ## Crate Organization
 
 ### Phase 1: Foundation Crates
@@ -520,6 +576,9 @@ Future support for:
 
 ## See Also
 
+- [External LSP Integration](./External-LSP-Integration.md) - External LSP proxy layer documentation
+- [LSP Integration](./LSP-Integration.md) - Internal LSP server documentation
+- [Code Completion](./Code-Completion.md) - Code completion feature
 - [Development Roadmap](./Development-Roadmap.md) - Feature roadmap and timeline
 - [Contributing Guide](./Contributing.md) - How to contribute to RiceCoder
 - [Quick Start Guide](./Quick-Start.md) - Get started with RiceCoder
@@ -527,4 +586,4 @@ Future support for:
 
 ---
 
-*Last updated: December 3, 2025*
+*Last updated: December 5, 2025*

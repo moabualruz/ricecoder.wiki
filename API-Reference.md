@@ -1,0 +1,843 @@
+# API Reference
+
+**Status**: ✅ Complete
+
+**Last Updated**: December 5, 2025
+
+---
+
+## Overview
+
+This document provides comprehensive API reference documentation for RiceCoder. It covers all public APIs, data structures, and interfaces available for programmatic use.
+
+## Table of Contents
+
+- [CLI API](#cli-api)
+- [Configuration API](#configuration-api)
+- [Session API](#session-api)
+- [Spec API](#spec-api)
+- [Generation API](#generation-api)
+- [LSP API](#lsp-api)
+- [Completion API](#completion-api)
+- [Hooks API](#hooks-api)
+- [Data Types](#data-types)
+- [Error Handling](#error-handling)
+
+---
+
+## CLI API
+
+### Commands
+
+#### `rice init`
+
+Initialize a new RiceCoder project.
+
+**Usage**:
+```bash
+rice init [OPTIONS] [PATH]
+```
+
+**Arguments**:
+- `PATH` - Project directory (default: current directory)
+
+**Options**:
+- `--template <TEMPLATE>` - Project template to use
+- `--language <LANGUAGE>` - Primary language for the project
+- `--force` - Overwrite existing configuration
+
+**Example**:
+```bash
+rice init --template rust --language rust
+```
+
+**Returns**: Project initialized with `.agent/` directory and default configuration
+
+---
+
+#### `rice chat`
+
+Start interactive chat session.
+
+**Usage**:
+```bash
+rice chat [OPTIONS]
+```
+
+**Options**:
+- `--session <SESSION>` - Session name (default: new session)
+- `--mode <MODE>` - Chat mode (code, ask, vibe, think-more)
+- `--provider <PROVIDER>` - AI provider to use
+- `--model <MODEL>` - AI model to use
+- `--offline` - Use offline mode (local models only)
+
+**Example**:
+```bash
+rice chat --mode code --provider openai --model gpt-4
+```
+
+**Returns**: Interactive chat interface
+
+---
+
+#### `rice gen`
+
+Generate code from specification.
+
+**Usage**:
+```bash
+rice gen [OPTIONS] --spec <SPEC>
+```
+
+**Options**:
+- `--spec <SPEC>` - Specification file or name (required)
+- `--preview` - Preview changes without applying
+- `--auto-approve` - Automatically approve changes
+- `--output <OUTPUT>` - Output directory
+- `--force` - Overwrite existing files
+
+**Example**:
+```bash
+rice gen --spec my-feature --preview
+rice gen --spec my-feature --auto-approve
+```
+
+**Returns**: Generated code with diff preview or applied changes
+
+---
+
+#### `rice review`
+
+Review code with AI assistance.
+
+**Usage**:
+```bash
+rice review [OPTIONS] <FILE>
+```
+
+**Arguments**:
+- `FILE` - File to review
+
+**Options**:
+- `--focus <FOCUS>` - Review focus (quality, security, performance, style)
+- `--detailed` - Provide detailed review
+- `--suggestions` - Include improvement suggestions
+
+**Example**:
+```bash
+rice review src/main.rs --focus security --detailed
+```
+
+**Returns**: Code review with findings and suggestions
+
+---
+
+#### `rice config`
+
+Manage configuration.
+
+**Usage**:
+```bash
+rice config <COMMAND> [OPTIONS]
+```
+
+**Commands**:
+- `show` - Display current configuration
+- `set <KEY> <VALUE>` - Set configuration value
+- `get <KEY>` - Get configuration value
+- `reset` - Reset to defaults
+- `validate` - Validate configuration
+- `init` - Initialize default configuration
+
+**Example**:
+```bash
+rice config set provider openai
+rice config set model gpt-4
+rice config show
+```
+
+**Returns**: Configuration value or status
+
+---
+
+#### `rice spec`
+
+Manage specifications.
+
+**Usage**:
+```bash
+rice spec <COMMAND> [OPTIONS]
+```
+
+**Commands**:
+- `create <NAME>` - Create new specification
+- `list` - List all specifications
+- `show <NAME>` - Display specification
+- `validate <NAME>` - Validate specification
+- `delete <NAME>` - Delete specification
+
+**Example**:
+```bash
+rice spec create my-feature
+rice spec list
+rice spec validate my-feature
+```
+
+**Returns**: Specification or list of specifications
+
+---
+
+#### `rice session`
+
+Manage sessions.
+
+**Usage**:
+```bash
+rice session <COMMAND> [OPTIONS]
+```
+
+**Commands**:
+- `list` - List all sessions
+- `show <NAME>` - Display session
+- `save <NAME>` - Save current session
+- `load <NAME>` - Load session
+- `delete <NAME>` - Delete session
+- `cleanup` - Clean up old sessions
+
+**Example**:
+```bash
+rice session list
+rice session save my-session
+rice session load my-session
+```
+
+**Returns**: Session information or list of sessions
+
+---
+
+#### `rice lsp`
+
+Manage LSP (Language Server Protocol).
+
+**Usage**:
+```bash
+rice lsp <COMMAND> [OPTIONS]
+```
+
+**Commands**:
+- `start` - Start LSP server
+- `stop` - Stop LSP server
+- `status` - Show LSP status
+- `logs` - Show LSP logs
+- `config` - Show LSP configuration
+
+**Example**:
+```bash
+rice lsp start
+rice lsp status
+rice lsp logs
+```
+
+**Returns**: LSP status or logs
+
+---
+
+#### `rice completion`
+
+Manage code completion.
+
+**Usage**:
+```bash
+rice completion <COMMAND> [OPTIONS]
+```
+
+**Commands**:
+- `enable` - Enable code completion
+- `disable` - Disable code completion
+- `status` - Show completion status
+- `config` - Show completion configuration
+
+**Example**:
+```bash
+rice completion enable
+rice completion status
+```
+
+**Returns**: Completion status or configuration
+
+---
+
+#### `rice hooks`
+
+Manage hooks.
+
+**Usage**:
+```bash
+rice hooks <COMMAND> [OPTIONS]
+```
+
+**Commands**:
+- `list` - List all hooks
+- `show <NAME>` - Display hook
+- `enable <NAME>` - Enable hook
+- `disable <NAME>` - Disable hook
+- `test <NAME>` - Test hook
+- `logs` - Show hook logs
+
+**Example**:
+```bash
+rice hooks list
+rice hooks enable my-hook
+rice hooks test my-hook
+```
+
+**Returns**: Hook information or list of hooks
+
+---
+
+## Configuration API
+
+### Configuration Structure
+
+```yaml
+# Global configuration (~/.ricecoder/config.yaml)
+ricecoder:
+  version: "0.4.0"
+  
+  # AI Provider configuration
+  provider:
+    name: "openai"  # openai, anthropic, ollama, etc.
+    model: "gpt-4"
+    api_key: "${OPENAI_API_KEY}"
+    timeout_ms: 30000
+    
+  # Ollama configuration (for local models)
+  ollama:
+    url: "http://localhost:11434"
+    model: "mistral"
+    
+  # Project configuration
+  project:
+    language: "rust"
+    template: "rust-cli"
+    
+  # LSP configuration
+  lsp:
+    enabled: true
+    servers:
+      rust: "rust-analyzer"
+      typescript: "typescript-language-server"
+      python: "pylsp"
+      
+  # Completion configuration
+  completion:
+    enabled: true
+    context_lines: 50
+    max_suggestions: 10
+    
+  # Hooks configuration
+  hooks:
+    enabled: true
+    directory: ".agent/hooks"
+    
+  # Storage configuration
+  storage:
+    cache_dir: "~/.ricecoder/cache"
+    session_dir: "~/.ricecoder/sessions"
+    log_dir: "~/.ricecoder/logs"
+```
+
+### Configuration Methods
+
+#### Get Configuration Value
+
+```bash
+rice config get provider.name
+rice config get provider.model
+```
+
+#### Set Configuration Value
+
+```bash
+rice config set provider.name openai
+rice config set provider.model gpt-4
+```
+
+#### Reset Configuration
+
+```bash
+rice config reset
+```
+
+#### Validate Configuration
+
+```bash
+rice config validate
+```
+
+---
+
+## Session API
+
+### Session Structure
+
+```json
+{
+  "id": "session-uuid",
+  "name": "my-session",
+  "created_at": "2025-12-05T10:30:00Z",
+  "updated_at": "2025-12-05T10:35:00Z",
+  "mode": "code",
+  "provider": "openai",
+  "model": "gpt-4",
+  "messages": [
+    {
+      "id": "msg-uuid",
+      "role": "user",
+      "content": "Generate a Rust function",
+      "timestamp": "2025-12-05T10:30:00Z"
+    },
+    {
+      "id": "msg-uuid",
+      "role": "assistant",
+      "content": "Here's a Rust function...",
+      "timestamp": "2025-12-05T10:30:05Z"
+    }
+  ],
+  "metadata": {
+    "project": "/path/to/project",
+    "language": "rust"
+  }
+}
+```
+
+### Session Methods
+
+#### List Sessions
+
+```bash
+rice session list
+```
+
+**Returns**: Array of session objects
+
+#### Get Session
+
+```bash
+rice session show my-session
+```
+
+**Returns**: Session object
+
+#### Create Session
+
+```bash
+rice session save my-session
+```
+
+**Returns**: Session object with ID
+
+#### Delete Session
+
+```bash
+rice session delete my-session
+```
+
+**Returns**: Success status
+
+#### Load Session
+
+```bash
+rice session load my-session
+```
+
+**Returns**: Session loaded and ready for use
+
+---
+
+## Spec API
+
+### Specification Structure
+
+```yaml
+# Specification file (.agent/specs/my-feature/requirements.md)
+---
+title: "My Feature"
+description: "Feature description"
+version: "1.0.0"
+---
+
+## Requirements
+
+### Requirement 1
+
+**User Story**: As a user, I want...
+
+#### Acceptance Criteria
+
+1. WHEN ... THEN ...
+2. WHILE ... THEN ...
+```
+
+### Spec Methods
+
+#### Create Specification
+
+```bash
+rice spec create my-feature
+```
+
+**Returns**: Specification created with template files
+
+#### List Specifications
+
+```bash
+rice spec list
+```
+
+**Returns**: Array of specification names
+
+#### Get Specification
+
+```bash
+rice spec show my-feature
+```
+
+**Returns**: Specification content
+
+#### Validate Specification
+
+```bash
+rice spec validate my-feature
+```
+
+**Returns**: Validation results
+
+#### Delete Specification
+
+```bash
+rice spec delete my-feature
+```
+
+**Returns**: Success status
+
+---
+
+## Generation API
+
+### Generation Request
+
+```json
+{
+  "spec": "my-feature",
+  "output_dir": "src/",
+  "language": "rust",
+  "auto_approve": false,
+  "preview": true
+}
+```
+
+### Generation Response
+
+```json
+{
+  "id": "gen-uuid",
+  "status": "completed",
+  "files": [
+    {
+      "path": "src/lib.rs",
+      "action": "create",
+      "diff": "...",
+      "approved": false
+    }
+  ],
+  "summary": "Generated 3 files"
+}
+```
+
+### Generation Methods
+
+#### Generate Code
+
+```bash
+rice gen --spec my-feature --preview
+```
+
+**Returns**: Generation result with diffs
+
+#### Auto-Approve Generation
+
+```bash
+rice gen --spec my-feature --auto-approve
+```
+
+**Returns**: Generation result with applied changes
+
+---
+
+## LSP API
+
+### LSP Server Configuration
+
+```yaml
+lsp:
+  enabled: true
+  servers:
+    rust:
+      command: "rust-analyzer"
+      args: []
+      languages: ["rust"]
+    typescript:
+      command: "typescript-language-server"
+      args: ["--stdio"]
+      languages: ["typescript", "javascript"]
+    python:
+      command: "pylsp"
+      args: []
+      languages: ["python"]
+```
+
+### LSP Methods
+
+#### Start LSP Server
+
+```bash
+rice lsp start
+```
+
+**Returns**: LSP server started
+
+#### Stop LSP Server
+
+```bash
+rice lsp stop
+```
+
+**Returns**: LSP server stopped
+
+#### Get LSP Status
+
+```bash
+rice lsp status
+```
+
+**Returns**: LSP server status
+
+#### Get LSP Logs
+
+```bash
+rice lsp logs
+```
+
+**Returns**: LSP server logs
+
+---
+
+## Completion API
+
+### Completion Request
+
+```json
+{
+  "file": "src/main.rs",
+  "line": 10,
+  "column": 5,
+  "context": "fn hello() {\n    let x = ",
+  "language": "rust"
+}
+```
+
+### Completion Response
+
+```json
+{
+  "completions": [
+    {
+      "label": "String::new()",
+      "kind": "function",
+      "detail": "Creates a new empty String",
+      "score": 0.95
+    },
+    {
+      "label": "String::from()",
+      "kind": "function",
+      "detail": "Creates a String from a string literal",
+      "score": 0.85
+    }
+  ]
+}
+```
+
+### Completion Methods
+
+#### Enable Completion
+
+```bash
+rice completion enable
+```
+
+**Returns**: Completion enabled
+
+#### Disable Completion
+
+```bash
+rice completion disable
+```
+
+**Returns**: Completion disabled
+
+#### Get Completion Status
+
+```bash
+rice completion status
+```
+
+**Returns**: Completion status
+
+---
+
+## Hooks API
+
+### Hook Configuration
+
+```yaml
+hooks:
+  - name: "on-file-save"
+    event: "file_saved"
+    action: "run_command"
+    command: "cargo test"
+    enabled: true
+    
+  - name: "on-test-pass"
+    event: "test_passed"
+    action: "notify"
+    message: "Tests passed!"
+    enabled: true
+```
+
+### Hook Methods
+
+#### List Hooks
+
+```bash
+rice hooks list
+```
+
+**Returns**: Array of hook objects
+
+#### Get Hook
+
+```bash
+rice hooks show on-file-save
+```
+
+**Returns**: Hook object
+
+#### Enable Hook
+
+```bash
+rice hooks enable on-file-save
+```
+
+**Returns**: Hook enabled
+
+#### Disable Hook
+
+```bash
+rice hooks disable on-file-save
+```
+
+**Returns**: Hook disabled
+
+#### Test Hook
+
+```bash
+rice hooks test on-file-save
+```
+
+**Returns**: Hook test result
+
+---
+
+## Data Types
+
+### Message
+
+```json
+{
+  "id": "msg-uuid",
+  "role": "user|assistant|system",
+  "content": "Message content",
+  "timestamp": "2025-12-05T10:30:00Z",
+  "metadata": {
+    "model": "gpt-4",
+    "tokens": 150
+  }
+}
+```
+
+### File
+
+```json
+{
+  "path": "src/main.rs",
+  "language": "rust",
+  "content": "fn main() { ... }",
+  "size": 1024,
+  "modified": "2025-12-05T10:30:00Z"
+}
+```
+
+### Error
+
+```json
+{
+  "code": "ERROR_CODE",
+  "message": "Error message",
+  "details": "Additional details",
+  "timestamp": "2025-12-05T10:30:00Z"
+}
+```
+
+---
+
+## Error Handling
+
+### Error Codes
+
+| Code | Meaning | Solution |
+|------|---------|----------|
+| `ERR_API_KEY_INVALID` | API key is invalid or expired | Regenerate API key |
+| `ERR_CONNECTION_TIMEOUT` | Request timed out | Check network connection |
+| `ERR_RATE_LIMIT_EXCEEDED` | Too many requests | Wait before retrying |
+| `ERR_FILE_NOT_FOUND` | File not found | Verify file path |
+| `ERR_PERMISSION_DENIED` | Permission denied | Check file permissions |
+| `ERR_INVALID_CONFIG` | Configuration is invalid | Validate configuration |
+| `ERR_SESSION_NOT_FOUND` | Session not found | Check session name |
+| `ERR_SPEC_NOT_FOUND` | Specification not found | Check spec name |
+
+### Error Response
+
+```json
+{
+  "error": {
+    "code": "ERR_API_KEY_INVALID",
+    "message": "API key is invalid or expired",
+    "details": "Please regenerate your API key from the provider's dashboard",
+    "timestamp": "2025-12-05T10:30:00Z"
+  }
+}
+```
+
+---
+
+## See Also
+
+- [CLI Commands Reference](./CLI-Commands.md) - CLI command reference
+- [Configuration Guide](./Configuration.md) - Configuration options
+- [Architecture Overview](./Architecture-Overview.md) - System architecture
+- [Developer Guide](./Developer-Guide.md) - Developer documentation
+
+---
+
+*Last updated: December 5, 2025*

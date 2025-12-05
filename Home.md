@@ -12,6 +12,9 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 - [What is RiceCoder?](./What-is-RiceCoder)
 - [Installation & Setup](./Installation-Setup)
 - [Quick Start Guide](./Quick-Start)
+- [User Guide](./User-Guide) - Comprehensive user guide with workflows and best practices
+- [Upgrade Guide](./Upgrade-Guide) - Upgrade to newer versions
+- [Backup & Recovery Guide](./Backup-Recovery-Guide) - Backup and recovery procedures
 
 ### Core Concepts
 - [Spec-Driven Development](./Spec-Driven-Development)
@@ -39,6 +42,10 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
   - [LSP Configuration Guide](./LSP-Configuration)
   - [LSP Architecture](./LSP-Architecture)
   - [LSP Language Support](./LSP-Language-Support)
+  - [External LSP Integration](./External-LSP-Integration) ✅ NEW
+  - [External LSP Configuration](./External-LSP-Configuration) ✅ NEW
+  - [External LSP API Reference](./External-LSP-API-Reference) ✅ NEW
+  - [Custom LSP Servers Guide](./Custom-LSP-Servers) ✅ NEW
 - [Code Completion](./Code-Completion) ✅
   - [Completion Configuration Guide](./Completion-Configuration)
   - [Completion Architecture](./Completion-Architecture)
@@ -51,6 +58,8 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 ### Development
 - [Development Roadmap](./Development-Roadmap)
 - [Architecture Overview](./Architecture-Overview)
+- [Developer Guide](./Developer-Guide) - Development setup, architecture, and contribution guide
+- [API Reference](./API-Reference) - Complete API documentation
 - [Contributing Guide](./Contributing)
 - [Phase 1 Completion](./Phase-1-Completion)
 
@@ -58,6 +67,8 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 - [Glossary](./Glossary)
 - [FAQ](./FAQ)
 - [Troubleshooting](./Troubleshooting)
+- [Support Resources](./Support-Resources) - Support channels and contact information
+- [Community Guidelines](./Community-Guidelines) - Community standards and values
 
 ---
 
@@ -82,6 +93,7 @@ Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implement
 
 ## Latest News
 
+- **Dec 5, 2025**: External LSP Integration documentation complete! ✅ See [External LSP Integration](./External-LSP-Integration.md), [Configuration Guide](./External-LSP-Configuration.md), and [Custom LSP Servers Guide](./Custom-LSP-Servers.md).
 - **Dec 4, 2025**: Code Completion feature complete! ✅ See [Code Completion Guide](./Code-Completion.md) for details.
 - **Dec 4, 2025**: Modes feature complete! ✅ See [Modes Guide](./Modes.md) for details.
 - **Dec 4, 2025**: Sessions feature complete! ✅ See [Sessions Guide](./Sessions.md) for details.
@@ -111,4 +123,4 @@ Phase 1 (Alpha Foundation) is complete. Phase 2 features are now being implement
 
 ---
 
-*Last updated: December 4, 2025*
+*Last updated: December 5, 2025*
