@@ -40,6 +40,9 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
   - [Refactoring Configuration Guide](./Refactoring-Configuration.md)
   - [Refactoring Architecture](./Refactoring-Architecture.md)
   - [Refactoring Patterns Guide](./Refactoring-Patterns.md)
+- [Enhanced Tools](./Enhanced-Tools.md) ✅ NEW
+  - Webfetch, Patch, Todo, Web Search tools
+  - Hybrid MCP provider architecture
 
 ### Phase 3+ Features (Advanced)
 - [LSP Integration](./LSP-Integration) ✅
@@ -97,6 +100,7 @@ All 4 phases complete! Phase 1-3 features are implemented and tested. Phase 4 (B
 
 ## Latest News
 
+- **Dec 6, 2025**: Enhanced Tools feature complete! ✅ See [Enhanced Tools Guide](./Enhanced-Tools.md) for webfetch, patch, todo, and web search tools with hybrid MCP architecture.
 - **Dec 5, 2025**: 🎉 **Beta v0.4.0 Released!** All features validated, hardened, and ready for production use. See [Project Status](./Project-Status.md) for details.
 - **Dec 5, 2025**: Refactoring Engine feature complete! ✅ See [Refactoring-Engine.md](./Refactoring-Engine.md), [Configuration Guide](./Refactoring-Configuration.md), [Architecture](./Refactoring-Architecture.md), and [Patterns Guide](./Refactoring-Patterns.md).
 - **Dec 5, 2025**: Phase 4 (Beta Polishing) complete! Performance optimized, security hardened, UX polished. ✅

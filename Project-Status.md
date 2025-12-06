@@ -91,7 +91,7 @@ rice gen --spec my-feature
 
 **Duration**: Weeks 7-12
 
-**Status**: All Phase 2 features complete (100% of Phase 2)
+**Status**: All Phase 2 features complete (100% of Phase 2) + Enhanced Tools (Phase 5 foundation)
 
 ### Completed Features
 
@@ -103,6 +103,7 @@ rice gen --spec my-feature
 | 4 | Execution Plans | Risk scoring, approval gates, test integration, pause/resume, and rollback | ✅ Complete | 95+ | 84% |
 | 5 | Sessions | Multi-session persistence, sharing, and background agents | ✅ Complete | 55+ | 85% |
 | 6 | Modes | Code/Ask/Vibe modes with Think More toggle | ✅ Complete | 110+ | 87% |
+| 7 | Enhanced Tools | Webfetch, Patch, Todo, Web Search with hybrid MCP architecture | ✅ Complete | 85+ | 86% |
 
 ### Planned Features
 
