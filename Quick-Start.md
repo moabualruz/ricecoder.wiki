@@ -326,12 +326,77 @@ Check file permissions:
 ls -la .agent/
 ```
 
+## Phase 6 Features (Beta v0.6.0)
+
+RiceCoder now includes powerful infrastructure features:
+
+### Multi-Project Orchestration
+
+Manage multiple projects as one workspace:
+
+```bash
+# Create workspace
+ricecoder workspace create my-app
+ricecoder workspace add-project ./frontend ./backend
+
+# Build all projects
+ricecoder orchestrate build --workspace my-app --parallel
+```
+
+**Learn more**: [Orchestration Guide](./Orchestration.md)
+
+### Domain-Specific Agents
+
+Get specialized AI for your domain:
+
+```bash
+# Automatic domain detection
+ricecoder chat
+
+# Or explicit selection
+ricecoder chat --agent frontend
+```
+
+**Learn more**: [Domain-Specific Agents](./Domain-Agents.md)
+
+### Learning & Personalization
+
+System learns from your usage:
+
+```bash
+# View what system learned
+ricecoder learning analytics
+
+# Apply learned rules
+ricecoder learning enable-rule <rule-id>
+```
+
+**Learn more**: [Learning System](./Learning-System.md)
+
+### Undo/Redo with Snapshots
+
+Experiment safely with full history:
+
+```bash
+# Create snapshot
+ricecoder snapshot create --name "Before refactoring"
+
+# Undo operations
+ricecoder undo
+
+# Restore snapshot
+ricecoder snapshot restore <snapshot-id>
+```
+
+**Learn more**: [Undo/Redo System](./Undo-Redo-System.md)
+
 ## Next Steps
 
 1. **[Configuration Guide](./Configuration)** - Customize RiceCoder
 2. **[CLI Commands](./CLI-Commands)** - Learn all commands
 3. **[Spec-Driven Development](./Spec-Driven-Development)** - Master specs
 4. **[TUI Interface](./TUI-Interface)** - Navigate the interface
+5. **[Phase 6 Features](#phase-6-features-beta-v060)** - Explore new infrastructure features
 
 ## Getting Help
 
