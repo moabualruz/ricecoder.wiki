@@ -1,8 +1,8 @@
 # Development Roadmap
 
-**Current Status**: Beta v0.4.0 Released ✅ | All 4 Phases Complete 🎉
+**Current Status**: Beta v0.2.0 Released ✅ | Phase 2 Complete 🎉
 
-**Last Updated**: December 5, 2025
+**Last Updated**: December 8, 2025
 
 ---
 
@@ -29,8 +29,8 @@ RiceCoder development is organized into 7 phases, each building on the previous 
 
 - **Phase 1**: Alpha Foundation (Weeks 1-6) ✅ COMPLETE (v0.1.0)
 - **Phase 2**: Beta Enhanced Features (Weeks 7-12) ✅ COMPLETE (v0.2.0)
-- **Phase 3**: Beta MVP Features (Weeks 13-16) ✅ COMPLETE (v0.3.0)
-- **Phase 4**: Beta Validation and Hardening (Post-Phase 3) ✅ COMPLETE (v0.4.0)
+- **Phase 3**: Beta MVP Features (Weeks 13-16) ⏳ IN PROGRESS (v0.3.0)
+- **Phase 4**: Beta Validation and Hardening (Post-Phase 3) 📋 PLANNED (v0.4.0)
 - **Phase 5**: Beta Foundation Features (Post-Phase 4) 📋 PLANNED (v0.5.0)
 - **Phase 6**: Beta Infrastructure Features (Post-Phase 5) 📋 PLANNED (v0.6.0)
 - **Phase 7**: Beta Integration Features (Post-Phase 6) 📋 PLANNED (v0.7.0)
@@ -89,19 +89,32 @@ rice config set provider ollama
 
 ---
 
-## Phase 2: Beta Enhanced Features 🚀 STARTING
+## Phase 2: Beta Enhanced Features ✅ COMPLETE
 
 **Duration**: Weeks 7-12
 
-**Status**: Planning and design complete
+**Status**: All 7 features complete and tested
 
 ### Completed Features
 
 | Feature | Description | Status |
 |---------|-------------|--------|
 | Code Generation | Spec-driven code generation | ✅ Complete |
+| Multi-Agent | Specialized agents framework | ✅ Complete |
+| Workflows | Declarative workflow execution | ✅ Complete |
+| Execution Plans | Risk scoring and validation | ✅ Complete |
+| Sessions | Multi-session persistence | ✅ Complete |
+| Modes | Code/Ask/Vibe modes with Think More | ✅ Complete |
+| Conversation Sharing | Share sessions with team members via shareable links | ✅ Complete |
 
-**Learn more**: [Code Generation Guide](./Code-Generation.md)
+**Learn more**: 
+- [Code Generation Guide](./Code-Generation.md)
+- [Multi-Agent Framework Guide](./Multi-Agent-Framework.md)
+- [Workflows & Execution Guide](./Workflows-Execution.md)
+- [Execution Plans Guide](./Execution-Plans.md)
+- [Sessions Guide](./Sessions.md)
+- [Modes Guide](./Modes.md)
+- [Conversation Sharing Guide](./Conversation-Sharing.md)
 
 ### Code Generation ✅
 
@@ -127,45 +140,7 @@ rice gen --spec my-feature
 - Conflict detection and resolution
 - Rollback support
 
-### Completed Features (continued)
 
-| Feature | Description | Status |
-|---------|-------------|--------|
-| Multi-Agent | Specialized agents framework | ✅ Complete |
-
-**Learn more**: [Multi-Agent Framework Guide](./Multi-Agent-Framework.md)
-
-### Completed Features (continued)
-
-| Feature | Description | Status |
-|---------|-------------|--------|
-| Workflows | Declarative workflow execution | ✅ Complete |
-
-**Learn more**: [Workflows & Execution Guide](./Workflows-Execution.md)
-
-### Completed Features (continued)
-
-| Feature | Description | Status |
-|---------|-------------|--------|
-| Execution Plans | Risk scoring and validation | ✅ Complete |
-
-**Learn more**: [Execution Plans Guide](./Execution-Plans.md)
-
-### Completed Features (continued)
-
-| Feature | Description | Status |
-|---------|-------------|--------|
-| Sessions | Multi-session persistence | ✅ Complete |
-
-**Learn more**: [Sessions Guide](./Sessions.md)
-
-### Completed Features (continued)
-
-| Feature | Description | Status |
-|---------|-------------|--------|
-| Modes | Code/Ask/Vibe modes with Think More | ✅ Complete |
-
-**Learn more**: [Modes Guide](./Modes.md)
 
 ### Multi-Agent Framework ✅
 
@@ -615,7 +590,8 @@ Post-Phase3: Phase 4 - Beta Polishing 📋 (v0.4.0 - still Beta)
 Post-Phase4: Phase 5 - Production Release 📋 (v1.0.0 - after feedback)
 Post-v1.0:  Phase 6 - Advanced Features 📋
 
-Beta Release v0.3.0: End of Week 16
+Beta Release v0.2.0: December 8, 2025 ✅ (Phase 2 Complete)
+Beta Release v0.3.0: End of Week 16 (Phase 3)
 Beta Release v0.4.0: Post-Phase 3 (feedback gathering begins)
 Production Release v1.0.0: Post-Phase 4 (after community feedback integration)
 ```
@@ -638,6 +614,9 @@ Production Release v1.0.0: Post-Phase 4 (after community feedback integration)
 - [x] Execution plans with risk scoring
 - [x] Sessions persist across restarts
 - [x] Modes (code/ask/vibe) switchable with Think More
+- [x] Conversation sharing with shareable links works
+- [x] Read-only access enforcement implemented
+- [x] Permission-based data filtering working
 
 ### Phase 3 ⏳ (Beta v0.3.0)
 - [ ] LSP provides semantic understanding
@@ -715,6 +694,9 @@ See [Contributing Guide](./Contributing) for details.
 - [x] Workflow execution
 - [x] Execution plans with risk scoring
 - [x] Session persistence
+- [x] Conversation sharing with shareable links
+- [x] Read-only access enforcement
+- [x] Permission-based data filtering
 
 ### Beta Release (v0.3.0 - End of Phase 3) ⏳
 - [ ] LSP integration
@@ -762,4 +744,4 @@ Have ideas or feedback? Join the discussion:
 
 ---
 
-*Last updated: December 4, 2025*
+*Last updated: December 8, 2025*
