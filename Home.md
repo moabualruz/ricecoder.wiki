@@ -56,6 +56,9 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 - [Code Completion](./Code-Completion) ✅
   - [Completion Configuration Guide](./Completion-Configuration)
   - [Completion Architecture](./Completion-Architecture)
+- [IDE Integration](./IDE-Integration) ✅ NEW
+  - [VS Code Extension Guide](./VS-Code-Extension)
+  - [Terminal Editor Integration Guide](./Terminal-Editor-Integration)
 - [Hooks System](./Hooks-System) ✅
   - [Hooks Configuration Guide](./Hooks-Configuration)
   - [Hooks Events Guide](./Hooks-Events)
@@ -100,6 +103,7 @@ All 4 phases complete! Phase 1-3 features are implemented and tested. Phase 4 (B
 
 ## Latest News
 
+- **Dec 9, 2025**: IDE Integration feature complete! ✅ See [IDE Integration Guide](./IDE-Integration.md), [VS Code Extension Guide](./VS-Code-Extension.md), and [Terminal Editor Integration Guide](./Terminal-Editor-Integration.md).
 - **Dec 6, 2025**: Enhanced Tools feature complete! ✅ See [Enhanced Tools Guide](./Enhanced-Tools.md) for webfetch, patch, todo, and web search tools with hybrid MCP architecture.
 - **Dec 5, 2025**: 🎉 **Beta v0.4.0 Released!** All features validated, hardened, and ready for production use. See [Project Status](./Project-Status.md) for details.
 - **Dec 5, 2025**: Refactoring Engine feature complete! ✅ See [Refactoring-Engine.md](./Refactoring-Engine.md), [Configuration Guide](./Refactoring-Configuration.md), [Architecture](./Refactoring-Architecture.md), and [Patterns Guide](./Refactoring-Patterns.md).
@@ -134,4 +138,4 @@ All 4 phases complete! Phase 1-3 features are implemented and tested. Phase 4 (B
 
 ---
 
-*Last updated: December 5, 2025*
+*Last updated: December 9, 2025*
