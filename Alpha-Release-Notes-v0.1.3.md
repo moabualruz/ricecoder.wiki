@@ -1,16 +1,16 @@
-# Beta Release Notes - v0.3.0
+# Alpha Release Notes - v0.1.3
 
 **Release Date**: December 5, 2025
 
-**Status**: Beta Release 🚀
+**Status**: Alpha Release 🚀
 
-**Version**: 0.3.0-beta
+**Version**: 0.1.3-alpha
 
 ---
 
 ## Overview
 
-RiceCoder Beta v0.3.0 introduces three critical MVP features that bring semantic understanding, intelligent code completion, and event-driven automation to the platform. This release completes Phase 3 and represents a significant milestone toward production readiness.
+RiceCoder Alpha v0.1.3 introduces three critical MVP features that bring semantic understanding, intelligent code completion, and event-driven automation to the platform. This release completes Phase 3 and represents a significant milestone toward production readiness.
 
 ## What's New
 
@@ -96,7 +96,7 @@ cargo build --release
 ### From Crates.io
 
 ```bash
-cargo install ricecoder --version 0.3.0-beta
+cargo install ricecoder --version 0.1.3-alpha
 ```
 
 ---
@@ -221,7 +221,7 @@ None. This is a backward-compatible release.
 
 ## What's Coming in Phase 4
 
-### Beta v0.4.0 (Polishing & Hardening)
+### Alpha v0.1.4 (Polishing & Hardening)
 
 - Performance optimization
 - Security hardening
@@ -251,5 +251,5 @@ RiceCoder is licensed under the MIT License. See [LICENSE](../LICENSE.md) for de
 ---
 
 **Release Date**: December 5, 2025
-**Status**: Beta Release 🚀
-**Next Release**: Beta v0.4.0 (Phase 4)
+**Status**: Alpha Release 🚀
+**Next Release**: Alpha v0.1.4 (Phase 4)

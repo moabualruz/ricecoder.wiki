@@ -2,7 +2,7 @@
 
 **Status**: ✅ Complete
 
-**Last Updated**: December 3, 2025
+**Last Updated**: December 9, 2025
 
 ---
 
@@ -10,89 +10,381 @@
 
 This guide helps you resolve common issues with RiceCoder. Issues are organized by category with step-by-step solutions and links to relevant documentation.
 
-## Table of Contents
+## Quick Navigation
 
-- [Setup Issues](#setup-issues)
-- [Configuration Issues](#configuration-issues)
-- [Usage Issues](#usage-issues)
-- [Performance Issues](#performance-issues)
-- [Integration Issues](#integration-issues)
-- [Error Messages](#error-messages)
-- [Getting Help](#getting-help)
-
----
-
-## Setup Issues
-
-### Issue: Installation Fails on Windows
-
-**Problem**: RiceCoder installation fails with permission or path-related errors on Windows.
-
-**Solution**:
-
-1. Ensure you have administrator privileges
-2. Disable antivirus temporarily during installation
-3. Check that your Windows PATH environment variable is not corrupted
-4. Try installing to a different directory without spaces in the path
-5. If using WSL, ensure WSL2 is properly configured
-6. Restart your terminal after installation completes
-
-**Related Documentation**: [Installation Setup](./Installation-Setup.md)
+- **[Installation Issues](#installation-issues)** - Installation and setup problems
+- **[Setup Issues](#setup-issues)** - Platform-specific setup problems
+- **[Configuration Issues](#configuration-issues)** - Configuration and API key problems
+- **[Usage Issues](#usage-issues)** - Runtime and usage problems
+- **[Performance Issues](#performance-issues)** - Speed and resource problems
+- **[Integration Issues](#integration-issues)** - IDE and tool integration
+- **[Error Messages](#error-messages)** - Common error messages and solutions
+- **[Getting Help](#getting-help)** - Support resources
 
 ---
 
-### Issue: Installation Fails on macOS
+## Installation Issues
 
-**Problem**: RiceCoder installation fails with Homebrew or permission errors on macOS.
-
-**Solution**:
-
-1. Ensure Homebrew is properly installed: `brew --version`
-2. Update Homebrew: `brew update`
-3. Check for permission issues: `sudo chown -R $(whoami) /usr/local/Cellar`
-4. If using M1/M2 Mac, ensure you're using the ARM64 version
-5. Try installing from source if binary installation fails
-6. Check that your macOS version is supported (10.13+)
-
-**Related Documentation**: [Installation Setup](./Installation-Setup.md)
-
----
-
-### Issue: Installation Fails on Linux
-
-**Problem**: RiceCoder installation fails with missing dependencies or permission errors on Linux.
-
-**Solution**:
-
-1. Ensure required dependencies are installed:
-   - Ubuntu/Debian: `sudo apt-get install build-essential libssl-dev`
-   - Fedora/RHEL: `sudo dnf install gcc openssl-devel`
-   - Arch: `sudo pacman -S base-devel openssl`
-2. Check that you have write permissions to the installation directory
-3. Ensure your Linux distribution is supported (Ubuntu 18.04+, Fedora 30+, etc.)
-4. Try installing to your home directory instead of system directories
-5. Check available disk space: `df -h`
-
-**Related Documentation**: [Installation Setup](./Installation-Setup.md)
-
----
-
-### Issue: Command Not Found After Installation
+### Issue: Installation Fails with "Command not found"
 
 **Problem**: After installation, `rice` command is not found in terminal.
 
 **Solution**:
 
-1. Verify installation completed successfully: `rice --version`
-2. Restart your terminal or shell session
-3. Check that the installation directory is in your PATH:
-   - Windows: Check System Properties → Environment Variables
-   - macOS/Linux: Check `echo $PATH`
-4. If using a custom shell (zsh, fish), reload shell configuration:
+1. **Restart your terminal** - Close and reopen terminal window
+2. **Verify installation completed**:
+   ```bash
+   rice --version
+   ```
+3. **Check PATH environment variable**:
+   - Linux/macOS: `echo $PATH`
+   - Windows: `echo %PATH%`
+4. **Verify binary location**:
+   - Linux/macOS: `which rice`
+   - Windows: `where rice`
+5. **Reload shell configuration** (if using custom shell):
    - zsh: `source ~/.zshrc`
    - fish: `source ~/.config/fish/config.fish`
-5. Try reinstalling RiceCoder
-6. Check installation logs for errors
+   - bash: `source ~/.bashrc`
+6. **Reinstall if needed**:
+   ```bash
+   cargo install ricecoder
+   ```
+
+**Related Documentation**: [Installation Setup Guide](./Installation-Setup.md)
+
+---
+
+### Issue: Installation Fails with Permission Errors
+
+**Problem**: Installation fails with "Permission denied" or similar errors.
+
+**Solution**:
+
+1. **Check current permissions**:
+   ```bash
+   ls -la ~/.cargo/bin/rice
+   ```
+
+2. **Fix permissions**:
+   ```bash
+   chmod +x ~/.cargo/bin/rice
+   chmod 755 ~/.cargo/bin/
+   ```
+
+3. **For project directory**:
+   ```bash
+   chmod 755 .agent/
+   chmod 644 .agent/config.yaml
+   ```
+
+4. **Try installing to home directory**:
+   ```bash
+   cargo install --root ~/.local ricecoder
+   ```
+
+5. **Add to PATH if needed**:
+   ```bash
+   export PATH="$HOME/.local/bin:$PATH"
+   ```
+
+**Related Documentation**: [Installation Setup Guide](./Installation-Setup.md)
+
+---
+
+### Issue: Checksum Verification Failed (Curl Installation)
+
+**Problem**: Curl installation fails with "Checksum verification failed" error.
+
+**Solution**:
+
+1. **Re-run installation script**:
+   ```bash
+   curl -fsSL https://install.ricecoder.dev | sh
+   ```
+
+2. **Check network connection**:
+   ```bash
+   ping github.com
+   ```
+
+3. **Try alternative installation method**:
+   ```bash
+   # Use Cargo instead
+   cargo install ricecoder
+   
+   # Or use Docker
+   docker pull moabualruz/ricecoder:latest
+   
+   # Or use npm
+   npm install -g ricecoder
+   ```
+
+4. **Manually verify checksum**:
+   ```bash
+   sha256sum ricecoder-linux-x86_64
+   cat ricecoder-linux-x86_64.sha256
+   ```
+
+5. **Check file integrity**:
+   ```bash
+   file ricecoder-linux-x86_64
+   ```
+
+**Related Documentation**: [Installation Setup Guide](./Installation-Setup.md)
+
+---
+
+### Issue: Docker Image Not Found
+
+**Problem**: Docker can't find or pull RiceCoder image.
+
+**Solution**:
+
+1. **Pull the image**:
+   ```bash
+   docker pull moabualruz/ricecoder:latest
+   ```
+
+2. **Verify Docker is running**:
+   ```bash
+   docker ps
+   ```
+
+3. **Check internet connection**:
+   ```bash
+   ping docker.io
+   ```
+
+4. **List available images**:
+   ```bash
+   docker images
+   ```
+
+5. **Try specific version**:
+   ```bash
+   docker pull moabualruz/ricecoder:v0.1.6
+   ```
+
+6. **Check Docker Hub**:
+   - Visit https://hub.docker.com/r/moabualruz/ricecoder
+
+**Related Documentation**: [Docker Setup Guide](./Docker-Setup.md)
+
+---
+
+### Issue: npm Installation Fails
+
+**Problem**: npm installation fails with permission or network errors.
+
+**Solution**:
+
+1. **Verify npm is installed**:
+   ```bash
+   npm --version
+   ```
+
+2. **Update npm**:
+   ```bash
+   npm install -g npm@latest
+   ```
+
+3. **Clear npm cache**:
+   ```bash
+   npm cache clean --force
+   ```
+
+4. **Try installation again**:
+   ```bash
+   npm install -g ricecoder
+   ```
+
+5. **Check npm registry**:
+   ```bash
+   npm config get registry
+   ```
+
+6. **Use sudo if needed** (not recommended):
+   ```bash
+   sudo npm install -g ricecoder
+   ```
+
+**Related Documentation**: [Installation Setup Guide](./Installation-Setup.md)
+
+---
+
+### Issue: Homebrew Installation Fails (macOS)
+
+**Problem**: Homebrew installation fails with errors.
+
+**Solution**:
+
+1. **Verify Homebrew is installed**:
+   ```bash
+   brew --version
+   ```
+
+2. **Update Homebrew**:
+   ```bash
+   brew update
+   ```
+
+3. **Fix permission issues**:
+   ```bash
+   sudo chown -R $(whoami) /usr/local/Cellar
+   ```
+
+4. **For M1/M2 Mac**, ensure ARM64 version:
+   ```bash
+   uname -m  # Should show arm64
+   ```
+
+5. **Try installing from source**:
+   ```bash
+   cargo install ricecoder
+   ```
+
+6. **Check Homebrew formula**:
+   ```bash
+   brew info ricecoder
+   ```
+
+**Related Documentation**: [Installation Setup Guide](./Installation-Setup.md)
+
+---
+
+### Issue: Installation Fails on Windows
+
+**Problem**: Installation fails with path or permission errors on Windows.
+
+**Solution**:
+
+1. **Run as Administrator** - Right-click terminal and select "Run as Administrator"
+
+2. **Disable antivirus temporarily** during installation
+
+3. **Check Windows PATH**:
+   - Settings → System → About → Advanced system settings
+   - Environment Variables → PATH
+
+4. **Install to directory without spaces**:
+   ```bash
+   cargo install --root "C:\Program Files\RiceCoder" ricecoder
+   ```
+
+5. **If using WSL**, ensure WSL2 is properly configured:
+   ```bash
+   wsl --list --verbose
+   ```
+
+6. **Restart terminal** after installation completes
+
+**Related Documentation**: [Installation Setup Guide](./Installation-Setup.md)
+
+---
+
+### Issue: Installation Fails on Linux
+
+**Problem**: Installation fails with missing dependencies.
+
+**Solution**:
+
+1. **Install required dependencies**:
+   ```bash
+   # Ubuntu/Debian
+   sudo apt-get install build-essential libssl-dev pkg-config
+
+   # Fedora/RHEL
+   sudo dnf install gcc openssl-devel
+
+   # Arch
+   sudo pacman -S base-devel openssl
+   ```
+
+2. **Check available disk space**:
+   ```bash
+   df -h
+   ```
+
+3. **Verify Linux distribution** is supported (Ubuntu 18.04+, Fedora 30+, etc.)
+
+4. **Try installing to home directory**:
+   ```bash
+   cargo install --root ~/.local ricecoder
+   ```
+
+5. **Check for conflicting packages**:
+   ```bash
+   which rice
+   ```
+
+**Related Documentation**: [Installation Setup Guide](./Installation-Setup.md)
+
+---
+
+## Setup Issues
+
+### Issue: Initialization Fails
+
+**Problem**: `rice init` command fails or doesn't create configuration files.
+
+**Solution**:
+
+1. **Check directory permissions**:
+   ```bash
+   ls -la
+   ```
+
+2. **Verify write permissions**:
+   ```bash
+   touch test.txt && rm test.txt
+   ```
+
+3. **Try initialization again**:
+   ```bash
+   rice init
+   ```
+
+4. **Check for existing configuration**:
+   ```bash
+   ls -la ~/.ricecoder/
+   ls -la .agent/
+   ```
+
+5. **Reset configuration if corrupted**:
+   ```bash
+   rice config reset
+   ```
+
+**Related Documentation**: [Installation Setup](./Installation-Setup.md)
+
+---
+
+### Issue: Configuration Directory Not Created
+
+**Problem**: `~/.ricecoder/` directory is not created after initialization.
+
+**Solution**:
+
+1. **Create directory manually**:
+   ```bash
+   mkdir -p ~/.ricecoder/
+   ```
+
+2. **Check permissions**:
+   ```bash
+   chmod 755 ~/.ricecoder/
+   ```
+
+3. **Try initialization again**:
+   ```bash
+   rice init
+   ```
+
+4. **Verify directory was created**:
+   ```bash
+   ls -la ~/.ricecoder/
+   ```
 
 **Related Documentation**: [Installation Setup](./Installation-Setup.md)
 
@@ -455,6 +747,69 @@ This guide helps you resolve common issues with RiceCoder. Issues are organized 
 ---
 
 ## Error Messages
+
+### Installation Error Messages
+
+#### "Binary not found in PATH"
+
+**Meaning**: The installed binary is not accessible from command line.
+
+**Solution**:
+1. Verify installation completed: `rice --version`
+2. Check PATH environment variable: `echo $PATH`
+3. Verify binary location: `which rice` or `where rice`
+4. Add to PATH if needed: `export PATH="$HOME/.cargo/bin:$PATH"`
+5. Restart terminal
+
+**Related Documentation**: [Installation Setup](./Installation-Setup.md)
+
+---
+
+#### "Checksum mismatch"
+
+**Meaning**: Downloaded file doesn't match expected checksum (possible corruption or tampering).
+
+**Solution**:
+1. Delete corrupted file
+2. Re-download from official source
+3. Verify checksum matches: `sha256sum -c ricecoder.sha256`
+4. Try alternative installation method
+5. Check network connection for interruptions
+
+**Related Documentation**: [Installation Setup](./Installation-Setup.md)
+
+---
+
+#### "Insufficient disk space"
+
+**Meaning**: Not enough disk space to complete installation.
+
+**Solution**:
+1. Check available disk space: `df -h`
+2. Free up disk space (delete old files, clear cache)
+3. Try installing to different disk/partition
+4. Use Docker for containerized installation (no disk space needed)
+
+**Related Documentation**: [Installation Setup](./Installation-Setup.md)
+
+---
+
+#### "Network error during download"
+
+**Meaning**: Network connection interrupted during download.
+
+**Solution**:
+1. Check internet connection: `ping github.com`
+2. Try again (may be temporary)
+3. Use VPN if ISP blocks downloads
+4. Try alternative installation method
+5. Check firewall/proxy settings
+
+**Related Documentation**: [Installation Setup](./Installation-Setup.md)
+
+---
+
+### Configuration Error Messages
 
 ### "API Key Invalid"
 

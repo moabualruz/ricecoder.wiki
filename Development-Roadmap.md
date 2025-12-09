@@ -1,40 +1,40 @@
 # Development Roadmap
 
-**Current Status**: Beta v0.2.0 Released ✅ | Phase 2 Complete 🎉
+**Current Status**: Alpha v0.1.6 Released ✅ | Phase 6 Complete 🎉
 
-**Last Updated**: December 8, 2025
+**Last Updated**: December 9, 2025
 
 ---
 
 ## Release Strategy
 
-RiceCoder follows a phased release strategy with extended Beta testing before production release:
+RiceCoder follows a phased release strategy with extended Alpha testing before production release:
 
-- **Alpha (v0.1.0)** ✅ - Phase 1: Foundation features
-- **Beta (v0.2.0)** ✅ - Phase 2: Enhanced features
-- **Beta (v0.3.0)** ✅ - Phase 3: MVP features
-- **Beta (v0.4.0)** ✅ - Phase 4: Polished and hardened (current)
-- **Beta (v0.5.0)** 📋 - Phase 5: Foundation features (planned)
-- **Beta (v0.6.0)** 📋 - Phase 6: Infrastructure features (planned)
-- **Beta (v0.7.0)** 📋 - Phase 7: Integration features (planned)
-- **Production (v1.0.0)** 📋 - Production release (future)
+- **Alpha (v0.1.1)** ✅ - Phase 1: Foundation features
+- **Alpha (v0.1.2)** ✅ - Phase 2: Enhanced features
+- **Alpha (v0.1.3)** ✅ - Phase 3: MVP features
+- **Alpha (v0.1.4)** ✅ - Phase 4: Polished and hardened
+- **Alpha (v0.1.5)** ✅ - Phase 5: Foundation features
+- **Alpha (v0.1.6)** ✅ - Phase 6: Infrastructure features (current)
+- **Alpha (v0.1.7)** 🚀 - Phase 7: Integration features (in progress)
+- **Alpha (v0.1.8)** 📋 - Phase 8: Production readiness (planned)
 
-**Why Extended Beta?** We're gathering user feedback, identifying edge cases, optimizing performance, and hardening security before the production release.
+**Why Extended Alpha?** We're gathering user feedback, identifying edge cases, optimizing performance, and hardening security before the production release.
 
 ---
 
 ## Overview
 
-RiceCoder development is organized into 7 phases, each building on the previous one:
+RiceCoder development is organized into 8 phases, each building on the previous one:
 
-- **Phase 1**: Alpha Foundation (Weeks 1-6) ✅ COMPLETE (v0.1.0)
-- **Phase 2**: Beta Enhanced Features (Weeks 7-12) ✅ COMPLETE (v0.2.0)
-- **Phase 3**: Beta MVP Features (Weeks 13-16) ⏳ IN PROGRESS (v0.3.0)
-- **Phase 4**: Beta Validation and Hardening (Post-Phase 3) 📋 PLANNED (v0.4.0)
-- **Phase 5**: Beta Foundation Features (Post-Phase 4) 📋 PLANNED (v0.5.0)
-- **Phase 6**: Beta Infrastructure Features (Post-Phase 5) 📋 PLANNED (v0.6.0)
-- **Phase 7**: Beta Integration Features (Post-Phase 6) 📋 PLANNED (v0.7.0)
-- **Production**: Production Release (Post-Phase 7) 📋 PLANNED (v1.0.0)
+- **Phase 1**: Alpha Foundation (Weeks 1-6) ✅ COMPLETE (v0.1.1)
+- **Phase 2**: Alpha Enhanced Features (Weeks 7-12) ✅ COMPLETE (v0.1.2)
+- **Phase 3**: Alpha MVP Features (Weeks 13-16) ✅ COMPLETE (v0.1.3)
+- **Phase 4**: Alpha Validation and Hardening (Post-Phase 3) ✅ COMPLETE (v0.1.4)
+- **Phase 5**: Alpha Foundation Features (Post-Phase 4) ✅ COMPLETE (v0.1.5)
+- **Phase 6**: Alpha Infrastructure Features (Post-Phase 5) ✅ COMPLETE (v0.1.6)
+- **Phase 7**: Alpha Integration Features (Post-Phase 6) 🚀 IN PROGRESS (v0.1.7)
+- **Phase 8**: Alpha Production Readiness (Post-Phase 7) 📋 PLANNED (v0.1.8)
 
 ---
 
@@ -89,7 +89,7 @@ rice config set provider ollama
 
 ---
 
-## Phase 2: Beta Enhanced Features ✅ COMPLETE
+## Phase 2: Alpha Enhanced Features ✅ COMPLETE
 
 **Duration**: Weeks 7-12
 
@@ -259,13 +259,13 @@ rice chat --mode think-more
 
 ---
 
-## Phase 3: Beta MVP Features ⏳ IN PROGRESS
+## Phase 3: Alpha MVP Features ⏳ IN PROGRESS
 
 **Duration**: Weeks 13-16 (January 16 - February 13, 2026)
 
 **Status**: Design complete, implementation starting
 
-**Release**: Beta v0.3.0 (not production)
+**Release**: Alpha v0.1.3 (not production)
 
 ### Planned Features
 
@@ -334,15 +334,15 @@ hooks:
 
 ---
 
-## Phase 4: Beta Polishing 📋 PLANNED
+## Phase 4: Alpha Polishing 📋 PLANNED
 
 **Duration**: Post-Phase 3 (after Phase 3 completion)
 
 **Status**: Design complete
 
-**Release**: Beta v0.4.0 (still Beta, not production)
+**Release**: Alpha v0.1.4 (still Alpha, not production)
 
-**Note**: Phase 4 remains in Beta. After community feedback and contributions are gathered, we'll move to Phase 5 for production release.
+**Note**: Phase 4 remains in Alpha. After community feedback and contributions are gathered, we'll move to Phase 5 for production release.
 
 ### Planned Features
 
@@ -352,7 +352,7 @@ hooks:
 | Security Hardening | Security audit, best practices, hardening | 📋 Planned |
 | User Experience Polish | Error messages, onboarding, accessibility | 📋 Planned |
 | Documentation & Support | Comprehensive docs, guides, support resources | 📋 Planned |
-| Beta Release | Beta v0.4.0 release, feedback gathering | 📋 Planned |
+| Alpha Release | Alpha v0.1.4 release, feedback gathering | 📋 Planned |
 
 ### Performance Optimization
 
@@ -441,20 +441,20 @@ Comprehensive documentation and support:
 
 **Release**: Production v1.0.0
 
-**Note**: Phase 5 begins after Beta v0.4.0 release. We'll integrate community feedback and contributions before moving to production.
+**Note**: Phase 5 begins after Alpha v0.1.4 release. We'll integrate community feedback and contributions before moving to production.
 
 ### Planned Features
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| Feedback Integration | Incorporate community feedback from Beta | 📋 Planned |
+| Feedback Integration | Incorporate community feedback from Alpha | 📋 Planned |
 | Contributions | Integrate community contributions | 📋 Planned |
 | Final Validation | Comprehensive testing and validation | 📋 Planned |
 | Production Release | Official v1.0.0 release | 📋 Planned |
 
 ### Feedback Integration
 
-Incorporate community feedback from Beta releases:
+Incorporate community feedback from Alpha releases:
 
 ```bash
 # Review feedback
@@ -583,16 +583,16 @@ rice ide install jetbrains
 ## Timeline
 
 ```text
-Week 1-6:   Phase 1 - Alpha Foundation ✅ (v0.1.0)
-Week 7-12:  Phase 2 - Beta Enhanced Features ✅ (v0.2.0)
-Week 13-16: Phase 3 - Beta MVP Features ⏳ (v0.3.0)
-Post-Phase3: Phase 4 - Beta Polishing 📋 (v0.4.0 - still Beta)
+Week 1-6:   Phase 1 - Alpha Foundation ✅ (v0.1.1)
+Week 7-12:  Phase 2 - Alpha Enhanced Features ✅ (v0.1.2)
+Week 13-16: Phase 3 - Alpha MVP Features ⏳ (v0.1.3)
+Post-Phase3: Phase 4 - Alpha Polishing 📋 (v0.1.4 - still Alpha)
 Post-Phase4: Phase 5 - Production Release 📋 (v1.0.0 - after feedback)
 Post-v1.0:  Phase 6 - Advanced Features 📋
 
-Beta Release v0.2.0: December 8, 2025 ✅ (Phase 2 Complete)
-Beta Release v0.3.0: End of Week 16 (Phase 3)
-Beta Release v0.4.0: Post-Phase 3 (feedback gathering begins)
+Alpha Release v0.1.2: December 8, 2025 ✅ (Phase 2 Complete)
+Alpha Release v0.1.3: End of Week 16 (Phase 3)
+Alpha Release v0.1.4: Post-Phase 3 (feedback gathering begins)
 Production Release v1.0.0: Post-Phase 4 (after community feedback integration)
 ```
 
@@ -600,14 +600,14 @@ Production Release v1.0.0: Post-Phase 4 (after community feedback integration)
 
 ## Success Criteria
 
-### Phase 1 ✅ (Alpha v0.1.0)
+### Phase 1 ✅ (Alpha v0.1.1)
 - [x] CLI commands work (init, gen, chat, config)
 - [x] TUI displays chat interface
 - [x] At least 3 AI providers work
 - [x] Specs can be loaded and parsed
 - [x] Files can be read/written safely
 
-### Phase 2 ✅ (Beta v0.2.0)
+### Phase 2 ✅ (Alpha v0.1.2)
 
 - [x] Code generation from specs works
 - [x] Multi-agent framework operational
@@ -618,20 +618,20 @@ Production Release v1.0.0: Post-Phase 4 (after community feedback integration)
 - [x] Read-only access enforcement implemented
 - [x] Permission-based data filtering working
 
-### Phase 3 ⏳ (Beta v0.3.0)
+### Phase 3 ⏳ (Alpha v0.1.3)
 - [ ] LSP provides semantic understanding
 - [ ] Tab completion works
 - [ ] Hooks trigger on events
 - [ ] Performance targets met (<2s response)
-- [ ] Ready for Beta release (not production)
+- [ ] Ready for Alpha release (not production)
 
-### Phase 4 📋 (Beta v0.4.0)
+### Phase 4 📋 (Alpha v0.1.4)
 - [ ] Performance optimized
 - [ ] Security audit complete and hardened
 - [ ] User experience polished
 - [ ] Documentation comprehensive
 - [ ] Community feedback gathered
-- [ ] Ready for Beta release (v0.4.0)
+- [ ] Ready for Alpha release (v0.1.4)
 
 ### Phase 5 📋 (Production v1.0.0)
 - [ ] Community feedback integrated
@@ -681,13 +681,13 @@ See [Contributing Guide](./Contributing) for details.
 
 ## Milestones
 
-### Alpha Release (v0.1.0 - End of Phase 1) ✅
+### Alpha Release (v0.1.1 - End of Phase 1) ✅
 - ✅ Core infrastructure complete
 - ✅ Basic chat functionality
 - ✅ Multi-provider support
 - ✅ Local model support
 
-### Beta Release (v0.2.0 - End of Phase 2) ✅
+### Alpha Release (v0.1.2 - End of Phase 2) ✅
 
 - [x] Code generation working
 - [x] Multi-agent framework
@@ -698,19 +698,19 @@ See [Contributing Guide](./Contributing) for details.
 - [x] Read-only access enforcement
 - [x] Permission-based data filtering
 
-### Beta Release (v0.3.0 - End of Phase 3) ⏳
+### Alpha Release (v0.1.3 - End of Phase 3) ⏳
 - [ ] LSP integration
 - [ ] Code completion
 - [ ] Hooks system
 - [ ] Performance targets met
-- [ ] Ready for Beta release (not production)
+- [ ] Ready for Alpha release (not production)
 
-### Beta Release (v0.4.0 - End of Phase 4) 📋
+### Alpha Release (v0.1.4 - End of Phase 4) 📋
 - [ ] Performance optimized
 - [ ] Security hardened
 - [ ] User experience polished
 - [ ] Documentation comprehensive
-- [ ] Ready for Beta release
+- [ ] Ready for Alpha release
 
 ### Production Release (v1.0.0 - End of Phase 5) 📋
 - [ ] Final validation complete

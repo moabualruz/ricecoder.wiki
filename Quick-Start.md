@@ -326,7 +326,7 @@ Check file permissions:
 ls -la .agent/
 ```
 
-## Phase 6 Features (Beta v0.6.0)
+## Phase 6 Features (Alpha v0.1.6)
 
 RiceCoder now includes powerful infrastructure features:
 
@@ -396,7 +396,7 @@ ricecoder snapshot restore <snapshot-id>
 2. **[CLI Commands](./CLI-Commands)** - Learn all commands
 3. **[Spec-Driven Development](./Spec-Driven-Development)** - Master specs
 4. **[TUI Interface](./TUI-Interface)** - Navigate the interface
-5. **[Phase 6 Features](#phase-6-features-beta-v060)** - Explore new infrastructure features
+5. **[Phase 6 Features](#phase-6-features-alpha-v016)** - Explore new infrastructure features
 
 ## Getting Help
 

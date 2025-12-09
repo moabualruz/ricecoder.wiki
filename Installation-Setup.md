@@ -15,7 +15,198 @@ This guide walks you through installing RiceCoder on your system and configuring
 
 ## Installation Methods
 
-### Method 1: From Source (Recommended for Development)
+### Method 1: Cargo (Recommended)
+
+Install from [crates.io](https://crates.io/crates/ricecoder) - the easiest and most portable method:
+
+```bash
+# Install ricecoder
+cargo install ricecoder
+
+# Verify installation
+rice --version
+```
+
+**Updating to the latest version:**
+
+```bash
+# Update to the latest version
+cargo install --force ricecoder
+
+# Or use the shorter form
+cargo install -f ricecoder
+```
+
+**Uninstalling:**
+
+```bash
+# Remove ricecoder
+cargo uninstall ricecoder
+```
+
+**Advantages**:
+- ✅ Works on all platforms (Linux, macOS, Windows)
+- ✅ Easy to update
+- ✅ No system dependencies
+- ✅ Automatic PATH setup
+
+**Requirements**:
+- Rust 1.75+ ([Install Rust](https://rustup.rs/))
+
+**Platforms**: Linux (x86_64, ARM64), macOS (Intel, Apple Silicon), Windows (x86_64, ARM64)
+
+---
+
+### Method 2: Curl Script (Quick Setup)
+
+One-line installation for Linux and macOS:
+
+```bash
+# Install
+curl -fsSL https://install.ricecoder.dev | sh
+
+# Verify
+rice --version
+```
+
+**What it does**:
+1. Detects your OS and architecture
+2. Downloads the appropriate pre-built binary
+3. Verifies SHA256 checksum
+4. Installs to `/usr/local/bin`
+5. Verifies installation
+
+**Advantages**:
+- ✅ Single command
+- ✅ No Rust required
+- ✅ Automatic platform detection
+- ✅ Checksum verification
+
+**Requirements**:
+- curl
+- bash or sh
+
+**Platforms**: Linux (x86_64, ARM64), macOS (Intel, Apple Silicon)
+
+**Troubleshooting**:
+- If script fails, try: `bash -c "$(curl -fsSL https://install.ricecoder.dev)"`
+- For Windows, use Cargo or Docker instead
+
+---
+
+### Method 3: npm (Node.js Developers)
+
+Install via npm registry:
+
+```bash
+# Install globally
+npm install -g ricecoder
+
+# Verify
+rice --version
+
+# Update
+npm install -g ricecoder@latest
+
+# Uninstall
+npm uninstall -g ricecoder
+```
+
+**What it does**:
+1. Downloads pre-built binary for your platform
+2. Installs to npm global directory
+3. Creates `rice` command in PATH
+
+**Advantages**:
+- ✅ Familiar npm workflow
+- ✅ Easy version management
+- ✅ Works with Node.js projects
+- ✅ Cross-platform
+
+**Requirements**:
+- Node.js 14+ ([Install Node.js](https://nodejs.org/))
+- npm (included with Node.js)
+
+**Platforms**: Linux, macOS, Windows
+
+---
+
+### Method 4: Homebrew (macOS)
+
+Install via Homebrew package manager:
+
+```bash
+# Install
+brew install ricecoder
+
+# Verify
+rice --version
+
+# Update
+brew upgrade ricecoder
+
+# Uninstall
+brew uninstall ricecoder
+```
+
+**Advantages**:
+- ✅ Native macOS integration
+- ✅ Easy updates
+- ✅ System package manager
+- ✅ Automatic dependency management
+
+**Requirements**:
+- Homebrew ([Install Homebrew](https://brew.sh/))
+
+**Platforms**: macOS only
+
+---
+
+### Method 5: Docker
+
+Run RiceCoder in a Docker container for isolated, reproducible environments:
+
+```bash
+# Pull the image
+docker pull moabualruz/ricecoder:latest
+
+# Run RiceCoder
+docker run --rm moabualruz/ricecoder:latest --version
+
+# Run with volume mounting for workspace access
+docker run -it -v $(pwd):/workspace moabualruz/ricecoder:latest chat
+
+# Run with environment variables
+docker run -it \
+  -e OPENAI_API_KEY="your-key" \
+  -v $(pwd):/workspace \
+  moabualruz/ricecoder:latest chat
+```
+
+**Advantages**:
+- ✅ Isolated environment
+- ✅ No system dependencies
+- ✅ Consistent across platforms
+- ✅ Easy cleanup
+- ✅ Works on any platform with Docker
+
+**Requirements**:
+- Docker ([Install Docker](https://docs.docker.com/get-docker/))
+
+**Platforms**: Any platform with Docker (Linux, macOS, Windows)
+
+**Image Tags**:
+- `latest` - Latest stable release
+- `v0.1.6` - Specific version
+- `dev` - Development version (if available)
+
+**See Also**: [Docker Setup Guide](./Docker-Setup.md) - Comprehensive Docker documentation
+
+---
+
+### Method 6: Build from Source
+
+Clone and build locally for development or customization:
 
 ```bash
 # Clone the repository
@@ -29,19 +220,109 @@ cargo install --path projects/ricecoder
 rice --version
 ```
 
-### Method 2: Using Cargo
+**Advantages**:
+- ✅ Latest development version
+- ✅ Full source access
+- ✅ Customizable build
+- ✅ Contribute to development
+
+**Requirements**:
+- Rust 1.75+ ([Install Rust](https://rustup.rs/))
+- Git
+- C compiler (gcc, clang, or MSVC)
+
+**Platforms**: Linux, macOS, Windows
+
+**Development Setup**:
 
 ```bash
-cargo install ricecoder
+# Clone with submodules
+git clone --recursive https://github.com/moabualruz/ricecoder.git
+
+# Build in debug mode (faster compilation)
+cargo build
+
+# Build in release mode (optimized)
+cargo build --release
+
+# Run tests
+cargo test
+
+# Run with logging
+RUST_LOG=debug cargo run -- chat
 ```
 
-### Method 3: Pre-built Binaries
+---
 
-Coming soon! Pre-built binaries for Linux, macOS, and Windows.
+### Platform Support Matrix
+
+| Platform | Arch | Cargo | Curl | npm | Homebrew | Docker | Source |
+|----------|------|-------|------|-----|----------|--------|--------|
+| **Linux** | x86_64 | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
+| **Linux** | ARM64 | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
+| **macOS** | Intel | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **macOS** | Apple Silicon | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Windows** | x86_64 | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ |
+| **Windows** | ARM64 | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ |
+
+**Legend**: ✅ Supported | ❌ Not available
+
+---
+
+### Choosing an Installation Method
+
+**Use Cargo if**:
+- You have Rust installed
+- You want the easiest cross-platform method
+- You want automatic updates
+
+**Use Curl if**:
+- You're on Linux or macOS
+- You want a quick one-line install
+- You don't have Rust installed
+
+**Use npm if**:
+- You're a Node.js developer
+- You want npm-style version management
+- You're on Windows
+
+**Use Homebrew if**:
+- You're on macOS
+- You prefer system package managers
+- You want native integration
+
+**Use Docker if**:
+- You want an isolated environment
+- You need consistent setup across machines
+- You don't want to install dependencies
+
+**Use Source if**:
+- You're contributing to development
+- You need the latest development version
+- You want to customize the build
 
 ## Post-Installation Setup
 
-### 1. Initialize RiceCoder
+### 1. Verify Installation
+
+After installation, verify RiceCoder is working:
+
+```bash
+# Check version
+rice --version
+
+# Show help
+rice --help
+
+# Check system information
+rice info --system
+```
+
+---
+
+### 2. Initialize RiceCoder
+
+Initialize your first project:
 
 ```bash
 rice init
@@ -50,12 +331,19 @@ rice init
 This creates:
 - `~/.ricecoder/` - Global configuration directory
 - `.agent/` - Project-specific configuration (in current directory)
+- `.ricecoder/config.yaml` - Project configuration file
 
-### 2. Configure Your AI Provider
+**What gets created**:
+- Global config: `~/.ricecoder/config.yaml`
+- Project config: `.agent/config.yaml`
+- Steering files: `.kiro/steering/`
+- Hooks: `.kiro/hooks/`
 
-Choose one of the following:
+### 3. Configure Your AI Provider
 
-#### Option A: OpenAI
+Choose one of the following providers:
+
+#### Option A: OpenAI (Recommended)
 
 ```bash
 # Get your API key from https://platform.openai.com/api-keys
@@ -64,7 +352,19 @@ export OPENAI_API_KEY="your-api-key"
 # Configure RiceCoder
 rice config set provider openai
 rice config set model gpt-4
+
+# Verify configuration
+rice config show
 ```
+
+**Supported Models**:
+- `gpt-4` - Most capable (recommended)
+- `gpt-4-turbo` - Faster, cheaper
+- `gpt-3.5-turbo` - Budget option
+
+**Pricing**: See [OpenAI Pricing](https://openai.com/pricing)
+
+---
 
 #### Option B: Anthropic
 
@@ -75,19 +375,33 @@ export ANTHROPIC_API_KEY="your-api-key"
 # Configure RiceCoder
 rice config set provider anthropic
 rice config set model claude-3-opus
+
+# Verify configuration
+rice config show
 ```
+
+**Supported Models**:
+- `claude-3-opus` - Most capable
+- `claude-3-sonnet` - Balanced
+- `claude-3-haiku` - Fast, budget
+
+**Pricing**: See [Anthropic Pricing](https://www.anthropic.com/pricing)
+
+---
 
 #### Option C: Local Models (Ollama)
 
+Use local models for offline-first development:
+
 ```bash
-# Install Ollama from https://ollama.ai
-# On macOS:
+# Install Ollama
+# macOS:
 brew install ollama
 
-# On Linux:
+# Linux:
 curl https://ollama.ai/install.sh | sh
 
-# On Windows:
+# Windows:
 # Download from https://ollama.ai/download
 
 # Start Ollama service
@@ -100,16 +414,55 @@ ollama pull mistral
 rice config set provider ollama
 rice config set model mistral
 rice config set ollama-url http://localhost:11434
+
+# Verify configuration
+rice config show
 ```
 
-### 3. Verify Configuration
+**Recommended Models**:
+- `mistral` - Fast, good quality
+- `neural-chat` - Optimized for chat
+- `llama2` - General purpose
+- `codellama` - Code generation
+
+**Advantages**:
+- ✅ Offline-first (no internet required)
+- ✅ No API costs
+- ✅ Full privacy
+- ✅ Unlimited usage
+
+**See Also**: [Local Models Guide](./Local-Models.md) - Detailed Ollama setup
+
+---
+
+#### Option D: Other Providers
+
+RiceCoder supports 75+ AI providers. See [AI Providers Guide](./AI-Providers.md) for complete list.
+
+---
+
+### 4. Verify Configuration
 
 ```bash
 # Show current configuration
 rice config show
 
+# Validate configuration
+rice config validate
+
 # Test connection to provider
 rice chat --test
+
+# Show system information
+rice info --system
+```
+
+**Expected output**:
+```
+✅ Configuration valid
+✅ Provider connected
+✅ Model available
+✅ Ready to use
 ```
 
 ## Environment Variables
@@ -201,93 +554,312 @@ ai:
   max-tokens: 2000
 ```
 
-## Troubleshooting
+## Installation Troubleshooting
 
 ### "Command not found: rice"
 
-Make sure Rust and Cargo are installed:
+**Problem**: After installation, `rice` command is not found.
 
-```bash
-# Install Rust
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+**Solution**:
 
-# Verify installation
-rustc --version
-cargo --version
+1. Restart your terminal
+2. Verify installation completed: `rice --version`
+3. Check PATH environment variable:
+   - Linux/macOS: `echo $PATH`
+   - Windows: `echo %PATH%`
+4. Verify binary location:
+   - Linux/macOS: `which rice`
+   - Windows: `where rice`
+5. If using custom shell (zsh, fish), reload configuration:
+   - zsh: `source ~/.zshrc`
+   - fish: `source ~/.config/fish/config.fish`
+6. Reinstall if needed: `cargo install ricecoder`
 
-# Try installation again
-cargo install ricecoder
-```
+**See Also**: [Full Troubleshooting Guide](./Troubleshooting.md#command-not-found-after-installation)
 
-### "API key not found"
-
-Set your API key as an environment variable:
-
-```bash
-# For OpenAI
-export OPENAI_API_KEY="your-api-key"
-
-# For Anthropic
-export ANTHROPIC_API_KEY="your-api-key"
-
-# Verify
-echo $OPENAI_API_KEY
-```
-
-### "Connection refused" (Ollama)
-
-Make sure Ollama is running:
-
-```bash
-# Start Ollama service
-ollama serve
-
-# In another terminal, verify it's running
-curl http://localhost:11434/api/tags
-```
-
-### "Model not found"
-
-Pull the model first:
-
-```bash
-# List available models
-ollama list
-
-# Pull a model
-ollama pull mistral
-
-# Verify
-ollama list
-```
+---
 
 ### "Permission denied"
 
-Check file permissions:
+**Problem**: Installation fails with permission errors.
 
-```bash
-# Check .agent directory
-ls -la .agent/
+**Solution**:
 
-# Fix permissions if needed
-chmod 755 .agent/
-chmod 644 .agent/config.yaml
-```
+1. Check file permissions:
+   ```bash
+   ls -la ~/.cargo/bin/rice
+   ```
+
+2. Fix permissions:
+   ```bash
+   chmod +x ~/.cargo/bin/rice
+   chmod 755 .agent/
+   chmod 644 .agent/config.yaml
+   ```
+
+3. Ensure directory is in PATH
+4. Try installing to home directory instead of system directories
+
+**See Also**: [Full Troubleshooting Guide](./Troubleshooting.md#permission-denied)
+
+---
+
+### "Checksum verification failed" (Curl)
+
+**Problem**: Curl installation fails with checksum mismatch.
+
+**Solution**:
+
+1. Re-run installation script:
+   ```bash
+   curl -fsSL https://install.ricecoder.dev | sh
+   ```
+
+2. Check network connection:
+   ```bash
+   ping github.com
+   ```
+
+3. Try alternative installation method (Cargo, Docker, npm)
+
+4. Manually verify checksum:
+   ```bash
+   sha256sum ricecoder-linux-x86_64
+   cat ricecoder-linux-x86_64.sha256
+   ```
+
+---
+
+### "API key not found"
+
+**Problem**: RiceCoder can't find API key for AI provider.
+
+**Solution**:
+
+1. Set API key as environment variable:
+   ```bash
+   # For OpenAI
+   export OPENAI_API_KEY="your-api-key"
+
+   # For Anthropic
+   export ANTHROPIC_API_KEY="your-api-key"
+
+   # Verify
+   echo $OPENAI_API_KEY
+   ```
+
+2. Or set in configuration file:
+   ```bash
+   rice config set api-key "your-api-key"
+   ```
+
+3. Verify API key is valid:
+   - OpenAI: https://platform.openai.com/api-keys
+   - Anthropic: https://console.anthropic.com/
+
+4. Check for extra whitespace or quotes
+
+**See Also**: [Full Troubleshooting Guide](./Troubleshooting.md#api-key-invalid)
+
+---
+
+### "Connection refused" (Ollama)
+
+**Problem**: Can't connect to Ollama service.
+
+**Solution**:
+
+1. Start Ollama service:
+   ```bash
+   ollama serve
+   ```
+
+2. In another terminal, verify it's running:
+   ```bash
+   curl http://localhost:11434/api/tags
+   ```
+
+3. Check Ollama is installed:
+   ```bash
+   ollama --version
+   ```
+
+4. Check firewall isn't blocking port 11434
+
+5. Verify configuration:
+   ```bash
+   rice config show
+   ```
+
+**See Also**: [Local Models Guide](./Local-Models.md)
+
+---
+
+### "Model not found"
+
+**Problem**: Ollama model is not available.
+
+**Solution**:
+
+1. List available models:
+   ```bash
+   ollama list
+   ```
+
+2. Pull a model:
+   ```bash
+   ollama pull mistral
+   ```
+
+3. Verify model is installed:
+   ```bash
+   ollama list
+   ```
+
+4. Update Ollama to latest version:
+   ```bash
+   ollama update
+   ```
+
+**Recommended Models**:
+- `mistral` - Fast, good quality
+- `neural-chat` - Optimized for chat
+- `llama2` - General purpose
+- `codellama` - Code generation
+
+**See Also**: [Local Models Guide](./Local-Models.md)
+
+---
 
 ### "Out of memory"
 
-RiceCoder uses more memory with large projects. Try:
+**Problem**: RiceCoder uses too much memory or crashes.
 
-```bash
-# Reduce context size
-rice config set max-context 4000
+**Solution**:
 
-# Use a smaller model
-rice config set model gpt-3.5-turbo
+1. Reduce context size:
+   ```bash
+   rice config set max-context 4000
+   ```
 
-# Use local models (Ollama) for lower memory usage
-rice config set provider ollama
-```
+2. Use a smaller model:
+   ```bash
+   rice config set model gpt-3.5-turbo
+   ```
+
+3. Use local models (Ollama) for lower memory usage:
+   ```bash
+   rice config set provider ollama
+   ```
+
+4. Close other applications to free memory
+
+5. Check available memory:
+   ```bash
+   free -h  # Linux
+   vm_stat  # macOS
+   ```
+
+---
+
+### "Docker image not found"
+
+**Problem**: Docker can't find RiceCoder image.
+
+**Solution**:
+
+1. Pull the image:
+   ```bash
+   docker pull moabualruz/ricecoder:latest
+   ```
+
+2. Verify Docker is running:
+   ```bash
+   docker ps
+   ```
+
+3. Check internet connection:
+   ```bash
+   ping docker.io
+   ```
+
+4. List available images:
+   ```bash
+   docker images
+   ```
+
+**See Also**: [Docker Setup Guide](./Docker-Setup.md)
+
+---
+
+### "Installation fails on Windows"
+
+**Problem**: Installation fails with permission or path errors on Windows.
+
+**Solution**:
+
+1. Run terminal as Administrator
+2. Disable antivirus temporarily during installation
+3. Check Windows PATH is not corrupted
+4. Try installing to directory without spaces
+5. If using WSL, ensure WSL2 is properly configured
+6. Restart terminal after installation
+
+---
+
+### "Installation fails on macOS"
+
+**Problem**: Installation fails with Homebrew or permission errors.
+
+**Solution**:
+
+1. Verify Homebrew is installed:
+   ```bash
+   brew --version
+   ```
+
+2. Update Homebrew:
+   ```bash
+   brew update
+   ```
+
+3. Fix permission issues:
+   ```bash
+   sudo chown -R $(whoami) /usr/local/Cellar
+   ```
+
+4. For M1/M2 Mac, ensure ARM64 version is used
+
+5. Try installing from source if binary fails
+
+---
+
+### "Installation fails on Linux"
+
+**Problem**: Installation fails with missing dependencies.
+
+**Solution**:
+
+1. Install required dependencies:
+   ```bash
+   # Ubuntu/Debian
+   sudo apt-get install build-essential libssl-dev
+
+   # Fedora/RHEL
+   sudo dnf install gcc openssl-devel
+
+   # Arch
+   sudo pacman -S base-devel openssl
+   ```
+
+2. Check available disk space:
+   ```bash
+   df -h
+   ```
+
+3. Verify Linux distribution is supported (Ubuntu 18.04+, Fedora 30+, etc.)
+
+4. Try installing to home directory instead of system directories
 
 ## Uninstallation
 

@@ -45,7 +45,7 @@ cp -r .agent .agent.backup
 
 Review the release notes for the version you're upgrading to:
 
-- [Release Notes](./Beta-Release-Notes-v0.3.0.md)
+- [Release Notes](./Alpha-Release-Notes-v0.1.3.md)
 - [GitHub Releases](https://github.com/moabualruz/ricecoder/releases)
 
 ### Check Breaking Changes
@@ -275,7 +275,7 @@ If you need to downgrade to a previous version:
 
 ```bash
 # Install specific version
-cargo install ricecoder --version 0.3.0 --force
+cargo install ricecoder --version 0.1.6 --force
 
 # Verify downgrade
 rice --version
@@ -307,25 +307,24 @@ If you need to downgrade due to issues, please report the issue:
 
 ## Version History
 
-### v0.3.0 (Current - Beta)
+### v0.1.6 (Current - Alpha)
 
-**Release Date**: December 5, 2025
+**Release Date**: December 6, 2025
 
 **New Features**:
-- LSP Integration with multi-language support
-- Code Completion with context awareness
-- Hooks System for event-driven automation
-- External LSP Server Integration
+- Multi-Project Orchestration
+- Domain-Specific Agents
+- Learning System with personalization
 
 **Breaking Changes**: None
 
 **Migration Steps**: None required
 
-**Upgrade Path**: From v0.2.0 → v0.3.0
+**Upgrade Path**: From v0.1.5 → v0.1.6
 
 ---
 
-### v0.2.0 (Previous - Beta)
+### v0.1.5 (Previous - Alpha)
 
 **Release Date**: December 3, 2025
 
@@ -335,11 +334,11 @@ If you need to downgrade due to issues, please report the issue:
 - Workflows and Execution Plans
 - Sessions and Modes
 
-**Upgrade Path**: From v0.1.0 → v0.2.0
+**Upgrade Path**: From v0.1.1 → v0.1.2
 
 ---
 
-### v0.1.0 (Alpha)
+### v0.1.1 (Alpha)
 
 **Release Date**: December 1, 2025
 
@@ -400,7 +399,7 @@ If you encounter issues during upgrade:
 - [Configuration Guide](./Configuration.md) - Configuration options
 - [Backup & Recovery Guide](./Backup-Recovery-Guide.md) - Backup and recovery
 - [Troubleshooting Guide](./Troubleshooting.md) - Troubleshooting help
-- [Release Notes](./Beta-Release-Notes-v0.3.0.md) - Latest release notes
+- [Release Notes](./Alpha-Release-Notes-v0.1.3.md) - Latest release notes
 
 ---
 

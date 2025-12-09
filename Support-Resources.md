@@ -178,7 +178,7 @@ Actual: RiceCoder crashes
 
 Environment:
 - OS: macOS 12.0
-- RiceCoder: v0.3.0
+- RiceCoder: v0.1.6
 - Rust: 1.75.0
 
 Error Message:
@@ -381,7 +381,7 @@ See [FAQ](./FAQ.md) for more frequently asked questions.
 
 - **[Development Roadmap](./Development-Roadmap.md)** - Feature roadmap
 - **[Project Status](./Project-Status.md)** - Current status
-- **[Release Notes](./Beta-Release-Notes-v0.3.0.md)** - Latest release notes
+- **[Release Notes](./Alpha-Release-Notes-v0.1.6.md)** - Latest release notes
 
 ---
 

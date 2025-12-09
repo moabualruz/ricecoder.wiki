@@ -2,6 +2,12 @@
 
 Welcome to the RiceCoder Wiki! This is the central hub for documentation about RiceCoder - a terminal-first, spec-driven coding assistant.
 
+## 🎉 Latest Release
+
+**RiceCoder v0.1.6** is now available! 🚀
+
+This release introduces comprehensive installation methods including Cargo, npm, Docker, and binary releases. [Read the release notes](./Alpha-Release-Notes-v0.1.6.md) to learn what's new.
+
 ## Overview
 
 This wiki provides comprehensive documentation for RiceCoder, including getting started guides, feature documentation, configuration guides, and troubleshooting resources. Whether you're a new user, experienced developer, or contributor, you'll find everything you need to use and extend RiceCoder effectively.
@@ -11,6 +17,7 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 ### Getting Started
 - [What is RiceCoder?](./What-is-RiceCoder)
 - [Installation & Setup](./Installation-Setup)
+- [Docker Setup Guide](./Docker-Setup) - Run RiceCoder in Docker containers
 - [Quick Start Guide](./Quick-Start)
 - [User Guide](./User-Guide) - Comprehensive user guide with workflows and best practices
 - [Upgrade Guide](./Upgrade-Guide) - Upgrade to newer versions
@@ -29,7 +36,7 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 - [Custom Commands](./Custom-Commands)
 - [Templates & Boilerplates](./Templates-Boilerplates)
 
-### Phase 2 Features (Beta Enhanced)
+### Phase 2 Features (Alpha Enhanced)
 - [Code Generation](./Code-Generation) ✅
 - [Execution Plans](./Execution-Plans) ✅
 - [Multi-Agent Framework](./Multi-Agent-Framework.md) ✅
@@ -84,11 +91,11 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 
 ## Project Status
 
-**Current Release**: Beta v0.4.0 ✅ RELEASED
+**Current Release**: Alpha v0.1.4 ✅ RELEASED
 
 **Latest Update**: December 5, 2025
 
-All 4 phases complete! Phase 1-3 features are implemented and tested. Phase 4 (Beta Polishing) is complete with performance optimization, security hardening, and UX polish. See [Project Status](./Project-Status) for details and [Development Roadmap](./Development-Roadmap) for Phase 5+ planning.
+All 4 phases complete! Phase 1-3 features are implemented and tested. Phase 4 (Alpha Polishing) is complete with performance optimization, security hardening, and UX polish. See [Project Status](./Project-Status) for details and [Development Roadmap](./Development-Roadmap) for Phase 5+ planning.
 
 ---
 
@@ -103,11 +110,12 @@ All 4 phases complete! Phase 1-3 features are implemented and tested. Phase 4 (B
 
 ## Latest News
 
+- **Dec 9, 2025**: Docker Support complete! ✅ See [Docker Setup Guide](./Docker-Setup.md) for containerized RiceCoder deployment.
 - **Dec 9, 2025**: IDE Integration feature complete! ✅ See [IDE Integration Guide](./IDE-Integration.md), [VS Code Extension Guide](./VS-Code-Extension.md), and [Terminal Editor Integration Guide](./Terminal-Editor-Integration.md).
 - **Dec 6, 2025**: Enhanced Tools feature complete! ✅ See [Enhanced Tools Guide](./Enhanced-Tools.md) for webfetch, patch, todo, and web search tools with hybrid MCP architecture.
-- **Dec 5, 2025**: 🎉 **Beta v0.4.0 Released!** All features validated, hardened, and ready for production use. See [Project Status](./Project-Status.md) for details.
+- **Dec 5, 2025**: 🎉 **Alpha v0.1.4 Released!** All features validated, hardened, and ready for production use. See [Project Status](./Project-Status.md) for details.
 - **Dec 5, 2025**: Refactoring Engine feature complete! ✅ See [Refactoring-Engine.md](./Refactoring-Engine.md), [Configuration Guide](./Refactoring-Configuration.md), [Architecture](./Refactoring-Architecture.md), and [Patterns Guide](./Refactoring-Patterns.md).
-- **Dec 5, 2025**: Phase 4 (Beta Polishing) complete! Performance optimized, security hardened, UX polished. ✅
+- **Dec 5, 2025**: Phase 4 (Alpha Polishing) complete! Performance optimized, security hardened, UX polished. ✅
 - **Dec 5, 2025**: External LSP Integration documentation complete! ✅ See [External LSP Integration](./External-LSP-Integration.md), [Configuration Guide](./External-LSP-Configuration.md), and [Custom LSP Servers Guide](./Custom-LSP-Servers.md).
 - **Dec 4, 2025**: Code Completion feature complete! ✅ See [Code Completion Guide](./Code-Completion.md) for details.
 - **Dec 4, 2025**: Modes feature complete! ✅ See [Modes Guide](./Modes.md) for details.

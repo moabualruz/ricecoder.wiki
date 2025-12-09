@@ -450,14 +450,14 @@ cargo bench my_benchmark
 # Update CHANGELOG.md
 # Commit changes
 git add Cargo.toml CHANGELOG.md
-git commit -m "Release v0.4.0"
+git commit -m "Release v0.1.4"
 
 # Create git tag
-git tag v0.4.0
+git tag v0.1.4
 
 # Push to GitHub
 git push origin main
-git push origin v0.4.0
+git push origin v0.1.4
 
 # Publish to crates.io
 cargo publish

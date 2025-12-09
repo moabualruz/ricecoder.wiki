@@ -303,7 +303,7 @@ rice hooks test my-hook
 ```yaml
 # Global configuration (~/.ricecoder/config.yaml)
 ricecoder:
-  version: "0.4.0"
+  version: "0.1.4"
   
   # AI Provider configuration
   provider:

@@ -4,7 +4,7 @@ Define and execute complex multi-step automated processes with human oversight a
 
 **Status**: ✅ Complete
 
-**Phase**: Phase 2 - Beta Enhanced Features
+**Phase**: Phase 2 - Alpha Enhanced Features (v0.1.2)
 
 **Last Updated**: December 4, 2025
 
