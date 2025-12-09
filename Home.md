@@ -4,9 +4,9 @@ Welcome to the RiceCoder Wiki! This is the central hub for documentation about R
 
 ## 🎉 Latest Release
 
-**RiceCoder v0.1.6** is now available! 🚀
+**RiceCoder v0.1.7** is now available! 🚀
 
-This release introduces comprehensive installation methods including Cargo, npm, Docker, and binary releases. [Read the release notes](./Alpha-Release-Notes-v0.1.6.md) to learn what's new.
+This release introduces GitHub integration, team collaboration, IDE plugins, installation methods, theme system, and image support. [Read the release notes](./Alpha-Release-Notes-v0.1.7.md) to learn what's new.
 
 ## Overview
 
@@ -72,6 +72,36 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
   - [Hooks Actions Guide](./Hooks-Actions)
   - [Hooks Variables Guide](./Hooks-Variables)
 
+### Phase 7 Features (Integration)
+- [GitHub Integration](./GitHub-Integration) ✅ NEW
+  - Create PRs and issues from conversations
+  - Repository analysis and branch management
+  - Workflow automation and webhook support
+- [Conversation Sharing](./Conversation-Sharing) ✅ NEW
+  - Share sessions with shareable links
+  - Read-only access with permission control
+  - Expiration management and automatic cleanup
+- [Team Collaboration](./Team-Collaboration) ✅ NEW
+  - Team workspaces and shared knowledge base
+  - Permission management and approval workflows
+  - Audit logging and team hierarchies
+- [IDE Integration](./IDE-Integration) ✅ NEW
+  - VS Code, JetBrains, Neovim plugins
+  - External LSP-first architecture
+  - Hot-reload support and graceful fallback
+- [Installation Methods](./Installation-Methods.md) ✅ NEW
+  - Curl, package managers, Docker, binaries
+  - Multi-platform support (Linux, macOS, Windows)
+  - Build from source instructions
+- [Theme System](./Theme-System.md) ✅ NEW
+  - Built-in themes (light, dark, high-contrast)
+  - Custom theme creation and inheritance
+  - Runtime switching and design tokens
+- [Image Support](./Image-Support.md) ✅ NEW
+  - Drag-and-drop image support
+  - AI analysis and intelligent caching
+  - Terminal display with ASCII fallback
+
 ### Development
 - [Development Roadmap](./Development-Roadmap)
 - [Architecture Overview](./Architecture-Overview)
@@ -91,11 +121,11 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 
 ## Project Status
 
-**Current Release**: Alpha v0.1.4 ✅ RELEASED
+**Current Release**: Alpha v0.1.7 ✅ RELEASED
 
-**Latest Update**: December 5, 2025
+**Latest Update**: December 9, 2025
 
-All 4 phases complete! Phase 1-3 features are implemented and tested. Phase 4 (Alpha Polishing) is complete with performance optimization, security hardening, and UX polish. See [Project Status](./Project-Status) for details and [Development Roadmap](./Development-Roadmap) for Phase 5+ planning.
+All 7 phases complete! Phase 1-7 features are implemented and tested. Phase 7 (Alpha Integration) is complete with GitHub integration, team collaboration, IDE plugins, installation methods, theme system, and image support. See [Project Status](./Project-Status) for details and [Development Roadmap](./Development-Roadmap) for Phase 8+ planning.
 
 ---
 
@@ -110,22 +140,18 @@ All 4 phases complete! Phase 1-3 features are implemented and tested. Phase 4 (A
 
 ## Latest News
 
-- **Dec 9, 2025**: Docker Support complete! ✅ See [Docker Setup Guide](./Docker-Setup.md) for containerized RiceCoder deployment.
+- **Dec 9, 2025**: 🎉 **Alpha v0.1.7 Released!** Phase 7 complete with GitHub integration, team collaboration, IDE plugins, installation methods, theme system, and image support. See [Project Status](./Project-Status.md) for details.
+- **Dec 9, 2025**: Phase 7 Wiki Documentation complete! ✅ All 7 Phase 7 features documented with comprehensive guides.
+- **Dec 9, 2025**: Image Support feature complete! ✅ See [Image Support Guide](./Image-Support.md) for drag-and-drop images with AI analysis and caching.
+- **Dec 9, 2025**: Theme System feature complete! ✅ See [Theme System Guide](./Theme-System.md) for built-in and custom themes with hot-reload.
+- **Dec 9, 2025**: Installation Methods feature complete! ✅ See [Installation Methods Guide](./Installation-Methods.md) for curl, package managers, Docker, and binaries.
 - **Dec 9, 2025**: IDE Integration feature complete! ✅ See [IDE Integration Guide](./IDE-Integration.md), [VS Code Extension Guide](./VS-Code-Extension.md), and [Terminal Editor Integration Guide](./Terminal-Editor-Integration.md).
-- **Dec 6, 2025**: Enhanced Tools feature complete! ✅ See [Enhanced Tools Guide](./Enhanced-Tools.md) for webfetch, patch, todo, and web search tools with hybrid MCP architecture.
-- **Dec 5, 2025**: 🎉 **Alpha v0.1.4 Released!** All features validated, hardened, and ready for production use. See [Project Status](./Project-Status.md) for details.
-- **Dec 5, 2025**: Refactoring Engine feature complete! ✅ See [Refactoring-Engine.md](./Refactoring-Engine.md), [Configuration Guide](./Refactoring-Configuration.md), [Architecture](./Refactoring-Architecture.md), and [Patterns Guide](./Refactoring-Patterns.md).
-- **Dec 5, 2025**: Phase 4 (Alpha Polishing) complete! Performance optimized, security hardened, UX polished. ✅
-- **Dec 5, 2025**: External LSP Integration documentation complete! ✅ See [External LSP Integration](./External-LSP-Integration.md), [Configuration Guide](./External-LSP-Configuration.md), and [Custom LSP Servers Guide](./Custom-LSP-Servers.md).
-- **Dec 4, 2025**: Code Completion feature complete! ✅ See [Code Completion Guide](./Code-Completion.md) for details.
-- **Dec 4, 2025**: Modes feature complete! ✅ See [Modes Guide](./Modes.md) for details.
-- **Dec 4, 2025**: Sessions feature complete! ✅ See [Sessions Guide](./Sessions.md) for details.
-- **Dec 4, 2025**: Execution Plans feature complete! ✅ See [Execution Plans Guide](./Execution-Plans.md) for details.
-- **Dec 4, 2025**: Workflows & Execution feature complete! ✅ See [Workflows & Execution Guide](./Workflows-Execution.md) for details.
-- **Dec 3, 2025**: Multi-Agent Framework complete! ✅ See [Multi-Agent Framework Guide](./Multi-Agent-Framework.md) for details.
-- **Dec 3, 2025**: Code Generation feature complete! ✅ See [Code Generation Guide](./Code-Generation.md) for details.
+- **Dec 9, 2025**: Team Collaboration feature complete! ✅ See [Team Collaboration Guide](./Team-Collaboration.md) for team workspaces and shared knowledge base.
+- **Dec 9, 2025**: Conversation Sharing feature complete! ✅ See [Conversation Sharing Guide](./Conversation-Sharing.md) for shareable links and read-only access.
+- **Dec 9, 2025**: GitHub Integration feature complete! ✅ See [GitHub Integration Guide](./GitHub-Integration.md) for PR/Issue creation and repository analysis.
+- **Dec 6, 2025**: 🎉 **Alpha v0.1.6 Released!** Phase 6 complete with orchestration, domain-specific agents, and learning system.
+- **Dec 5, 2025**: 🎉 **Alpha v0.1.4 Released!** All features validated, hardened, and ready for production use.
 - **Dec 3, 2025**: Phase 1 Alpha Foundation complete! All 11 core features implemented and tested.
-- **Dec 2, 2025**: Archived all Phase 1 completed specs to `.kiro/specs/ricecoder/done-specs/`
 - **Dec 1, 2025**: All 25 feature specs complete with requirements, design, and tasks
 
 ---

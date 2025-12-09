@@ -1,6 +1,6 @@
 # Development Roadmap
 
-**Current Status**: Alpha v0.1.6 Released ✅ | Phase 6 Complete 🎉
+**Current Status**: Alpha v0.1.7 Released ✅ | Phase 7 Complete ✅ | Phase 8 Planned 📋
 
 **Last Updated**: December 9, 2025
 
@@ -259,100 +259,152 @@ rice chat --mode think-more
 
 ---
 
-## Phase 3: Alpha MVP Features ⏳ IN PROGRESS
+## Phase 7: Alpha Integration Features ✅ COMPLETE
 
-**Duration**: Weeks 13-16 (January 16 - February 13, 2026)
+**Duration**: Post-Phase 6
 
-**Status**: Design complete, implementation starting
+**Status**: All 7 features complete and tested
 
-**Release**: Alpha v0.1.3 (not production)
+**Release**: Alpha v0.1.7 ✅
 
-### Planned Features
+### Completed Features
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| LSP Integration | Language Server Protocol | 📋 Planned |
-| Code Completion | Tab completion and ghost text | 📋 Planned |
-| Hooks System | Event-driven automation | 📋 Planned |
+| GitHub Integration | GitHub API, PR/Issue creation, repo analysis | ✅ Complete |
+| Conversation Sharing | Export, sharing links, collaboration | ✅ Complete |
+| Team Collaboration | Team workspaces, shared knowledge base, permissions | ✅ Complete |
+| IDE Integration | VS Code, JetBrains, Neovim plugins | ✅ Complete |
+| Installation Methods | Curl, package managers, Docker, binaries | ✅ Complete |
+| Theme System | Built-in and custom themes, hot-reload | ✅ Complete |
+| Image Support | Drag-and-drop, analysis, caching | ✅ Complete |
 
-### LSP Integration
+**Learn more**: 
+- [GitHub Integration Guide](./GitHub-Integration.md)
+- [Team Collaboration Guide](./Team-Collaboration.md)
+- [Installation Methods Guide](./Installation-Methods.md)
+- [Theme System Guide](./Theme-System.md)
+- [Image Support Guide](./Image-Support.md)
+- [IDE Integration Guide](./IDE-Integration.md)
+- [Conversation Sharing Guide](./Conversation-Sharing.md)
 
-Semantic understanding and IDE integration:
+### GitHub Integration ✅
 
-```bash
-# Start LSP server
-rice lsp --port 3000
-
-# Use in VS Code
-# Install RiceCoder extension
-# Connect to LSP server
-```
-
-**Capabilities**:
-- Semantic analysis
-- Diagnostics and code actions
-- Quick fixes
-- Symbol navigation
-
-### Code Completion
-
-Intelligent code completion:
+Create PRs and issues directly from conversations:
 
 ```bash
-# In TUI or IDE
-<Tab>  # Show completions
-<C-n>  # Next completion
-<C-p>  # Previous completion
+# Create PR from conversation
+rice github pr create --title "Add new feature"
+
+# Create issue from discussion
+rice github issue create --labels bug,urgent
+
+# Analyze repository
+rice github analyze
 ```
 
 **Capabilities**:
-- Context-aware completions
-- Ghost text suggestions
-- Completion ranking
-- Multi-language support
+- PR creation with auto-generated messages
+- Issue creation with context
+- Repository analysis
+- Branch management
+- Workflow automation
 
-### Hooks System
+### Team Collaboration ✅
 
-Event-driven automation:
+Work together with shared standards:
 
-```yaml
-# .ricecoder/hooks.yaml
-hooks:
-  - event: file-saved
-    action: run-tests
-  - event: test-failed
-    action: generate-fix
-  - event: commit-ready
-    action: generate-changelog
+```bash
+# Create team
+rice team create "My Team"
+
+# Invite members
+rice team invite user@example.com --role developer
+
+# Share knowledge base
+rice team kb create "Architecture Guide"
+
+# Require approval
+rice team approval require code-generation
 ```
 
 **Capabilities**:
-- Event-driven automation
-- Custom hook definitions
-- Hook configuration
-- Execution tracking
+- Team workspaces
+- Shared knowledge base
+- Permission management
+- Approval workflows
+- Audit logging
+
+### Installation Methods ✅
+
+Multiple installation options:
+
+```bash
+# Curl script
+curl -fsSL https://install.ricecoder.dev | bash
+
+# Homebrew
+brew install ricecoder
+
+# Cargo
+cargo install ricecoder
+
+# Docker
+docker run ricecoder/ricecoder:latest
+```
+
+**Capabilities**:
+- Curl script installation
+- Package manager support
+- Docker images
+- Binary releases
+- Build from source
+
+### Theme System ✅
+
+Customize visual appearance:
+
+```bash
+# Switch theme
+rice theme set dark
+
+# Create custom theme
+rice theme create my-theme
+
+# List themes
+rice theme list
+```
+
+**Capabilities**:
+- Built-in themes (light, dark, high-contrast)
+- Custom theme creation
+- Runtime switching
+- Theme inheritance
+- Design tokens
 
 ---
 
-## Phase 4: Alpha Polishing 📋 PLANNED
+## Phase 4: Alpha Polishing ✅ COMPLETE
 
-**Duration**: Post-Phase 3 (after Phase 3 completion)
+**Duration**: Post-Phase 3
 
-**Status**: Design complete
+**Status**: All features complete and tested
 
-**Release**: Alpha v0.1.4 (still Alpha, not production)
+**Release**: Alpha v0.1.4 ✅
 
-**Note**: Phase 4 remains in Alpha. After community feedback and contributions are gathered, we'll move to Phase 5 for production release.
+**Note**: Phase 4 is complete. Community feedback has been gathered and integrated.
 
-### Planned Features
+### Completed Features
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| Performance Optimization | Profiling, caching, memory optimization | 📋 Planned |
-| Security Hardening | Security audit, best practices, hardening | 📋 Planned |
-| User Experience Polish | Error messages, onboarding, accessibility | 📋 Planned |
-| Documentation & Support | Comprehensive docs, guides, support resources | 📋 Planned |
-| Alpha Release | Alpha v0.1.4 release, feedback gathering | 📋 Planned |
+| Performance Optimization | Profiling, caching, memory optimization | ✅ Complete |
+| Security Hardening | Security audit, best practices, hardening | ✅ Complete |
+| User Experience Polish | Error messages, onboarding, accessibility | ✅ Complete |
+| Documentation & Support | Comprehensive docs, guides, support resources | ✅ Complete |
+| External LSP Integration | Integration with external LSP servers | ✅ Complete |
+| Final Validation | Comprehensive testing and validation | ✅ Complete |
+| Alpha Release | Alpha v0.1.4 released and available | ✅ Complete |
 
 ### Performance Optimization
 
@@ -433,15 +485,51 @@ Comprehensive documentation and support:
 
 ---
 
-## Phase 5: Production Release 📋 PLANNED
+## Phase 5: Alpha Foundation Features ✅ COMPLETE
 
-**Duration**: Post-Phase 4 (after Phase 4 completion and community feedback)
+**Duration**: Post-Phase 4
+
+**Status**: All features complete and tested
+
+**Release**: Alpha v0.1.5 ✅
+
+**Note**: Phase 5 adds foundation features that enable Phase 6 infrastructure features.
+
+### Completed Features
+
+| Feature | Description | Status |
+|---------|-------------|--------|
+| Refactoring | Safe refactoring operations with validation | ✅ Complete |
+| Markdown Configuration | Markdown-based configuration system | ✅ Complete |
+| Keybind Customization | Custom keybind configuration | ✅ Complete |
+
+## Phase 6: Alpha Infrastructure Features ✅ COMPLETE
+
+**Duration**: Post-Phase 5
+
+**Status**: All features complete and tested
+
+**Release**: Alpha v0.1.6 ✅
+
+**Note**: Phase 6 adds infrastructure features that enable Phase 7 integration features.
+
+### Completed Features
+
+| Feature | Description | Status |
+|---------|-------------|--------|
+| Orchestration | Multi-project workspace management | ✅ Complete |
+| Domain-Specific Agents | Specialized agents for different domains | ✅ Complete |
+| Learning System | User interaction tracking and personalization | ✅ Complete |
+
+## Phase 8: Production Release 📋 PLANNED
+
+**Duration**: Post-Phase 7 (after Phase 7 completion and community feedback)
 
 **Status**: Design complete
 
 **Release**: Production v1.0.0
 
-**Note**: Phase 5 begins after Alpha v0.1.4 release. We'll integrate community feedback and contributions before moving to production.
+**Note**: Phase 8 begins after Alpha v0.1.7 release. We'll integrate community feedback and contributions before moving to production.
 
 ### Planned Features
 
@@ -518,7 +606,7 @@ git tag v1.0.0
 
 ---
 
-## Phase 6: Advanced Features 📋 FUTURE
+## Phase 9+: Advanced Features 📋 FUTURE
 
 **Duration**: Post-v1.0.0 (after production release)
 
@@ -528,13 +616,13 @@ git tag v1.0.0
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| Learning | Pattern capture and rule promotion | 📋 Future |
-| GitHub | Auto PR, issue assignment | 📋 Future |
-| Orchestration | Multi-project operations | 📋 Future |
-| Refactoring | Safe refactoring with impact analysis | 📋 Future |
-| IDE Integration | VS Code, JetBrains plugins | 📋 Future |
-| Teams | Team collaboration features | 📋 Future |
-| Domain Agents | Web, backend, DevOps agents | 📋 Future |
+| Advanced Learning | Pattern capture and rule promotion | 📋 Future |
+| Advanced GitHub | Auto PR, issue assignment, workflow automation | 📋 Future |
+| Advanced Orchestration | Multi-project operations and coordination | 📋 Future |
+| Advanced Refactoring | Safe refactoring with impact analysis | 📋 Future |
+| Advanced IDE Integration | Enhanced VS Code, JetBrains, Neovim plugins | 📋 Future |
+| Advanced Teams | Team collaboration enhancements | 📋 Future |
+| Advanced Domain Agents | Web, backend, DevOps agents | 📋 Future |
 
 ### Learning System
 
@@ -585,15 +673,23 @@ rice ide install jetbrains
 ```text
 Week 1-6:   Phase 1 - Alpha Foundation ✅ (v0.1.1)
 Week 7-12:  Phase 2 - Alpha Enhanced Features ✅ (v0.1.2)
-Week 13-16: Phase 3 - Alpha MVP Features ⏳ (v0.1.3)
-Post-Phase3: Phase 4 - Alpha Polishing 📋 (v0.1.4 - still Alpha)
-Post-Phase4: Phase 5 - Production Release 📋 (v1.0.0 - after feedback)
-Post-v1.0:  Phase 6 - Advanced Features 📋
+Week 13-16: Phase 3 - Alpha MVP Features ✅ (v0.1.3)
+Post-Phase3: Phase 4 - Alpha Polishing ✅ (v0.1.4)
+Post-Phase4: Phase 5 - Alpha Foundation Features ✅ (v0.1.5)
+Post-Phase5: Phase 6 - Alpha Infrastructure Features ✅ (v0.1.6)
+Post-Phase6: Phase 7 - Alpha Integration Features ✅ (v0.1.7)
+Post-Phase7: Phase 8 - Production Readiness 📋 (v0.1.8)
+Post-Phase8: Production Release 📋 (v1.0.0)
 
-Alpha Release v0.1.2: December 8, 2025 ✅ (Phase 2 Complete)
-Alpha Release v0.1.3: End of Week 16 (Phase 3)
-Alpha Release v0.1.4: Post-Phase 3 (feedback gathering begins)
-Production Release v1.0.0: Post-Phase 4 (after community feedback integration)
+Alpha Release v0.1.1: December 2, 2025 ✅
+Alpha Release v0.1.2: December 8, 2025 ✅
+Alpha Release v0.1.3: December 5, 2025 ✅
+Alpha Release v0.1.4: December 5, 2025 ✅
+Alpha Release v0.1.5: December 6, 2025 ✅
+Alpha Release v0.1.6: December 6, 2025 ✅
+Alpha Release v0.1.7: December 9, 2025 ✅
+Alpha Release v0.1.8: 📋 Planned
+Production Release v1.0.0: 📋 Planned (after Phase 8)
 ```
 
 ---
@@ -618,35 +714,63 @@ Production Release v1.0.0: Post-Phase 4 (after community feedback integration)
 - [x] Read-only access enforcement implemented
 - [x] Permission-based data filtering working
 
-### Phase 3 ⏳ (Alpha v0.1.3)
-- [ ] LSP provides semantic understanding
-- [ ] Tab completion works
-- [ ] Hooks trigger on events
-- [ ] Performance targets met (<2s response)
-- [ ] Ready for Alpha release (not production)
+### Phase 3 ✅ (Alpha v0.1.3)
+- [x] LSP provides semantic understanding
+- [x] Tab completion works
+- [x] Hooks trigger on events
+- [x] Performance targets met (<2s response)
+- [x] Ready for Alpha release (v0.1.3)
 
-### Phase 4 📋 (Alpha v0.1.4)
-- [ ] Performance optimized
-- [ ] Security audit complete and hardened
-- [ ] User experience polished
-- [ ] Documentation comprehensive
-- [ ] Community feedback gathered
-- [ ] Ready for Alpha release (v0.1.4)
+### Phase 4 ✅ (Alpha v0.1.4)
+- [x] Performance optimized
+- [x] Security audit complete and hardened
+- [x] User experience polished
+- [x] Documentation comprehensive
+- [x] External LSP integration complete
+- [x] Community feedback gathered
+- [x] Ready for Alpha release (v0.1.4)
 
-### Phase 5 📋 (Production v1.0.0)
+### Phase 5 ✅ (Alpha v0.1.5)
+- [x] Refactoring operations safe and validated
+- [x] Markdown configuration system ready
+- [x] Keybind customization available
+- [x] All tests passing
+- [x] Ready for Alpha release (v0.1.5)
+
+### Phase 6 ✅ (Alpha v0.1.6)
+- [x] Orchestration engine functional
+- [x] Domain-specific agents operational
+- [x] Learning system implemented
+- [x] All tests passing
+- [x] Ready for Alpha release (v0.1.6)
+
+### Phase 7 ✅ (Alpha v0.1.7)
+- [x] GitHub integration complete
+- [x] Conversation sharing enabled
+- [x] Team collaboration features working
+- [x] IDE integration complete
+- [x] Installation methods working
+- [x] Theme system implemented
+- [x] Image support complete
+- [x] All tests passing
+- [x] Ready for Alpha release (v0.1.7)
+
+### Phase 8 📋 (Alpha v0.1.8)
 - [ ] Community feedback integrated
-- [ ] Community contributions evaluated
+- [ ] Final validation complete
+- [ ] All tests passing
+- [ ] Security audit passed
+- [ ] Performance benchmarks met
+- [ ] Ready for Alpha release (v0.1.8)
+
+### Production (v1.0.0) 📋
+- [ ] All Phase 8 features validated
+- [ ] Community feedback integrated
 - [ ] Final validation complete
 - [ ] All tests passing
 - [ ] Security audit passed
 - [ ] Performance benchmarks met
 - [ ] Ready for production release
-
-### Phase 6 📋 (Advanced Features)
-- [ ] Learning system captures patterns
-- [ ] GitHub integration works
-- [ ] IDE plugins available
-- [ ] Team collaboration features work
 
 ---
 
