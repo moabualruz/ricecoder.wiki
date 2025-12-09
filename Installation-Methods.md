@@ -16,16 +16,18 @@ RiceCoder provides multiple installation methods to suit different preferences a
 
 ### Curl Script (Recommended)
 
-Install RiceCoder with a single command:
+Build and install RiceCoder with a single command:
 
 ```bash
-curl -fsSL https://install.ricecoder.dev | bash
+curl -fsSL https://raw.githubusercontent.com/moabualruz/ricecoder/main/scripts/install | bash
 ```
 
 This script:
 - Detects your OS and architecture
-- Downloads the latest release
-- Installs to `/usr/local/bin` (or `%PROGRAMFILES%` on Windows)
+- Checks prerequisites (Rust, Cargo, Git)
+- Updates Rust toolchain
+- Builds from source
+- Installs to `/usr/local/bin` or custom prefix
 - Adds to PATH automatically
 - Verifies installation
 
@@ -357,13 +359,104 @@ rice --version
 
 ## Build from Source
 
-### Prerequisites
+### Using Installation Scripts (Recommended)
+
+Automated build and installation with prerequisite checking:
+
+**Linux/macOS**:
+
+```bash
+# Clone repository
+git clone https://github.com/moabualruz/ricecoder.git
+cd ricecoder
+
+# Make script executable
+chmod +x scripts/install.sh
+
+# Run installation script
+./scripts/install.sh
+
+# Verify installation
+rice --version
+```
+
+**Installation Script Options**:
+
+```bash
+# Install to custom prefix
+./scripts/install.sh --prefix /usr/local
+
+# Debug build
+./scripts/install.sh --debug
+
+# Verbose output
+./scripts/install.sh --verbose
+```
+
+**Windows (PowerShell)**:
+
+```powershell
+# Clone repository
+git clone https://github.com/moabualruz/ricecoder.git
+cd ricecoder
+
+# Run installation script
+.\scripts\install.ps1
+
+# Verify installation
+rice --version
+```
+
+**Installation Script Options**:
+
+```powershell
+# Install to custom prefix
+.\scripts\install.ps1 -Prefix "C:\Program Files\ricecoder"
+
+# Debug build
+.\scripts\install.ps1 -Debug
+
+# Verbose output
+.\scripts\install.ps1 -Verbose
+```
+
+**Windows (CMD)**:
+
+```cmd
+# Clone repository
+git clone https://github.com/moabualruz/ricecoder.git
+cd ricecoder
+
+# Run installation script
+scripts\install.bat
+
+# Verify installation
+rice --version
+```
+
+**Installation Script Features**:
+
+- ✅ Automatic OS and architecture detection
+- ✅ Prerequisite verification (Rust, Cargo, Git)
+- ✅ Automatic Rust toolchain update
+- ✅ Configurable build mode (release/debug)
+- ✅ Automatic binary installation
+- ✅ Configuration file installation
+- ✅ Documentation installation
+- ✅ Installation verification
+- ✅ PATH configuration guidance
+
+### Manual Build and Install
+
+For advanced users or custom builds:
+
+**Prerequisites**:
 
 - Rust 1.70+ ([Install Rust](https://rustup.rs/))
 - Git
 - C compiler (gcc/clang)
 
-### Clone and Build
+**Clone and Build**:
 
 Clone repository:
 

@@ -340,8 +340,8 @@ rice team approval require code-generation
 Multiple installation options:
 
 ```bash
-# Curl script
-curl -fsSL https://install.ricecoder.dev | bash
+# Curl script (build from source)
+curl -fsSL https://raw.githubusercontent.com/moabualruz/ricecoder/main/scripts/install | bash
 
 # Homebrew
 brew install ricecoder
@@ -350,7 +350,7 @@ brew install ricecoder
 cargo install ricecoder
 
 # Docker
-docker run ricecoder/ricecoder:latest
+docker run moabualruz/ricecoder:latest
 ```
 
 **Capabilities**:

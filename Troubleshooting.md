@@ -92,15 +92,15 @@ This guide helps you resolve common issues with RiceCoder. Issues are organized 
 
 ---
 
-### Issue: Checksum Verification Failed (Curl Installation)
+### Issue: Build Failed (Curl Installation)
 
-**Problem**: Curl installation fails with "Checksum verification failed" error.
+**Problem**: Curl installation fails during build process.
 
 **Solution**:
 
 1. **Re-run installation script**:
    ```bash
-   curl -fsSL https://install.ricecoder.dev | sh
+   curl -fsSL https://raw.githubusercontent.com/moabualruz/ricecoder/main/scripts/install | bash
    ```
 
 2. **Check network connection**:
@@ -108,7 +108,12 @@ This guide helps you resolve common issues with RiceCoder. Issues are organized 
    ping github.com
    ```
 
-3. **Try alternative installation method**:
+3. **Check available disk space**:
+   ```bash
+   df -h
+   ```
+
+4. **Try alternative installation method**:
    ```bash
    # Use Cargo instead
    cargo install ricecoder

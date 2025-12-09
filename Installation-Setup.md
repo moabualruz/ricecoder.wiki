@@ -59,11 +59,17 @@ cargo uninstall ricecoder
 
 ### Method 2: Curl Script (Quick Setup)
 
-One-line installation for Linux and macOS:
+Build and install from source with a single command:
 
 ```bash
 # Install
-curl -fsSL https://install.ricecoder.dev | sh
+curl -fsSL https://raw.githubusercontent.com/moabualruz/ricecoder/main/scripts/install | bash
+
+# With custom prefix
+curl -fsSL https://raw.githubusercontent.com/moabualruz/ricecoder/main/scripts/install | bash -s -- --prefix /usr/local
+
+# Debug build
+curl -fsSL https://raw.githubusercontent.com/moabualruz/ricecoder/main/scripts/install | bash -s -- --debug
 
 # Verify
 rice --version
@@ -71,26 +77,31 @@ rice --version
 
 **What it does**:
 1. Detects your OS and architecture
-2. Downloads the appropriate pre-built binary
-3. Verifies SHA256 checksum
-4. Installs to `/usr/local/bin`
-5. Verifies installation
+2. Downloads the installation script
+3. Checks prerequisites (Rust, Cargo, Git)
+4. Updates Rust toolchain
+5. Builds from source
+6. Installs binaries to specified prefix
+7. Verifies installation
 
 **Advantages**:
 - ✅ Single command
-- ✅ No Rust required
 - ✅ Automatic platform detection
-- ✅ Checksum verification
+- ✅ Prerequisite checking
+- ✅ Automatic Rust update
+- ✅ Customizable installation prefix
+- ✅ Installation verification
 
 **Requirements**:
 - curl
 - bash or sh
+- Rust 1.75+ (will be installed/updated automatically)
 
 **Platforms**: Linux (x86_64, ARM64), macOS (Intel, Apple Silicon)
 
 **Troubleshooting**:
-- If script fails, try: `bash -c "$(curl -fsSL https://install.ricecoder.dev)"`
-- For Windows, use Cargo or Docker instead
+- If script fails, try: `bash -c "$(curl -fsSL https://raw.githubusercontent.com/moabualruz/ricecoder/main/scripts/install)"`
+- For Windows, use PowerShell script or Cargo instead
 
 ---
 
@@ -206,7 +217,108 @@ docker run -it \
 
 ### Method 6: Build from Source
 
-Clone and build locally for development or customization:
+Clone and build locally for development or customization.
+
+#### Using Installation Scripts (Recommended)
+
+Automated build and installation with prerequisite checking:
+
+**Linux/macOS**:
+
+```bash
+# Clone the repository
+git clone https://github.com/moabualruz/ricecoder.git
+cd ricecoder
+
+# Make script executable
+chmod +x scripts/install.sh
+
+# Run installation script
+./scripts/install.sh
+
+# Verify installation
+rice --version
+```
+
+**Installation Script Options**:
+
+```bash
+# Install to custom prefix
+./scripts/install.sh --prefix /usr/local
+
+# Debug build (faster compilation)
+./scripts/install.sh --debug
+
+# Verbose output
+./scripts/install.sh --verbose
+
+# Show help
+./scripts/install.sh --help
+```
+
+**Windows (PowerShell)**:
+
+```powershell
+# Clone the repository
+git clone https://github.com/moabualruz/ricecoder.git
+cd ricecoder
+
+# Run installation script
+.\scripts\install.ps1
+
+# Verify installation
+rice --version
+```
+
+**Installation Script Options**:
+
+```powershell
+# Install to custom prefix
+.\scripts\install.ps1 -Prefix "C:\Program Files\ricecoder"
+
+# Debug build
+.\scripts\install.ps1 -Debug
+
+# Verbose output
+.\scripts\install.ps1 -Verbose
+
+# Show help
+.\scripts\install.ps1 -Help
+```
+
+**Windows (CMD)**:
+
+```cmd
+# Clone the repository
+git clone https://github.com/moabualruz/ricecoder.git
+cd ricecoder
+
+# Run installation script
+scripts\install.bat
+
+# Verify installation
+rice --version
+```
+
+**Installation Script Options**:
+
+```cmd
+# Install to custom prefix
+scripts\install.bat --prefix "C:\Program Files\ricecoder"
+
+# Debug build
+scripts\install.bat --debug
+
+# Verbose output
+scripts\install.bat --verbose
+
+# Show help
+scripts\install.bat --help
+```
+
+#### Manual Build and Install
+
+For advanced users or custom builds:
 
 ```bash
 # Clone the repository
@@ -225,6 +337,8 @@ rice --version
 - ✅ Full source access
 - ✅ Customizable build
 - ✅ Contribute to development
+- ✅ Automatic prerequisite checking (with scripts)
+- ✅ Automatic Rust toolchain update (with scripts)
 
 **Requirements**:
 - Rust 1.75+ ([Install Rust](https://rustup.rs/))
@@ -251,6 +365,22 @@ cargo test
 # Run with logging
 RUST_LOG=debug cargo run -- chat
 ```
+
+**Installation Script Features**:
+
+The installation scripts provide:
+- ✅ Automatic OS and architecture detection
+- ✅ Prerequisite verification (Rust, Cargo, Git)
+- ✅ Automatic Rust toolchain update
+- ✅ Configurable build mode (release/debug)
+- ✅ Automatic binary installation
+- ✅ Configuration file installation
+- ✅ Documentation installation
+- ✅ Installation verification
+- ✅ PATH configuration guidance
+- ✅ Comprehensive error handling
+
+**See Also**: [Installation Guide](../INSTALLATION.md) - Comprehensive build and installation documentation
 
 ---
 
@@ -604,15 +734,15 @@ ai:
 
 ---
 
-### "Checksum verification failed" (Curl)
+### "Build failed" (Curl)
 
-**Problem**: Curl installation fails with checksum mismatch.
+**Problem**: Curl installation fails during build.
 
 **Solution**:
 
 1. Re-run installation script:
    ```bash
-   curl -fsSL https://install.ricecoder.dev | sh
+   curl -fsSL https://raw.githubusercontent.com/moabualruz/ricecoder/main/scripts/install | bash
    ```
 
 2. Check network connection:
@@ -622,10 +752,14 @@ ai:
 
 3. Try alternative installation method (Cargo, Docker, npm)
 
-4. Manually verify checksum:
+4. Check available disk space:
    ```bash
-   sha256sum ricecoder-linux-x86_64
-   cat ricecoder-linux-x86_64.sha256
+   df -h
+   ```
+
+5. Try with reduced parallelism:
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/moabualruz/ricecoder/main/scripts/install | bash -s -- --debug
    ```
 
 ---
