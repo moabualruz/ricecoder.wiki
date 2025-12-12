@@ -186,11 +186,11 @@ sudo port install ricecoder
 
 #### APT (Debian/Ubuntu)
 
-Add repository:
+Add repository (via GitHub raw content):
 
 ```bash
-curl -fsSL https://repo.ricecoder.dev/apt/key.gpg | sudo apt-key add -
-echo "deb https://repo.ricecoder.dev/apt/ stable main" | sudo tee /etc/apt/sources.list.d/ricecoder.list
+curl -fsSL https://raw.githubusercontent.com/moabualruz/ricecoder/main/scripts/install-apt-key.sh | sudo bash
+echo "deb [signed-by=/usr/share/keyrings/ricecoder-archive-keyring.gpg] https://github.com/moabualruz/ricecoder/releases/download/latest stable main" | sudo tee /etc/apt/sources.list.d/ricecoder.list
 ```
 
 Install:
@@ -208,10 +208,10 @@ sudo apt upgrade ricecoder
 
 #### YUM (RHEL/CentOS/Fedora)
 
-Add repository:
+Add repository (via GitHub raw content):
 
 ```bash
-sudo yum-config-manager --add-repo https://repo.ricecoder.dev/yum/ricecoder.repo
+curl -fsSL https://raw.githubusercontent.com/moabualruz/ricecoder/main/scripts/install-yum-repo.sh | sudo bash
 ```
 
 Install:
@@ -614,8 +614,8 @@ cargo install --upgrade ricecoder
 # Using NPM
 npm update -g ricecoder
 
-# Using curl script
-curl -fsSL https://install.ricecoder.dev | bash
+# Using curl script (from GitHub)
+curl -fsSL https://raw.githubusercontent.com/moabualruz/ricecoder/main/scripts/install | bash
 ```
 
 ### Issue: Docker image not found

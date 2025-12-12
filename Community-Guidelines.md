@@ -170,8 +170,8 @@ There are many ways to contribute to RiceCoder:
 - Avoid spam and self-promotion
 - Help other community members
 
-**Email**: For sensitive or private matters
-- Use support@ricecoder.dev (if available)
+**GitHub Discussions**: For sensitive or private matters
+- Use [GitHub Discussions](https://github.com/moabualruz/ricecoder/discussions)
 - Include relevant details
 - Be professional and respectful
 
@@ -242,7 +242,7 @@ Environment:
 
 For security issues, **do not** create a public issue. Instead:
 
-1. Email security@ricecoder.dev (if available)
+1. Use [GitHub Security Advisories](https://github.com/moabualruz/ricecoder/security/advisories)
 2. Include detailed description
 3. Include steps to reproduce
 4. Allow time for a fix before disclosure
@@ -455,9 +455,9 @@ We occasionally organize hackathons for:
 
 ### Community Channels
 
-- **Discord**: [Join our Discord server](https://discord.gg/your-invite-code)
-- **GitHub**: [RiceCoder Repository](https://github.com/moabualruz/ricecoder)
-- **Email**: support@ricecoder.dev (if available)
+- **GitHub Issues**: [Report bugs](https://github.com/moabualruz/ricecoder/issues)
+- **GitHub Discussions**: [Ask questions](https://github.com/moabualruz/ricecoder/discussions)
+- **GitHub Repository**: [RiceCoder Repository](https://github.com/moabualruz/ricecoder)
 
 ### Contributing Resources
 

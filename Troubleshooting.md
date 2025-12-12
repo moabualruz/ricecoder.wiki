@@ -947,9 +947,9 @@ This guide helps you resolve common issues with RiceCoder. Issues are organized 
 
 **GitHub Discussions**: Ask questions and discuss RiceCoder on [GitHub Discussions](https://github.com/moabualruz/ricecoder/discussions)
 
-**Community Chat**: Join our community on [Discord](https://discord.gg/your-invite-code) (if available)
+**GitHub Issues**: Report bugs on [GitHub Issues](https://github.com/moabualruz/ricecoder/issues)
 
-**Email Support**: Contact support at support@ricecoder.dev (if available)
+**GitHub Security**: Report security issues on [GitHub Security Advisories](https://github.com/moabualruz/ricecoder/security/advisories)
 
 ### Collecting Debug Information
 

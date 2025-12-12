@@ -123,16 +123,16 @@ This page provides information about getting support for RiceCoder, including do
 
 ---
 
-### Email Support
+### GitHub Security Advisories
 
-**Purpose**: Private or sensitive support requests
+**Purpose**: Private or sensitive security issues
 
-**Email Address**: support@ricecoder.dev (if available)
+**Link**: [GitHub Security Advisories](https://github.com/moabualruz/ricecoder/security/advisories)
 
-**When to Use Email**:
-- Security issues
-- Private concerns
-- Sensitive information
+**When to Use**:
+- Security vulnerabilities
+- Private security concerns
+- Sensitive security information
 - Formal inquiries
 
 **Response Time**: Usually 1-2 business days
@@ -352,8 +352,8 @@ See [FAQ](./FAQ.md) for more frequently asked questions.
 - **GitHub Repository**: [ricecoder](https://github.com/moabualruz/ricecoder)
 - **GitHub Issues**: [Report bugs/features](https://github.com/moabualruz/ricecoder/issues)
 - **GitHub Discussions**: [Ask questions](https://github.com/moabualruz/ricecoder/discussions)
-- **Discord Server**: [Join community](https://discord.gg/your-invite-code)
-- **Email**: support@ricecoder.dev (if available)
+- **GitHub Security**: [Report security issues](https://github.com/moabualruz/ricecoder/security/advisories)
+- **Wiki**: [RiceCoder Wiki](https://github.com/moabualruz/ricecoder/wiki)
 
 ### Social Media
 
