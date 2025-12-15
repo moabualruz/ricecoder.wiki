@@ -16,7 +16,7 @@ This document describes RiceCoder's architecture, including the layered design, 
 │  - Terminal UI rendering                                   │
 │  - Event handling                                           │
 └─────────────────────────────────────────────────────────────┘
-                            ↓
+                             ↓
 ┌─────────────────────────────────────────────────────────────┐
 │                  Application Layer                          │
 │  (Commands, Workflows, Sessions, Modes)                     │
@@ -24,7 +24,7 @@ This document describes RiceCoder's architecture, including the layered design, 
 │  - Workflow orchestration                                   │
 │  - Session management                                       │
 └─────────────────────────────────────────────────────────────┘
-                            ↓
+                             ↓
 ┌─────────────────────────────────────────────────────────────┐
 │                    Domain Layer                             │
 │  (Specs, Agents, Providers, Permissions)                    │
@@ -32,7 +32,7 @@ This document describes RiceCoder's architecture, including the layered design, 
 │  - Agent framework                                          │
 │  - Provider abstraction                                     │
 └─────────────────────────────────────────────────────────────┘
-                            ↓
+                             ↓
 ┌─────────────────────────────────────────────────────────────┐
 │               Infrastructure Layer                          │
 │  (Storage, Files, Config, Research)                         │
@@ -40,7 +40,7 @@ This document describes RiceCoder's architecture, including the layered design, 
 │  - Configuration management                                 │
 │  - Project analysis                                         │
 └─────────────────────────────────────────────────────────────┘
-                            ↓
+                             ↓
 ┌─────────────────────────────────────────────────────────────┐
 │                External Services                            │
 │  (AI Providers, Git, LSP, Ollama)                           │
@@ -49,6 +49,106 @@ This document describes RiceCoder's architecture, including the layered design, 
 │  - Language Server Protocol                                 │
 └─────────────────────────────────────────────────────────────┘
 ```
+
+### Dependency Injection Container
+
+RiceCoder uses a centralized dependency injection (DI) container (`ricecoder-di`) to wire services between layers. The DI container acts as the composition root, managing service registration, resolution, and lifecycle.
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│                DI Container (ricecoder-di)                 │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │ Service Registry                                    │    │
+│  │  - SessionManager                                    │    │
+│  │  - ProviderManager                                   │    │
+│  │  - StorageManager (optional)                         │    │
+│  │  - ResearchManager (optional)                        │    │
+│  │  - WorkflowEngine (optional)                         │    │
+│  │  └─ ...                                              │    │
+│  └─────────────────────────────────────────────────────┘    │
+│                                                             │
+│  Service Lifetimes:                                         │
+│  - Singleton: Shared instances (SessionManager)             │
+│  - Transient: New instances per request (Use Cases)        │
+│  - Scoped: Per-operation instances (Scoped Services)       │
+└─────────────────────────────────────────────────────────────┘
+                             ↑
+                    ┌─────────┼─────────┐
+                    │         │         │
+            ┌───────▼─────┐ ┌─▼─────┐ ┌─▼─────┐
+            │ CLI/TUI     │ │ App   │ │ Infra  │
+            │ Layer       │ │ Layer │ │ Layer │
+            └─────────────┘ └───────┘ └───────┘
+```
+
+#### Service Wiring Between Layers
+
+The DI container enables clean separation of concerns by:
+
+1. **Infrastructure Services** register concrete implementations (FileStorage, GitIntegration)
+2. **Domain Services** define interfaces and contracts (Provider trait, SessionStore trait)
+3. **Application Services** orchestrate domain logic (Use Cases, Workflows)
+4. **Presentation Layer** resolves services for user interaction
+
+Example service wiring:
+
+```rust
+// Infrastructure layer registers concrete implementations
+container.register(|_| Ok(Arc::new(FileStorage::new("./data"))))?;
+
+// Domain layer defines service contracts
+pub trait Storage: Send + Sync {
+    async fn save(&self, key: &str, data: &[u8]) -> Result<()>;
+}
+
+// Application layer uses services without knowing implementation details
+container.register(|container| {
+    let storage = container.resolve::<FileStorage>()?;
+    Ok(Arc::new(DocumentService::new(storage)))
+})?;
+```
+
+#### Service Registration Patterns
+
+**Core Services** (always available):
+- Session management (SessionManager, SessionStore, ShareService)
+- Provider orchestration (ProviderManager)
+- Agent use cases (SessionLifecycleUseCase, ProviderSwitchingUseCase, etc.)
+
+**Feature-Gated Services** (optional based on Cargo features):
+- Storage services (`storage` feature): FileStorage, MemoryStorage, StorageManager
+- Research services (`research` feature): ResearchManager, CodebaseScanner, SemanticIndexer
+- Workflow services (`workflows` feature): WorkflowEngine, WorkflowManager
+- And many more...
+
+**Conditional Registration**:
+Services can be registered conditionally based on configuration or runtime conditions:
+
+```rust
+#[cfg(feature = "storage")]
+container.register(|_| {
+    if config.enable_persistence {
+        Ok(Arc::new(FileStorage::new(&config.storage_path)))
+    } else {
+        Ok(Arc::new(MemoryStorage::new()))
+    }
+})?;
+```
+
+#### Service Resolution and Dependencies
+
+Services resolve dependencies through the container:
+
+```rust
+// Service with dependencies
+container.register(|container| {
+    let session_store = container.resolve::<SessionStore>()?;
+    let provider_manager = container.resolve::<ProviderManager>()?;
+    Ok(Arc::new(ChatService::new(session_store, provider_manager)))
+})?;
+```
+
+This creates a dependency graph that's validated at startup to prevent circular dependencies and ensure all required services are available.
 
 ## LSP Proxy Layer
 
@@ -378,7 +478,28 @@ Benefits:
 - Data integrity
 - Git integration
 
-### 5. Property-Based Testing
+### 5. Dependency Injection Pattern
+
+The DI container implements service locator pattern with type-safe registration:
+
+```rust
+// Register services
+container.register(|_| Ok(Arc::new(SessionManager::new())))?;
+container.register(|_| Ok(Arc::new(ProviderManager::new())))?;
+
+// Resolve services
+let session_mgr = container.resolve::<SessionManager>()?;
+let provider_mgr = container.resolve::<ProviderManager>()?;
+```
+
+Benefits:
+- Loose coupling between components
+- Testable architecture (mock services)
+- Centralized service configuration
+- Feature-gated optional services
+- Lifecycle management (singleton/transient/scoped)
+
+### 6. Property-Based Testing
 
 All core functionality has property-based tests:
 
@@ -389,7 +510,7 @@ fn test_template_substitution_is_deterministic() {
         let result1 = substitute_template(&template, &name);
         let result2 = substitute_template(&template, &name);
         prop_assert_eq!(result1, result2);
-    }));
+    })));
 }
 ```
 
@@ -576,6 +697,8 @@ Future support for:
 
 ## See Also
 
+- [DI Container Integration Guide](./DI-Container-Integration-Guide.md) - Using the dependency injection container
+- [Service Integration Guide](./Service-Integration-Guide.md) - Adding new services to the DI container
 - [External LSP Integration](./External-LSP-Integration.md) - External LSP proxy layer documentation
 - [LSP Integration](./LSP-Integration.md) - Internal LSP server documentation
 - [Code Completion](./Code-Completion.md) - Code completion feature

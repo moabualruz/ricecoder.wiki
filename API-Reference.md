@@ -21,6 +21,7 @@ This document provides comprehensive API reference documentation for RiceCoder. 
 - [LSP API](#lsp-api)
 - [Completion API](#completion-api)
 - [Hooks API](#hooks-api)
+- [DI Container API](#di-container-api)
 - [Data Types](#data-types)
 - [Error Handling](#error-handling)
 
@@ -944,6 +945,327 @@ rice hooks test on-file-save
 
 ---
 
+## DI Container API
+
+### Container Creation
+
+#### `create_application_container()`
+
+Create a DI container with core services registered.
+
+**Signature**:
+```rust
+pub fn create_application_container() -> DIResult<DIContainer>
+```
+
+**Returns**: Configured DI container with core services (sessions, providers, agents)
+
+**Example**:
+```rust
+let container = create_application_container().unwrap();
+```
+
+#### `create_full_application_container()` (requires `full` feature)
+
+Create a DI container with all available services registered.
+
+**Signature**:
+```rust
+#[cfg(feature = "full")]
+pub fn create_full_application_container() -> DIResult<DIContainer>
+```
+
+**Returns**: Fully configured DI container with all optional services
+
+### Service Registration
+
+#### `DIContainer::register()`
+
+Register a singleton service.
+
+**Signature**:
+```rust
+pub fn register<F, T>(&self, factory: F) -> DIResult<()>
+where
+    F: Fn(&DIContainer) -> DIResult<Arc<T>> + Send + Sync + 'static,
+    T: Send + Sync + 'static,
+```
+
+**Parameters**:
+- `factory` - Factory function that creates the service instance
+
+**Example**:
+```rust
+container.register(|_| Ok(Arc::new(MyService::new()))).unwrap();
+```
+
+#### `DIContainer::register_transient()`
+
+Register a transient service.
+
+**Signature**:
+```rust
+pub fn register_transient<F, T>(&self, factory: F) -> DIResult<()>
+where
+    F: Fn(&DIContainer) -> DIResult<Arc<T>> + Send + Sync + 'static,
+    T: Send + Sync + 'static,
+```
+
+**Parameters**:
+- `factory` - Factory function that creates new instances
+
+#### `DIContainer::register_scoped()`
+
+Register a scoped service.
+
+**Signature**:
+```rust
+pub fn register_scoped<F, T>(&self, factory: F) -> DIResult<()>
+where
+    F: Fn(&DIContainer) -> DIResult<Arc<T>> + Send + Sync + 'static,
+    T: Send + Sync + 'static,
+```
+
+**Parameters**:
+- `factory` - Factory function that creates scoped instances
+
+#### `DIContainer::register_with_health_check()`
+
+Register a service with health check capability.
+
+**Signature**:
+```rust
+pub fn register_with_health_check<F, H, T>(&self, factory: F, health_check: H) -> DIResult<()>
+where
+    F: Fn(&DIContainer) -> DIResult<Arc<T>> + Send + Sync + 'static,
+    H: Fn(&Arc<dyn Any + Send + Sync>) -> DIResult<HealthStatus> + Send + Sync + 'static,
+    T: Send + Sync + 'static,
+```
+
+### Service Resolution
+
+#### `DIContainer::resolve()`
+
+Resolve a service instance.
+
+**Signature**:
+```rust
+pub fn resolve<T>(&self) -> DIResult<Arc<T>>
+where
+    T: Send + Sync + 'static,
+```
+
+**Type Parameters**:
+- `T` - The service type to resolve
+
+**Returns**: Arc-wrapped service instance
+
+**Example**:
+```rust
+let session_mgr = container.resolve::<SessionManager>().unwrap();
+```
+
+#### `DIContainer::resolve_with_scope()`
+
+Resolve a service instance with optional scope.
+
+**Signature**:
+```rust
+pub fn resolve_with_scope<T>(&self, scope: Option<&ServiceScope>) -> DIResult<Arc<T>>
+where
+    T: Send + Sync + 'static,
+```
+
+**Parameters**:
+- `scope` - Optional service scope for scoped services
+
+### Service Management
+
+#### `DIContainer::is_registered()`
+
+Check if a service type is registered.
+
+**Signature**:
+```rust
+pub fn is_registered<T>(&self) -> bool
+where
+    T: Send + Sync + 'static,
+```
+
+**Returns**: `true` if the service type is registered
+
+#### `DIContainer::service_count()`
+
+Get the number of registered services.
+
+**Signature**:
+```rust
+pub fn service_count(&self) -> usize
+```
+
+**Returns**: Number of registered services
+
+#### `DIContainer::health_check_all()`
+
+Perform health checks on all registered services.
+
+**Signature**:
+```rust
+pub fn health_check_all(&self) -> DIResult<Vec<(String, HealthStatus)>>
+```
+
+**Returns**: Vector of (service_name, health_status) tuples
+
+### Builder Pattern
+
+#### `DIContainerBuilder::new()`
+
+Create a new container builder.
+
+**Signature**:
+```rust
+pub fn new() -> Self
+```
+
+#### `DIContainerBuilder::register_infrastructure_services()`
+
+Register all infrastructure services.
+
+**Signature**:
+```rust
+pub fn register_infrastructure_services(self) -> DIResult<Self>
+```
+
+#### `DIContainerBuilder::register_use_cases()`
+
+Register all application use cases.
+
+**Signature**:
+```rust
+pub fn register_use_cases(self) -> DIResult<Self>
+```
+
+#### `DIContainerBuilder::build()`
+
+Build the DI container.
+
+**Signature**:
+```rust
+pub fn build(self) -> DIContainer
+```
+
+### Feature-Gated Service Registration
+
+The following methods are available when specific features are enabled:
+
+| Method | Feature | Description |
+|--------|---------|-------------|
+| `register_storage_services()` | `storage` | Register storage services |
+| `register_research_services()` | `research` | Register research services |
+| `register_workflow_services()` | `workflows` | Register workflow services |
+| `register_execution_services()` | `execution` | Register execution services |
+| `register_mcp_services()` | `mcp` | Register MCP services |
+| `register_tool_services()` | `tools` | Register tool services |
+| `register_config_services()` | `config` | Register config services |
+| `register_activity_log_services()` | `activity-log` | Register activity log services |
+| `register_orchestration_services()` | `orchestration` | Register orchestration services |
+| `register_specs_services()` | `specs` | Register specs services |
+| `register_undo_redo_services()` | `undo-redo` | Register undo-redo services |
+| `register_vcs_services()` | `vcs` | Register VCS services |
+| `register_permissions_services()` | `permissions` | Register permissions services |
+| `register_security_services()` | `security` | Register security services |
+| `register_cache_services()` | `cache` | Register cache services |
+| `register_domain_services()` | `domain` | Register domain services |
+| `register_learning_services()` | `learning` | Register learning services |
+| `register_industry_services()` | `industry` | Register industry services |
+| `register_safety_services()` | `safety` | Register safety services |
+| `register_files_services()` | `files` | Register files services |
+| `register_themes_services()` | `themes` | Register themes services |
+| `register_images_services()` | `images` | Register images services |
+| `register_completion_services()` | `completion` | Register completion services |
+| `register_lsp_services()` | `lsp` | Register LSP services |
+| `register_modes_services()` | `modes` | Register modes services |
+| `register_commands_services()` | `commands` | Register commands services |
+| `register_hooks_services()` | `hooks` | Register hooks services |
+| `register_keybinds_services()` | `keybinds` | Register keybinds services |
+| `register_teams_services()` | `teams` | Register teams services |
+| `register_refactoring_services()` | `refactoring` | Register refactoring services |
+
+### Macros
+
+#### `register_service!`
+
+Convenience macro for service registration.
+
+**Usage**:
+```rust
+register_service!(container, MyService, |_| Ok(Arc::new(MyService::new())));
+```
+
+#### `resolve_service!`
+
+Convenience macro for service resolution.
+
+**Usage**:
+```rust
+let service = resolve_service!(container, MyService).unwrap();
+```
+
+### Data Types
+
+#### `ServiceLifetime`
+
+Service lifetime management.
+
+```rust
+pub enum ServiceLifetime {
+    Singleton,  // One instance for entire application
+    Transient,  // New instance each request
+    Scoped,     // One instance per scope
+}
+```
+
+#### `HealthStatus`
+
+Service health status.
+
+```rust
+pub enum HealthStatus {
+    Healthy,                    // Service is operational
+    Degraded(String),          // Service is degraded but functional
+    Unhealthy(String),         // Service is not functional
+}
+```
+
+#### `ServiceScope`
+
+Service scope for managing scoped instances.
+
+```rust
+pub struct ServiceScope {
+    // Manages scoped service instances
+}
+```
+
+### Error Types
+
+#### `DIError`
+
+DI container error types.
+
+```rust
+pub enum DIError {
+    ServiceNotRegistered { service_type: String },
+    ServiceAlreadyRegistered { service_type: String },
+    InvalidServiceType { message: String },
+    DependencyResolutionFailed { message: String },
+    HealthCheckFailed { service_type: String, reason: String },
+    CircularDependency { service_chain: String },
+}
+```
+
+---
+
 ## Data Types
 
 ### Message
@@ -1018,6 +1340,8 @@ rice hooks test on-file-save
 
 ## See Also
 
+- [DI Container Integration Guide](./DI-Container-Integration-Guide.md) - DI container usage
+- [Service Integration Guide](./Service-Integration-Guide.md) - Adding services to DI container
 - [CLI Commands Reference](./CLI-Commands.md) - CLI command reference
 - [Configuration Guide](./Configuration.md) - Configuration options
 - [Architecture Overview](./Architecture-Overview.md) - System architecture
