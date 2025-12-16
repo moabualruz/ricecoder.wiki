@@ -419,5 +419,4 @@ fn register_database_service(container: &DIContainer) -> DIResult<()> {
 
 ---
 
-*Last updated: December 15, 2025*</content>
-<parameter name="filePath">projects/ricecoder.wiki/DI-Container-Integration-Guide.md
+*Last updated: December 15, 2025*

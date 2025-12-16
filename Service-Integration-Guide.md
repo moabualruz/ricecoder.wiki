@@ -488,5 +488,4 @@ fn register_ml_services(self) -> DIResult<Self> {
 
 ---
 
-*Last updated: December 15, 2025*</content>
-<parameter name="filePath">projects/ricecoder.wiki/Service-Integration-Guide.md
+*Last updated: December 15, 2025*
