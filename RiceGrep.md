@@ -1,6 +1,6 @@
 # RiceGrep
 
-AI-enhanced code search tool with full ripgrep compatibility.
+AI-enhanced code search tool with full ripgrep compatibility and modern CLI architecture.
 
 ## Table of Contents
 
@@ -9,16 +9,31 @@ AI-enhanced code search tool with full ripgrep compatibility.
 - [Installation](#installation)
 - [Quick Start](#quick-start)
 - [Usage](#usage)
+- [Modern CLI Architecture](#modern-cli-architecture)
+- [AI Assistant Integration](#ai-assistant-integration)
+- [MCP Server](#mcp-server)
+- [Skill Definitions](#skill-definitions)
 - [Command Line Options](#command-line-options)
 - [Configuration](#configuration)
 - [Advanced Features](#advanced-features)
+- [AI Features](#ai-features)
 - [Performance](#performance)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
 
 ## Overview
 
-RiceGrep is an AI-enhanced code search tool that provides full compatibility with ripgrep while adding powerful intelligent search capabilities. It combines the speed and reliability of ripgrep with AI-powered query understanding, automatic spelling correction, and language-aware search improvements.
+RiceGrep is an AI-enhanced code search tool that provides full compatibility with ripgrep while adding powerful intelligent search capabilities. It combines the speed and reliability of ripgrep with **embedded AI models** (MiniBERT and CodeBERT Tiny), AI-powered query understanding, automatic spelling correction, language-aware search improvements, and modern CLI architecture.
+
+RiceGrep is an AI-enhanced code search tool that provides full compatibility with ripgrep while adding powerful intelligent search capabilities. It combines the speed and reliability of ripgrep with AI-powered query understanding, automatic spelling correction, language-aware search improvements, and modern CLI architecture.
+
+**Key Benefits:**
+- **Drop-in Replacement**: Use RiceGrep exactly like ripgrep with identical CLI options
+- **AI Intelligence**: Natural language queries, automatic corrections, smart result ranking, content display, and answer generation
+- **Modern CLI**: Subcommand architecture with comprehensive help and completion
+- **Deterministic Fallback**: Always works, even without AI dependencies
+- **Performance**: Fast startup and search with optional indexing for large codebases
+- **Developer Friendly**: Enhanced output formats, progress indicators, and helpful error messages
 
 ### Key Benefits
 
@@ -39,22 +54,32 @@ RiceGrep is an AI-enhanced code search tool that provides full compatibility wit
 
 ### AI-Enhanced Features
 - **Natural Language Queries**: Search using plain English descriptions
+- **Content Display**: Show full file contents instead of just matching lines
+- **Answer Generation**: AI-powered answer synthesis from search results
 - **Spelling Correction**: Automatic typo detection and correction
 - **Language Awareness**: Programming language detection and context-aware ranking
 - **Intelligent Reranking**: AI-powered result relevance scoring
+- **Deterministic Fallback**: Consistent results without AI variability
 
 ### Advanced Functionality
-- **Search Indexing**: Build and maintain search indexes for faster queries
+- **Search Indexing**: Build and maintain search indexes for faster queries with progress indication
 - **Watch Mode**: Continuous monitoring with automatic index updates
-- **Safe Replace**: Preview and execute find-replace operations safely
+- **Safe Replace**: Preview and execute find-replace operations safely with dry-run support
+- **Custom Ignore Files**: Support for .ricegrepignore files with .gitignore-style patterns
+- **Progress Indication**: Visual progress bars and spinners for long-running operations
+- **Dry Run Support**: Preview operations without making changes (--dry-run flag)
+- **File Size Management**: Configurable limits on file sizes for search and indexing
+- **Quota Management**: Configurable limits on files processed and matches returned
 - **Interactive TUI**: Terminal user interface for enhanced exploration
 - **Multiple Output Formats**: Text, JSON, and colored output options
+- **Modern CLI**: Subcommand architecture with comprehensive help
 
 ### Performance & Scalability
 - **Memory Mapping**: Efficient handling of large files
 - **Parallel Processing**: Multi-core search execution
 - **Incremental Indexing**: Fast updates for changed files
 - **Configurable Limits**: Memory and performance tuning options
+- **Graceful Degradation**: Automatic fallback when features are unavailable
 
 ## Installation
 
@@ -90,6 +115,7 @@ cargo install --git https://github.com/your-org/ricecoder.git ricegrep
 
 ### Basic Search
 
+#### Legacy Mode
 ```bash
 # Search for function definitions
 ricegrep 'fn main' src/
@@ -101,10 +127,40 @@ ricegrep --ignore-case 'todo' .
 ricegrep --line-number 'error' logs/
 ```
 
-### AI-Enhanced Search
+#### Modern Subcommands
+```bash
+# Search for function definitions
+ricegrep search 'fn main' src/
+
+# Case-insensitive search
+ricegrep search --ignore-case 'todo' .
+
+# Search with line numbers
+ricegrep search --line-number 'error' logs/
+
+# Custom ignore file
+ricegrep search --ignore-file .ricegrepignore 'password' src/
+
+# Limit file size for performance
+ricegrep search --max-file-size 1048576 'pattern' large-dir/
+
+# Suppress progress output
+ricegrep search --quiet 'pattern' .
+```
+
+### AI-Enhanced Features
 
 ```bash
-# Natural language query
+# Content display - show full files containing matches
+ricegrep search --content 'database' src/
+
+# Answer generation - AI-powered answers from results
+ricegrep search --answer 'how does authentication work' .
+
+# Deterministic results - disable AI reranking
+ricegrep search --no-rerank 'function' .
+
+# Natural language query (legacy mode)
 ricegrep --ai-enhanced 'find all database connection functions'
 
 # With spelling correction
@@ -115,30 +171,51 @@ ricegrep --ai-enhanced 'find funtions that handle errors'
 ### Indexing for Performance
 
 ```bash
-# Build search index for faster queries
+# Build search index for faster queries (legacy mode)
 ricegrep --index-build .
 
 # Search using the index
-ricegrep 'println' .
+ricegrep search 'println' .
 # Automatically uses index if available
 ```
 
 ### Safe Replace Operations
 
 ```bash
-# Preview changes before applying
-ricegrep 'old_name' --replace 'new_name' --preview file.rs
+# Preview changes (dry-run)
+ricegrep search 'old_name' --replace 'new_name' --dry-run file.rs
+
+# Preview changes (legacy --preview flag)
+ricegrep search 'old_name' --replace 'new_name' --preview file.rs
 
 # Apply the changes
-ricegrep 'old_name' --replace 'new_name' --force file.rs
+ricegrep search 'old_name' --replace 'new_name' --force file.rs
 ```
 
-## Usage
+## Modern CLI Architecture
 
-### Basic Syntax
+RiceGrep uses a modern subcommand architecture for better organization and discoverability:
 
 ```bash
+ricegrep search [OPTIONS] [PATTERN] [PATH]...    # Search for patterns
+ricegrep watch [OPTIONS] [PATH]...               # Watch mode for continuous monitoring
+ricegrep mcp [OPTIONS]                           # MCP server integration
+ricegrep install [OPTIONS] [PLUGIN]              # Install plugins
+ricegrep uninstall [OPTIONS] [PLUGIN]            # Uninstall plugins
+ricegrep --help                                  # Show help
+ricegrep --version                               # Show version
+```
+
+### Usage
+
+#### Legacy Mode (ripgrep-compatible)
+```bash
 ricegrep [OPTIONS] <pattern> [path...]
+```
+
+#### Modern Subcommands
+```bash
+ricegrep search [OPTIONS] [PATTERN] [PATH]...
 ```
 
 ### Common Patterns
@@ -191,22 +268,42 @@ ricegrep --invert-match "pattern" .
 
 ### AI Features
 
+#### Content Display
+Show full file contents instead of just matching lines:
+```bash
+ricegrep search --content 'function' src/
+ricegrep search --content --line-number 'class' .  # With line numbers
+```
+
+#### Answer Generation
+Generate AI-powered answers from search results:
+```bash
+ricegrep search --answer 'explain the authentication flow' .
+ricegrep search --answer 'how does error handling work in this codebase' .
+```
+
+#### Deterministic Fallback
+Ensure consistent results without AI variability:
+```bash
+ricegrep search --no-rerank 'query' .  # Disable AI reranking
+```
+
 #### Natural Language Queries
 ```bash
 # Describe what you're looking for
-ricegrep --ai-enhanced "find all HTTP request handlers"
+ricegrep search --ai-enhanced "find all HTTP request handlers"
 
 # Complex queries
-ricegrep --ai-enhanced "database models with validation"
+ricegrep search --ai-enhanced "database models with validation"
 ```
 
 #### Spelling Correction
 ```bash
 # Automatic correction
-ricegrep --ai-enhanced "find funtions"  # Corrects to "functions"
+ricegrep search --ai-enhanced "find funtions"  # Corrects to "functions"
 
 # Manual override
-ricegrep --ai-enhanced --no-spelling-correction "funtions"
+ricegrep search --ai-enhanced --no-spelling-correction "funtions"
 ```
 
 ### Advanced Operations
@@ -283,6 +380,10 @@ ricegrep --tui
 | `--hidden` | Search hidden files and directories |
 | `-L, --follow` | Follow symbolic links |
 | `--no-ignore` | Don't respect .gitignore files |
+| `--ignore-file <FILE>` | Specify custom ignore file (.ricegrepignore) |
+| `--max-file-size <BYTES>` | Maximum file size in bytes to search/index |
+| `--max-files <COUNT>` | Maximum number of files to process |
+| `--max-matches <COUNT>` | Maximum number of matches to return |
 
 ### Output Options
 
@@ -294,7 +395,10 @@ ricegrep --tui
 | `--no-filename` | Never show filenames |
 | `-o, --only-matching` | Show only matching parts |
 | `--json` | Output in JSON format |
-| `-q, --quiet` | Suppress all output |
+| `-q, --quiet` | Suppress progress output and spinners |
+| `--dry-run` | Show what would be done without making changes |
+| `--max-file-size <BYTES>` | Maximum file size in bytes to search/index |
+| `--ignore-file <FILE>` | Specify custom ignore file (.ricegrepignore) |
 
 ### AI Options
 
@@ -303,6 +407,9 @@ ricegrep --tui
 | `--ai-enhanced` | Enable AI-enhanced search |
 | `--natural-language` | Force natural language processing |
 | `--no-ai` | Disable AI features |
+| `--no-rerank` | Disable AI reranking for deterministic results |
+| `--content` | Show full file contents instead of matches |
+| `--answer` | Generate AI-powered answers from results |
 | `--no-spelling-correction` | Disable automatic spelling correction |
 
 ### Index Options
@@ -320,6 +427,7 @@ ricegrep --tui
 |--------|-------------|
 | `-r, --replace <PATTERN>` | Replacement pattern |
 | `--preview` | Preview replace operations |
+| `--dry-run` | Show what would be done without making changes |
 | `--force` | Execute replace operations |
 
 ### Other Options
@@ -388,13 +496,55 @@ RiceGrep uses AI to understand natural language queries and improve search resul
 
 ```bash
 # Complex queries
-ricegrep --ai-enhanced "find all functions that validate user input"
+ricegrep search --ai-enhanced "find all functions that validate user input"
 
 # Cross-language understanding
-ricegrep --ai-enhanced "database connection code in Python"
+ricegrep search --ai-enhanced "database connection code in Python"
 
 # Intent recognition
-ricegrep --ai-enhanced "error handling patterns"
+ricegrep search --ai-enhanced "error handling patterns"
+```
+
+### Content Display
+
+Show full file contents for comprehensive code exploration:
+
+```bash
+# Display complete files containing matches
+ricegrep search --content 'database' src/
+
+# With line numbers for easy navigation
+ricegrep search --content --line-number 'function' .
+
+# JSON output for tooling integration
+ricegrep search --content --json 'class' . | jq '.[] | select(.content | contains("extends"))'
+```
+
+### Answer Generation
+
+Generate intelligent answers from search results:
+
+```bash
+# Get explanations of code patterns
+ricegrep search --answer 'how does authentication work' .
+
+# Understand complex codebases
+ricegrep search --answer 'explain the data flow in this application' .
+
+# Code analysis and insights
+ricegrep search --answer 'what are the main error handling patterns' .
+```
+
+### Deterministic Fallback
+
+Ensure consistent, reproducible results:
+
+```bash
+# Disable AI variability for consistent results
+ricegrep search --no-rerank 'query' .
+
+# Useful for automated scripts and testing
+ricegrep search --no-rerank --json 'pattern' . > results.json
 ```
 
 ### Language Awareness
@@ -403,10 +553,10 @@ Automatic detection and optimization for programming languages:
 
 ```bash
 # Rust-specific search
-ricegrep --ai-enhanced "find async functions"  # Recognizes Rust async syntax
+ricegrep search --ai-enhanced "find async functions"  # Recognizes Rust async syntax
 
 # Multi-language codebases
-ricegrep "class" .  # Ranks results by language relevance
+ricegrep search "class" .  # Ranks results by language relevance
 ```
 
 ### Search Indexing
@@ -519,9 +669,30 @@ ricegrep --index-build remote_path/
 #### AI Features Not Working
 **Problem**: AI queries return regular results
 **Solutions**:
-- Enable AI: `ricegrep --ai-enhanced "query"`
+- Enable AI: `ricegrep search --ai-enhanced "query"`
 - Check configuration: Ensure `ai_enabled = true`
 - Verify network: AI features may require internet for some models
+- Use modern syntax: `ricegrep search --ai-enhanced "query"`
+
+#### Content Display Issues
+**Problem**: Content display not showing full files
+**Solutions**:
+- Use modern syntax: `ricegrep search --content "pattern" .`
+- Check file permissions: Ensure read access to files
+- Large files: Content display works with files of any size
+
+#### Answer Generation Problems
+**Problem**: Answer generation returns basic results
+**Solutions**:
+- Use modern syntax: `ricegrep search --answer "question" .`
+- Check AI availability: Answer generation requires AI processor
+- Provide specific questions: "How does X work?" works better than "Find X"
+
+#### Deterministic Results Not Working
+**Problem**: Results still vary between runs
+**Solutions**:
+- Use --no-rerank: `ricegrep search --no-rerank "pattern" .`
+- Check AI settings: Ensure AI reranking is actually disabled
 
 #### Index Issues
 **Problem**: Index not building or searching incorrectly
@@ -549,8 +720,18 @@ ricegrep --index-build remote_path/
 
 #### "AI processing failed"
 - Check network connectivity
-- Disable AI temporarily: `ricegrep --no-ai "pattern"`
+- Disable AI temporarily: `ricegrep search --no-ai "pattern"`
 - Verify AI configuration
+- Use deterministic fallback: `ricegrep search --no-rerank "pattern" .`
+
+#### "Degradation mode active"
+- This is normal: RiceGrep automatically falls back to deterministic search
+- Some AI features may be unavailable
+- Performance may be slightly different but results are still accurate
+
+#### "Content display not supported in legacy mode"
+- Use modern syntax: `ricegrep search --content "pattern" .`
+- Legacy mode maintains ripgrep compatibility but lacks new features
 
 ### Getting Help
 
@@ -589,19 +770,24 @@ cargo doc --open
 ```
 ricegrep/
 ├── src/
-│   ├── main.rs          # CLI entry point
+│   ├── main.rs          # CLI entry point with subcommand dispatch
 │   ├── lib.rs           # Library exports
-│   ├── args.rs          # Command-line argument parsing
-│   ├── search.rs        # Core search engine
-│   ├── output.rs        # Result formatting
+│   ├── args.rs          # Command-line argument parsing (legacy + modern)
+│   ├── search.rs        # Core search engine with AI integration
+│   ├── output.rs        # Result formatting (text/JSON/content)
 │   ├── config.rs        # Configuration management
-│   ├── ai.rs            # AI integration
-│   ├── language.rs      # Language detection
+│   ├── ai.rs            # AI integration (queries, answers, reranking)
+│   ├── language.rs      # Language detection and ranking
 │   ├── spelling.rs      # Spelling correction
-│   ├── replace.rs       # Replace operations
-│   ├── watch.rs         # Watch mode
-│   └── tui.rs           # Terminal UI
-├── tests/               # Integration tests
+│   ├── replace.rs       # Safe replace operations
+│   ├── watch.rs         # Watch mode with indexing
+│   ├── index.rs         # Search indexing system
+│   ├── error.rs         # Comprehensive error handling
+│   └── tui.rs           # Terminal UI (legacy)
+├── tests/               # Integration tests (12 test cases)
+│   ├── integration_tests.rs  # CLI and feature testing
+│   ├── compatibility_tests.rs # ripgrep compatibility
+│   └── performance_tests.rs   # Performance validation
 └── README.md           # This documentation
 ```
 
@@ -611,23 +797,39 @@ ricegrep/
 # Run all tests
 cargo test
 
+# Run integration tests (12 comprehensive test cases)
+cargo test --test integration_tests
+
 # Run specific test
-cargo test test_name
+cargo test test_cli_basic_search
 
 # Run performance tests
 cargo test --test performance_tests --release
 
 # Run compatibility tests
 cargo test --test compatibility_tests --release
+
+# Test specific features
+cargo test --test integration_tests test_cli_content_display
+cargo test --test integration_tests test_cli_answer_generation
 ```
 
 ### Adding Features
 
-1. **CLI Options**: Add to `args.rs`
-2. **Core Logic**: Implement in appropriate module
-3. **Configuration**: Add to `config.rs`
-4. **Tests**: Add unit and integration tests
-5. **Documentation**: Update this file
+1. **CLI Options**: Add to `args.rs` (both legacy and modern subcommand support)
+2. **Core Logic**: Implement in appropriate module with error handling
+3. **Configuration**: Add to `config.rs` with cascading support
+4. **Tests**: Add comprehensive integration tests in `tests/integration_tests.rs`
+5. **Documentation**: Update README.md and this wiki page
+6. **Backward Compatibility**: Ensure legacy mode still works
+
+### Architecture Guidelines
+
+- **Subcommand First**: Design new features for the modern subcommand architecture
+- **Legacy Support**: Maintain backward compatibility with ripgrep-style usage
+- **Error Handling**: Use Result types and provide meaningful error messages
+- **Graceful Degradation**: Features should degrade gracefully when dependencies unavailable
+- **Testing**: Every feature needs integration tests covering success and failure cases
 
 ### Performance Guidelines
 
@@ -639,10 +841,505 @@ cargo test --test compatibility_tests --release
 
 ### Compatibility Requirements
 
-- Maintain 100% ripgrep CLI compatibility
+- Maintain 100% ripgrep CLI compatibility in legacy mode
 - Preserve exit codes and output formats
 - Support all documented ripgrep features
-- Handle edge cases gracefully
+- Handle edge cases gracefully with meaningful errors
+- Provide modern subcommand interface for new features
+- Ensure deterministic fallback when AI features unavailable
+
+## AI Assistant Integration
+
+RiceGrep provides seamless integration with popular AI coding assistants, enabling them to use RiceGrep's advanced search capabilities through standardized interfaces and skill definitions.
+
+### Supported Assistants
+
+RiceGrep supports integration with the following AI assistants:
+
+#### Claude Code
+- **Integration Method**: Plugin marketplace with skill definitions
+- **Features**: Full search capabilities, content display, answer generation
+- **Installation**: `ricegrep install claude-code`
+
+#### OpenCode
+- **Integration Method**: Plugin system with event hooks
+- **Features**: Search operations, file monitoring, skill templates
+- **Installation**: `ricegrep install opencode`
+
+#### Codex
+- **Integration Method**: AGENTS.md skill files and MCP server
+- **Features**: Background process management, skill discovery
+- **Installation**: `ricegrep install codex`
+
+#### Factory Droid
+- **Integration Method**: Python hooks in .factory/ directory
+- **Features**: Lifecycle management, background indexing
+- **Installation**: `ricegrep install factory-droid`
+
+#### Cursor
+- **Integration Method**: Extension API integration
+- **Features**: Tool definitions, configuration management
+- **Installation**: `ricegrep install cursor`
+
+#### Windsurf
+- **Integration Method**: Assistant integration framework
+- **Features**: Search and replace operations, skill templates
+- **Installation**: `ricegrep install windsurf`
+
+### Installation Commands
+
+```bash
+# Install Claude Code integration
+ricegrep install claude-code
+
+# Install OpenCode plugin
+ricegrep install opencode
+
+# Install Codex agent support
+ricegrep install codex
+
+# Install Factory Droid hooks
+ricegrep install factory-droid
+
+# Install Cursor extension
+ricegrep install cursor
+
+# Install Windsurf assistant
+ricegrep install windsurf
+```
+
+### What Gets Installed
+
+Each installation command sets up:
+
+1. **Skill Templates**: YAML/JSON skill definitions for the assistant
+2. **Configuration Files**: Assistant-specific configuration and setup
+3. **Plugin Files**: Integration hooks and lifecycle management
+4. **Documentation**: Usage guides and examples
+
+### Usage Examples
+
+```bash
+# After installing Claude Code integration
+# Claude can now use RiceGrep skills:
+# /plugin ricegrep search "find all database functions"
+# /plugin ricegrep content "show authentication code"
+# /plugin ricegrep answer "explain the error handling"
+
+# After installing OpenCode integration
+# OpenCode can trigger RiceGrep operations via hooks
+# Automatic indexing on project open
+# Search results in OpenCode interface
+```
+
+## MCP Server
+
+RiceGrep includes a Model Context Protocol (MCP) server for standardized AI assistant integration.
+
+### Starting the MCP Server
+
+```bash
+# Start MCP server in stdio mode
+ricegrep mcp
+
+# Start with specific configuration
+ricegrep mcp --config mcp-config.json
+```
+
+### Available Tools
+
+The MCP server provides the following tools:
+
+#### search
+Search for patterns in codebases with AI enhancement.
+
+**Parameters:**
+- `pattern`: Search pattern (string or regex)
+- `path`: Search path (optional, defaults to current directory)
+- `options`: Additional search options (JSON object)
+
+**Example:**
+```json
+{
+  "pattern": "function",
+  "path": "src/",
+  "options": {
+    "ai_enhanced": true,
+    "content": false
+  }
+}
+```
+
+#### replace_symbol
+Perform safe find-and-replace operations.
+
+**Parameters:**
+- `pattern`: Pattern to replace
+- `replacement`: Replacement text
+- `path`: Target path
+- `options`: Replace options (preview, force, etc.)
+
+**Example:**
+```json
+{
+  "pattern": "oldName",
+  "replacement": "newName",
+  "path": "src/",
+  "options": {
+    "preview": true
+  }
+}
+```
+
+### MCP Configuration
+
+Create `mcp-config.json`:
+
+```json
+{
+  "server": {
+    "name": "ricegrep",
+    "version": "1.0.0"
+  },
+  "tools": {
+    "search": {
+      "enabled": true,
+      "default_options": {
+        "ai_enhanced": true
+      }
+    },
+    "replace_symbol": {
+      "enabled": true,
+      "safety_checks": true
+    }
+  }
+}
+```
+
+### Integration with AI Assistants
+
+The MCP server enables RiceGrep integration with any MCP-compatible assistant:
+
+- **Claude Code**: Direct MCP protocol support
+- **Cursor**: Extension API with MCP bridge
+- **Windsurf**: Native MCP integration
+- **Custom Assistants**: Standard MCP client libraries
+
+## Skill Definitions
+
+RiceGrep uses structured skill definitions to describe its capabilities to AI assistants.
+
+### Skill Template Format
+
+Skills are defined in YAML or JSON format:
+
+```yaml
+name: "ricegrep_search"
+description: "Search for patterns in codebases with AI enhancement"
+version: "1.0.0"
+author: "RiceCoder Team"
+
+parameters:
+  - name: "pattern"
+    type: "string"
+    description: "Search pattern (regex or literal)"
+    required: true
+
+  - name: "path"
+    type: "string"
+    description: "Search path"
+    default: "."
+
+  - name: "ai_enhanced"
+    type: "boolean"
+    description: "Enable AI-enhanced search"
+    default: false
+
+usage:
+  examples:
+    - "Search for all function definitions: pattern='fn \w+\('"
+    - "Find database code: pattern='database', ai_enhanced=true"
+
+  do:
+    - Use specific patterns for better results
+    - Enable AI enhancement for natural language queries
+    - Specify file paths when searching large codebases
+
+  dont:
+    - Use overly broad patterns without path restrictions
+    - Disable AI when natural language understanding is needed
+    - Search without considering performance impact
+```
+
+### Parameter Schema
+
+Parameters support the following types:
+- `string`: Text values
+- `boolean`: True/false values
+- `number`: Numeric values
+- `array`: Lists of values
+- `object`: Complex nested structures
+
+### Skill Categories
+
+#### Search Skills
+- `ricegrep_search`: Basic pattern search
+- `ricegrep_search_ai`: AI-enhanced search
+- `ricegrep_search_content`: Content display search
+- `ricegrep_search_answer`: Answer generation search
+
+#### Index Skills
+- `ricegrep_index_build`: Build search index
+- `ricegrep_index_status`: Check index status
+- `ricegrep_index_watch`: Start watch mode
+
+#### Replace Skills
+- `ricegrep_replace`: Safe find-and-replace
+- `ricegrep_replace_preview`: Preview replacements
+- `ricegrep_replace_force`: Execute replacements
+
+### Skill Discovery
+
+AI assistants can discover RiceGrep skills through:
+
+1. **Plugin Marketplace**: Centralized skill registry
+2. **Local Skill Files**: Project-specific skill definitions
+3. **MCP Server**: Dynamic tool enumeration
+4. **Assistant Integration**: Pre-configured skill sets
+
+### Custom Skill Development
+
+Developers can create custom skills:
+
+```yaml
+name: "my_custom_search"
+description: "Custom search with project-specific logic"
+extends: "ricegrep_search"
+
+parameters:
+  - name: "project_type"
+    type: "string"
+    enum: ["web", "mobile", "desktop"]
+    description: "Type of project for optimized search"
+
+custom_logic:
+  web_project:
+    patterns: ["component", "route", "api"]
+  mobile_project:
+    patterns: ["view", "model", "controller"]
+```
+
+## Background Process Management
+
+RiceGrep supports background processes for continuous indexing and monitoring.
+
+### Watch Mode
+
+Monitor file changes and automatically update search indexes:
+
+```bash
+# Start watch mode
+ricegrep watch
+
+# Watch specific directory
+ricegrep watch src/
+
+# Watch with timeout
+ricegrep watch --timeout 3600 src/
+
+# Clear screen on updates
+ricegrep watch --clear
+```
+
+### Background Indexing
+
+Automatic index rebuilding when files change:
+
+```bash
+# Index runs in background during watch mode
+ricegrep watch --index-watch .
+
+# Manual background index update
+ricegrep index update --background .
+```
+
+### Process Lifecycle
+
+RiceGrep manages background processes with proper lifecycle:
+
+```bash
+# Start background processes
+ricegrep watch --daemon
+
+# Check process status
+ricegrep process status
+
+# Stop all background processes
+ricegrep process stop
+
+# Restart processes
+ricegrep process restart
+```
+
+### Resource Management
+
+Background processes include resource controls:
+
+- **Memory Limits**: Configurable RAM usage limits
+- **CPU Limits**: Background processing priority
+- **File Monitoring**: Efficient file system watching
+- **Process Isolation**: Separate process groups for safety
+
+### Integration with AI Assistants
+
+Background processes enable AI assistant integration:
+
+- **Factory Droid**: Lifecycle hooks for process management
+- **Codex**: Background indexing for agent operations
+- **OpenCode**: Event-driven process triggers
+
+## Installation and Setup Automation
+
+RiceGrep provides automated installation and setup for AI assistant integrations.
+
+### Automated Installation
+
+Each assistant has a dedicated installation command:
+
+```bash
+# Install all supported assistants
+ricegrep install all
+
+# Install specific assistant
+ricegrep install claude-code
+
+# Dry run installation
+ricegrep install --dry-run claude-code
+```
+
+### What Gets Configured
+
+Installation sets up:
+
+1. **Skill Files**: YAML/JSON skill definitions
+2. **Configuration**: Assistant-specific settings
+3. **Hooks**: Lifecycle management scripts
+4. **Documentation**: Integration guides
+
+### Directory Structure
+
+After installation, the following structure is created:
+
+```
+.project/
+├── .ricegrep/
+│   ├── skills/
+│   │   ├── claude-code.yaml
+│   │   ├── opencode.yaml
+│   │   └── ...
+│   ├── config/
+│   │   ├── assistants.json
+│   │   └── mcp.json
+│   └── hooks/
+│       ├── pre-search.sh
+│       └── post-index.sh
+└── .factory/          # Factory Droid hooks
+└── AGENTS.md          # Codex skill files
+```
+
+### Configuration Management
+
+RiceGrep manages assistant configurations:
+
+```bash
+# Show installed assistants
+ricegrep install list
+
+# Update assistant configurations
+ricegrep install update claude-code
+
+# Remove assistant integration
+ricegrep uninstall claude-code
+```
+
+### Cross-Platform Support
+
+Installation works across platforms:
+
+- **Linux/macOS**: Native script execution
+- **Windows**: PowerShell/Batch script support
+- **Containerized**: Docker integration support
+
+### Troubleshooting Installation
+
+Common installation issues:
+
+```bash
+# Check installation status
+ricegrep install status
+
+# Reinstall with verbose output
+ricegrep install --verbose claude-code
+
+# Clean installation
+ricegrep uninstall claude-code
+ricegrep install claude-code
+```
+
+---
+
+## Enterprise Features
+
+RiceGrep includes comprehensive enterprise-grade capabilities for production deployment and team collaboration:
+
+### Embedded AI Models
+- **MiniBERT Model**: Lightweight BERT model (~23MB) for natural language query understanding
+- **CodeBERT Tiny**: Code-optimized BERT model (~45MB) for programming language context
+- **Embedded Tokenizer**: Minimal BERT tokenizer with programming vocabulary
+- **Offline AI Processing**: All AI features work without internet connectivity
+- **Automatic Fallback**: Graceful degradation to heuristics if models fail to load
+
+### Database Storage
+- **Search History**: Persistent storage of search queries, results, and user feedback
+- **User Preferences**: Configurable settings and AI preferences with persistence
+- **Index Metadata**: Performance tracking and rebuild history for search indexes
+- **Migration System**: Versioned schema updates with backward compatibility
+
+### Process Management
+- **Background Operations**: Reliable background indexing and watch mode processes
+- **Lifecycle Control**: Start/stop/restart capabilities with graceful shutdown
+- **Resource Monitoring**: CPU and memory usage tracking with configurable limits
+- **Health Checks**: Automatic failure detection and recovery mechanisms
+
+### Monitoring & Telemetry
+- **Performance Metrics**: Query latency, AI processing time, and index performance tracking
+- **Usage Analytics**: Search patterns, feature adoption, and error rate monitoring
+- **Health Monitoring**: System status monitoring and degradation detection
+- **Benchmarking**: Automated performance testing and regression detection
+
+### MCP Ecosystem
+- **Client Libraries**: Complete MCP client implementation with session management
+- **Server Support**: Enhanced MCP server with multiple concurrent tools
+- **Protocol Compliance**: Full Model Context Protocol support for AI assistants
+- **Error Handling**: Robust error recovery and connection management
+
+### Security & Authentication
+- **Credential Management**: Secure API key and token storage with encryption
+- **Access Controls**: Fine-grained permission system and audit logging
+- **Authentication**: Support for enterprise identity providers and OAuth2 flows
+- **Security Audit**: Comprehensive vulnerability assessment and hardening
+
+### Production Deployment
+- **Containerization**: Docker and orchestration support for production deployment
+- **Rollback Procedures**: Automated deployment and rollback capabilities
+- **Monitoring Integration**: Production health checks and alerting systems
+- **Performance Benchmarking**: Automated testing for production environments
+
+### Integration Testing
+- **AI Assistant Compatibility**: Comprehensive testing for all supported AI assistants
+- **Cross-Platform Validation**: Multi-platform integration and dependency testing
+- **External Tool Integration**: Compatibility validation for external tools and services
+- **Automated Testing**: CI/CD integration for continuous compatibility validation
 
 ---
 
