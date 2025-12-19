@@ -50,6 +50,10 @@ This wiki provides comprehensive documentation for RiceCoder, including getting 
 - [Enhanced Tools](./Enhanced-Tools.md) ✅ NEW
   - Webfetch, Patch, Todo, Web Search tools
   - Hybrid MCP provider architecture
+- [RiceGrep](./RiceGrep.md) ✅ NEW
+  - AI-enhanced code search tool with full ripgrep compatibility
+  - Intelligent query understanding and spelling correction
+  - Advanced indexing, watch mode, and safe replace operations
 
 ### Phase 3+ Features (Advanced)
 - [LSP Integration](./LSP-Integration) ✅
