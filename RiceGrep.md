@@ -63,7 +63,7 @@ RiceGrep is an AI-enhanced code search tool that provides full compatibility wit
 
 ### Advanced Functionality
 - **Search Indexing**: Build and maintain search indexes for faster queries with progress indication
-- **Watch Mode Framework**: Ready for continuous monitoring (implementation in progress)
+- **Watch Mode**: Continuous monitoring with automatic index updates
 - **Safe Replace**: Preview and execute find-replace operations safely with dry-run support
 - **Custom Ignore Files**: Support for .ricegrepignore files with .gitignore-style patterns
 - **Progress Indication**: Visual progress bars and spinners for long-running operations
@@ -1119,7 +1119,7 @@ RiceGrep supports background processes for continuous indexing and monitoring.
 
 ### Watch Mode
 
-Monitor file changes and automatically update search indexes:
+Monitor file changes and automatically update search indexes with comprehensive file filtering:
 
 ```bash
 # Start watch mode
@@ -1135,16 +1135,34 @@ ricegrep watch --timeout 3600 src/
 ricegrep watch --clear
 ```
 
-### Background Indexing
+### Index Management
 
-Automatic index rebuilding when files change:
+Manage search indexes directly:
 
 ```bash
-# Index runs in background during watch mode
-ricegrep watch --index-watch .
+# Build search index
+ricegrep index --build .
 
-# Manual background index update
-ricegrep index update --background .
+# Update existing index
+ricegrep index --update src/
+
+# Check index status
+ricegrep index --status
+
+# Clear all indexes
+ricegrep index --clear
+```
+
+### Background Indexing
+
+Automatic index rebuilding when files change (integrated with MCP server):
+
+```bash
+# MCP server auto-starts background watch
+ricegrep mcp
+
+# Manual watch mode
+ricegrep watch .
 ```
 
 ### Process Lifecycle
