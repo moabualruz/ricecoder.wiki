@@ -23,7 +23,7 @@ AI-enhanced code search tool with full ripgrep compatibility and modern CLI arch
 
 ## Overview
 
-RiceGrep is an AI-enhanced code search tool that provides full compatibility with ripgrep while adding powerful intelligent search capabilities. It combines the speed and reliability of ripgrep with **embedded AI models** (MiniBERT and CodeBERT Tiny), AI-powered query understanding, automatic spelling correction, language-aware search improvements, and modern CLI architecture.
+RiceGrep is an AI-enhanced code search tool that provides full compatibility with ripgrep while adding powerful intelligent search capabilities. It combines the speed and reliability of ripgrep with **heuristic-based AI processing**, AI-powered query understanding, automatic spelling correction, language-aware search improvements, and modern CLI architecture.
 
 RiceGrep is an AI-enhanced code search tool that provides full compatibility with ripgrep while adding powerful intelligent search capabilities. It combines the speed and reliability of ripgrep with AI-powered query understanding, automatic spelling correction, language-aware search improvements, and modern CLI architecture.
 
@@ -53,26 +53,26 @@ RiceGrep is an AI-enhanced code search tool that provides full compatibility wit
 - **File Filtering**: Search specific file types or exclude patterns
 
 ### AI-Enhanced Features
-- **Natural Language Queries**: Search using plain English descriptions
+- **Natural Language Queries**: Search using plain English descriptions (heuristic-based processing)
 - **Content Display**: Show full file contents instead of just matching lines
 - **Answer Generation**: AI-powered answer synthesis from search results
 - **Spelling Correction**: Automatic typo detection and correction
 - **Language Awareness**: Programming language detection and context-aware ranking
-- **Intelligent Reranking**: AI-powered result relevance scoring
-- **Deterministic Fallback**: Consistent results without AI variability
+- **Intelligent Reranking**: Heuristic-based result relevance scoring
+- **Deterministic Fallback**: Consistent results without external AI dependencies
 
 ### Advanced Functionality
 - **Search Indexing**: Build and maintain search indexes for faster queries with progress indication
-- **Watch Mode**: Continuous monitoring with automatic index updates
+- **Watch Mode Framework**: Ready for continuous monitoring (implementation in progress)
 - **Safe Replace**: Preview and execute find-replace operations safely with dry-run support
 - **Custom Ignore Files**: Support for .ricegrepignore files with .gitignore-style patterns
 - **Progress Indication**: Visual progress bars and spinners for long-running operations
 - **Dry Run Support**: Preview operations without making changes (--dry-run flag)
 - **File Size Management**: Configurable limits on file sizes for search and indexing
-- **Quota Management**: Configurable limits on files processed and matches returned
-- **Interactive TUI**: Terminal user interface for enhanced exploration
+- **Interactive TUI**: Terminal user interface for enhanced exploration (legacy)
 - **Multiple Output Formats**: Text, JSON, and colored output options
 - **Modern CLI**: Subcommand architecture with comprehensive help
+- **Plugin Ecosystem**: Automated installation for AI assistants (Claude Code, OpenCode, Codex, Factory Droid)
 
 ### Performance & Scalability
 - **Memory Mapping**: Efficient handling of large files
@@ -862,8 +862,8 @@ RiceGrep supports integration with the following AI assistants:
 - **Installation**: `ricegrep install claude-code`
 
 #### OpenCode
-- **Integration Method**: Plugin system with event hooks
-- **Features**: Search operations, file monitoring, skill templates
+- **Integration Method**: Tool definitions and MCP configuration
+- **Features**: Search operations, MCP server integration, skill templates
 - **Installation**: `ricegrep install opencode`
 
 #### Codex
@@ -873,39 +873,23 @@ RiceGrep supports integration with the following AI assistants:
 
 #### Factory Droid
 - **Integration Method**: Python hooks in .factory/ directory
-- **Features**: Lifecycle management, background indexing
-- **Installation**: `ricegrep install factory-droid`
-
-#### Cursor
-- **Integration Method**: Extension API integration
-- **Features**: Tool definitions, configuration management
-- **Installation**: `ricegrep install cursor`
-
-#### Windsurf
-- **Integration Method**: Assistant integration framework
-- **Features**: Search and replace operations, skill templates
-- **Installation**: `ricegrep install windsurf`
+- **Features**: Lifecycle management, background indexing, settings integration
+- **Installation**: `ricegrep install droid`
 
 ### Installation Commands
 
 ```bash
-# Install Claude Code integration
+# Install specific assistant
 ricegrep install claude-code
-
-# Install OpenCode plugin
 ricegrep install opencode
-
-# Install Codex agent support
 ricegrep install codex
+ricegrep install droid
 
-# Install Factory Droid hooks
-ricegrep install factory-droid
-
-# Install Cursor extension
-ricegrep install cursor
-
-# Install Windsurf assistant
-ricegrep install windsurf
+# Uninstall plugins
+ricegrep uninstall claude-code
+ricegrep uninstall opencode
+ricegrep uninstall codex
+ricegrep uninstall droid
 ```
 
 ### What Gets Installed
@@ -1292,18 +1276,20 @@ ricegrep install claude-code
 
 RiceGrep includes comprehensive enterprise-grade capabilities for production deployment and team collaboration:
 
-### Embedded AI Models
-- **MiniBERT Model**: Lightweight BERT model (~23MB) for natural language query understanding
-- **CodeBERT Tiny**: Code-optimized BERT model (~45MB) for programming language context
-- **Embedded Tokenizer**: Minimal BERT tokenizer with programming vocabulary
-- **Offline AI Processing**: All AI features work without internet connectivity
-- **Automatic Fallback**: Graceful degradation to heuristics if models fail to load
+### Heuristic AI Processing
+- **Query Understanding**: Advanced natural language processing without external models
+- **Context Analysis**: Programming language detection and semantic ranking
+- **Spelling Correction**: Automatic typo detection and correction
+- **Result Reranking**: Intelligent relevance scoring based on heuristics
+- **Offline Processing**: All AI features work without internet connectivity
+- **Deterministic Results**: Consistent behavior without external dependencies
 
-### Database Storage
-- **Search History**: Persistent storage of search queries, results, and user feedback
-- **User Preferences**: Configurable settings and AI preferences with persistence
-- **Index Metadata**: Performance tracking and rebuild history for search indexes
+### Database Storage (Optional)
+- **Search History**: Persistent storage of search queries, results, and user feedback (when enabled)
+- **User Preferences**: Configurable settings and AI preferences with persistence (when enabled)
+- **Index Metadata**: Performance tracking and rebuild history for search indexes (when enabled)
 - **Migration System**: Versioned schema updates with backward compatibility
+- **Default Behavior**: Database disabled by default for privacy and simplicity
 
 ### Process Management
 - **Background Operations**: Reliable background indexing and watch mode processes
