@@ -626,6 +626,7 @@ ricegrep --json "pattern" . | jq '.matches[] | select(.score > 0.8)'
 ### Optimization Tips
 
 #### For Large Codebases
+
 ```bash
 # Build index for faster searches
 ricegrep --index-build .
@@ -638,6 +639,7 @@ ricegrep --max-count 100 "pattern" .
 ```
 
 #### Memory Usage
+
 ```bash
 # For large files, RiceGrep uses memory mapping
 # No configuration needed - automatic
@@ -647,6 +649,7 @@ ricegrep --threads 4 "pattern" large_codebase/
 ```
 
 #### Network/Remote Searches
+
 ```bash
 # Disable AI for faster remote searches
 ricegrep --no-ai "pattern" remote_path/
@@ -655,7 +658,19 @@ ricegrep --no-ai "pattern" remote_path/
 ricegrep --index-build remote_path/
 ```
 
+## Observability & Operations
+
+RiceGrep embeds the observability requirements defined in `.kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/milestones/v1.2-operations-and-observability/` so production deployments surface metrics, alerts, and automations.
+
+- **Metrics pipeline**: `/metrics` refreshes `SystemResourceSampler` and records standardized Prometheus families via `VectorMetrics` (see `projects/ricecoder/crates/ricegrep/src/vector/observability.rs`). Snapshots persist through `MetricsStorage` before `/metrics/history` returns aggregated buckets with 90-day retention and configurable bucket minutes.
+- **Alerting**: `/alerts`, `/alerts/{name}/ack`, `/alerts/{name}/resolve`, and `/health` call `AlertManager` (vector/alerting.rs) where `AlertRule` evaluations rely on `VectorTelemetrySnapshot`. Alerts carry severity, actor notes, and trigger `Notifier`/`RemediationHandler` flows for critical/warning events.
+- **Administration**: `/admin/command` routes `AdminAction` requests to `AdminToolset`, which wires chunking, BM25 ingestion, telemetry updates, and configuration overrides (see `projects/ricecoder/crates/ricegrep/src/admin.rs`). Responses supply optional `LexicalIngestStats` so automation can surface reindex metrics.
+- **Benchmarking & regression detection**: `/benchmarks/run` (and the `run_performance_benchmarks.*` scripts) leverage `BenchmarkCoordinator`, `BenchmarkStorage`, `RegressionDetector`, and `BenchmarkHarness` to persist `BenchmarkResult` artifacts, compare against baselines, and fire alerts when hybrid/fallback deltas miss the targets outlined in the spec.
+
+All observability endpoints are documented in `projects/ricecoder/crates/ricegrep/src/api/http.rs` and linked from the new `RiceGrep-Operations.md` wiki page.
+
 ## Troubleshooting
+
 
 ### Common Issues
 
