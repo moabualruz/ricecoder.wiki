@@ -1,25 +1,91 @@
 # RiceGrep
 
-AI-enhanced code search tool with full ripgrep compatibility and modern CLI architecture.
+RiceGrep is the modern evolution of an AI-enhanced ripgrep-style search engine. It combines deterministic search, natural-language understanding, and an observability-first production surface so teams can run it safely at scale.
 
-## Table of Contents
+## Overview
 
-- [Overview](#overview)
-- [Features](#features)
-- [Installation](#installation)
-- [Quick Start](#quick-start)
-- [Usage](#usage)
-- [Modern CLI Architecture](#modern-cli-architecture)
-- [AI Assistant Integration](#ai-assistant-integration)
-- [MCP Server](#mcp-server)
-- [Skill Definitions](#skill-definitions)
-- [Command Line Options](#command-line-options)
-- [Configuration](#configuration)
-- [Advanced Features](#advanced-features)
-- [AI Features](#ai-features)
-- [Performance](#performance)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
+- **Ripgrep-compatible fallbacks** keep scripts and automation functioning while the modern subcommand architecture drives new capabilities.
+- **AI-aware search** layers heuristic reranking, answer generation, and spelling correction on top of the deterministic core, ensuring consistent results with optional assistant assistance.
+- **Production observability & operations** expose `/metrics`, `/alerts`, `/health`, `/metrics/history`, `/admin/command`, and `/benchmarks/run`, all wired into the vector telemetry, alerting, admin, and benchmarking stacks implemented in the RiceGrep crate.
+
+## Key Capabilities
+
+| Area | Highlights |
+|------|------------|
+| Search | Regex/literal matching, context lines, file filtering, indexing, watch mode, safe replace, and progress indicators built on the `ricegrep search` and legacy ripgrep-compatible entry points (`projects/ricecoder/crates/ricegrep/src/search.rs`, `args.rs`, `replace.rs`). |
+| AI Features | Natural language queries, deterministic fallback, answer generation, spelling correction, and integration hooks for Claude Code, OpenCode, Codex, and Factory Droid (`projects/ricecoder/crates/ricegrep/src/ai.rs`, `language.rs`). |
+| Observability | Prometheus metrics, 90-day retention history, alert summaries with acknowledgements/resolutions, and Grafana dashboard templates (`projects/ricecoder/crates/ricegrep/src/vector/observability.rs`, `vector/alerting.rs`, `api/http.rs`). |
+| Administration | `/admin/command` covers reindexing, optimization, cache clearing, and config overrides plus telemetry capture through `AdminToolset` (`projects/ricecoder/crates/ricegrep/src/admin.rs`). |
+| Benchmarking | `BenchmarkHarness`, `BenchmarkCoordinator`, and `RegressionDetector` persist results, update baselines, and fire alerts; `run_performance_benchmarks.*` scripts and `ricegrep_bench` binary gate CI on Recall@K/MRR quality (`projects/ricecoder/crates/ricegrep/src/benchmarking.rs`, `performance.rs`). |
+
+## Installation
+
+1. Clone the workspace and build the binary:
+   ```bash
+   git clone https://github.com/moabualruz/ricecoder.git
+   cd ricecoder
+   cargo build --bin ricegrep
+   ```
+2. Optionally install integrations:
+   ```bash
+   ricegrep install claude-code
+   ricegrep install opencode
+   ricegrep install codex
+   ```
+
+## CLI Usage
+
+### Modern Subcommands
+```
+ricegrep search [OPTIONS] [PATTERN] [PATH]...
+ricegrep watch [OPTIONS] [PATH]...
+ricegrep install [OPTIONS] [PLUGIN]
+ricegrep uninstall [OPTIONS] [PLUGIN]
+ricegrep mcp [OPTIONS]
+ricegrep --help
+ricegrep --version
+```
+
+### Legacy ripgrep Mode
+```
+ricegrep [OPTIONS] <pattern> [path...]
+```
+Legacy compatibility preserves ripgrep CLI patterns while the modern subcommands expose the new functionality.
+
+### Observability & Ops Commands
+```
+curl http://localhost:3000/metrics
+curl http://localhost:3000/metrics/history?minutes=120
+curl http://localhost:3000/alerts
+curl -X POST http://localhost:3000/alerts/HighCpuUsage/ack -d '{"actor":"ops"}'
+curl -X POST http://localhost:3000/admin/command -d '{"action":"reindex","repository_path":"./repo"}'
+curl -X POST http://localhost:3000/benchmarks/run -d '{"run_suite":true}'
+```
+
+## Observability & Operations
+
+- `/metrics` refreshes `SystemResourceSampler`, updates `VectorMetrics`, and serves Prometheus text; `/metrics/history` returns aggregated buckets while `MetricsStorage` enforces the 90-day retention policy.
+- `/alerts`, `/alerts/{name}/ack`, `/alerts/{name}/resolve`, and `/health` surface `AlertSummary` metadata (state, severity, actor notes, resolutions) as implemented in `vector/alerting.rs`.
+- Grafana dashboard templates under `projects/ricecoder/crates/ricegrep/dashboards/` visualize the `ricegrep_vector_*` metrics emitted by the telemetry stack.
+- `/admin/command` routes admin actions through `AdminToolset`, hooking chunking/ingestion telemetry so reindex/optimize/clear cache/update config actions appear in the same observability pipeline.
+- `/benchmarks/run`, `BenchmarkCoordinator`, and `BenchmarkHarness` persist results, update baselines, and trigger regression alerts via `RegressionDetector` and `AlertManager`. Load testing writes `LoadTestRecord` artifacts for dashboards.
+
+## Configuration
+
+RiceGrep accepts command-line overrides, environment variables (`RICEGREP_*`), `.ricegrep.toml`, and built-in defaults. Configuration options include search behavior, AI toggles, threading, indexing, and output formatting.
+
+## Troubleshooting
+
+- Build indexes, limit threads, or restrict file sets when searches slow down.
+- Use `--no-ai` or `--no-rerank` for deterministic results when AI features misbehave.
+- Check `/metrics` and `/alerts` to understand resource usage and alert states.
+- Re-run `/admin/command` with `clear_cache` or `reindex` when ingest refresh is needed.
+
+## Contribution & Support
+
+- Refer to the local `LICENSE.md` and `CONTRIBUTING.md` for legal and contribution policies.
+- The RiceCoder issue tracker and community discussion channels host questions and requests about operations, monitoring, and benchmarking.
+- Trace the implemented milestones via `.kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/` for requirements, designs, and task status.
 
 ## Overview
 
