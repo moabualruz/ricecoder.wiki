@@ -780,11 +780,11 @@ Production Release v1.0.0: 📋 Planned (after Phase 8)
 
 If you want to help with Phase 2, check out:
 
-1. **Code Generation** - `.kiro/specs/ricecoder-generation/`
-2. **Multi-Agent** - `.kiro/specs/ricecoder-agents/`
-3. **Workflows** - `.kiro/specs/ricecoder-workflows/`
-4. **Sessions** - `.kiro/specs/ricecoder-sessions/`
-5. **Modes** - `.kiro/specs/ricecoder-modes/`
+1. **Code Generation** - `.ai/specs/ricecoder-generation/`
+2. **Multi-Agent** - `.ai/specs/ricecoder-agents/`
+3. **Workflows** - `.ai/specs/ricecoder-workflows/`
+4. **Sessions** - `.ai/specs/ricecoder-sessions/`
+5. **Modes** - `.ai/specs/ricecoder-modes/`
 
 Each spec includes:
 - Requirements with acceptance criteria

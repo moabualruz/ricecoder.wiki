@@ -244,8 +244,8 @@ docker run -v ~/.ricecoder:/home/ricecoder/.ricecoder ricecoder:latest
 # Project config (.agent/config.yaml)
 docker run -v $(pwd)/.agent:/workspace/.agent ricecoder:latest
 
-# Steering files (.kiro/steering/)
-docker run -v $(pwd)/.kiro:/workspace/.kiro ricecoder:latest
+# Steering files (.ai/steering/)
+docker run -v $(pwd)/.ai:/workspace/.ai ricecoder:latest
 ```
 
 ## Troubleshooting

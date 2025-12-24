@@ -466,8 +466,8 @@ This creates:
 **What gets created**:
 - Global config: `~/.ricecoder/config.yaml`
 - Project config: `.agent/config.yaml`
-- Steering files: `.kiro/steering/`
-- Hooks: `.kiro/hooks/`
+- Steering files: `.ai/steering/`
+- Hooks: `.ai/hooks/`
 
 ### 3. Configure Your AI Provider
 
@@ -668,7 +668,7 @@ permissions:
 
 ### Steering Files
 
-Located at `.kiro/steering/`:
+Located at `.ai/steering/`:
 
 ```yaml
 # Project-level rules and standards

@@ -188,7 +188,7 @@ git push origin feature/your-feature-name
 If you want to work on Phase 2 features, start here:
 
 1. **Pick a feature** from [Development Roadmap](./Development-Roadmap)
-2. **Read the spec** at `.kiro/specs/ricecoder-{feature}/`
+2. **Read the spec** at `.ai/specs/ricecoder-{feature}/`
 3. **Start with requirements** - understand what needs to be built
 4. **Review design** - understand how to build it
 5. **Follow tasks** - implement step by step
@@ -197,12 +197,12 @@ If you want to work on Phase 2 features, start here:
 
 ### Phase 2 Features
 
-- **Code Generation** - `.kiro/specs/ricecoder-generation/`
-- **Multi-Agent** - `.kiro/specs/ricecoder-agents/`
-- **Workflows** - `.kiro/specs/ricecoder-workflows/`
-- **Execution** - `.kiro/specs/ricecoder-execution/`
-- **Sessions** - `.kiro/specs/ricecoder-sessions/`
-- **Modes** - `.kiro/specs/ricecoder-modes/`
+- **Code Generation** - `.ai/specs/ricecoder-generation/`
+- **Multi-Agent** - `.ai/specs/ricecoder-agents/`
+- **Workflows** - `.ai/specs/ricecoder-workflows/`
+- **Execution** - `.ai/specs/ricecoder-execution/`
+- **Sessions** - `.ai/specs/ricecoder-sessions/`
+- **Modes** - `.ai/specs/ricecoder-modes/`
 
 ## Review Process
 

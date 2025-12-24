@@ -402,7 +402,7 @@ All Phase 1 features are documented:
 
 ## Archived Specs
 
-All Phase 1 feature specs have been archived to `.kiro/specs/ricecoder/done-specs/`:
+All Phase 1 feature specs have been archived to `.ai/specs/ricecoder/done-specs/`:
 
 - `ricecoder-storage/`
 - `ricecoder-cli/`

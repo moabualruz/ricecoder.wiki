@@ -77,7 +77,7 @@ Press `Ctrl+C` to cancel generation at any time. No files are written until vali
 A specification consists of three files:
 
 ```
-.kiro/specs/my-feature/
+.ai/specs/my-feature/
 ├── requirements.md    # What to build (user stories, acceptance criteria)
 ├── design.md          # How to build it (architecture, data models)
 └── tasks.md           # Implementation tasks (optional)
@@ -702,7 +702,7 @@ rice gen --spec my-feature --conflict-strategy merge
 
 ```bash
 # Check specification
-cat .kiro/specs/my-feature/requirements.md
+cat .ai/specs/my-feature/requirements.md
 
 # Adjust specification if needed
 # Try generation again
@@ -924,7 +924,7 @@ Update specifications as requirements change:
 
 ```bash
 # Edit specification
-vim .kiro/specs/my-feature/requirements.md
+vim .ai/specs/my-feature/requirements.md
 
 # Regenerate
 rice gen --spec my-feature
@@ -935,7 +935,7 @@ rice gen --spec my-feature
 Commit specifications and generated code:
 
 ```bash
-git add .kiro/specs/my-feature/
+git add .ai/specs/my-feature/
 git add src/
 git commit -m "Generate my-feature from spec"
 ```
@@ -957,7 +957,7 @@ Document how code was generated:
 # Generated Code
 
 This code was generated from specification:
-- Spec: `.kiro/specs/my-feature/`
+- Spec: `.ai/specs/my-feature/`
 - Generated: 2025-12-03
 - Provider: OpenAI GPT-4
 - Model: gpt-4

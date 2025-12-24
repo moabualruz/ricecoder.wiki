@@ -314,7 +314,7 @@
 
 - **File**: Home.md
   - **Text**: View Specs
-  - **URL**: https://github.com/moabualruz/ricecoder/tree/main/.kiro/specs
+  - **URL**: https://github.com/moabualruz/ricecoder/tree/main/.ai/specs
 
 - **File**: Home.md
   - **Text**: View Source Code

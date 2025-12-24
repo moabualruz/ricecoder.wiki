@@ -140,7 +140,7 @@ ricecoder/
 │   ├── Cargo.toml                   # Project manifest
 │   └── README.md                    # Project README
 ├── projects/ricecoder.wiki/         # Wiki documentation
-├── .kiro/specs/ricecoder/           # Feature specifications
+├── .ai/specs/ricecoder/           # Feature specifications
 │   ├── requirements.md              # Requirements
 │   ├── design.md                    # Design document
 │   ├── tasks.md                     # Implementation tasks
@@ -618,7 +618,7 @@ cargo bench --all -- --baseline main
 2. Implement feature logic
 3. Add tests
 4. Update documentation
-5. Create spec in `.kiro/specs/ricecoder/`
+5. Create spec in `.ai/specs/ricecoder/`
 
 ### Updating Dependencies
 

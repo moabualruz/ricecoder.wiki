@@ -417,7 +417,7 @@ All future features follow the RiceGrep development process: requirements → de
 
 - Refer to the local `LICENSE.md` and `CONTRIBUTING.md` for legal and contribution policies.
 - The RiceCoder issue tracker and community discussion channels host questions and requests about operations, monitoring, and benchmarking.
-- Trace the implemented milestones via `.kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/` for requirements, designs, and task status.
+- Trace the implemented milestones via `.ai/specs/ricecode-ricegrep-ultrafast-hybrid-search/` for requirements, designs, and task status.
 
 ## Overview
 
@@ -1058,7 +1058,7 @@ ricegrep --index-build remote_path/
 
 ## Observability & Operations
 
-RiceGrep embeds the observability requirements defined in `.kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/milestones/v1.2-operations-and-observability/` so production deployments surface metrics, alerts, and automations.
+RiceGrep embeds the observability requirements defined in `.ai/specs/ricecode-ricegrep-ultrafast-hybrid-search/milestones/v1.2-operations-and-observability/` so production deployments surface metrics, alerts, and automations.
 
 - **Metrics pipeline**: `/metrics` refreshes `SystemResourceSampler` and records standardized Prometheus families via `VectorMetrics` (see `projects/ricecoder/crates/ricegrep/src/vector/observability.rs`). Snapshots persist through `MetricsStorage` before `/metrics/history` returns aggregated buckets with 90-day retention and configurable bucket minutes.
 - **Alerting**: `/alerts`, `/alerts/{name}/ack`, `/alerts/{name}/resolve`, and `/health` call `AlertManager` (vector/alerting.rs) where `AlertRule` evaluations rely on `VectorTelemetrySnapshot`. Alerts carry severity, actor notes, and trigger `Notifier`/`RemediationHandler` flows for critical/warning events.

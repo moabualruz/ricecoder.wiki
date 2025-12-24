@@ -18,7 +18,7 @@ A formal document defining what to build (requirements), how to build it (design
 A methodology where development is guided by formal specifications. Phases: Discovery → Requirements → Design → Tasks → Execution.
 
 ### Steering
-Project-level rules and standards (YAML or Markdown) that guide AI behavior and enforce consistency. Located in `.kiro/steering/`.
+Project-level rules and standards (YAML or Markdown) that guide AI behavior and enforce consistency. Located in `.ai/steering/`.
 
 ### Mode
 A configuration profile that customizes agent behavior, tools, and prompts for specific use cases (Code, Ask, Vibe, Think More).

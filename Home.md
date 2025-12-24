@@ -162,7 +162,7 @@ All 7 phases complete! Phase 1-7 features are implemented and tested. Phase 7 (A
 
 ## Quick Links
 
-- [View Specs](https://github.com/moabualruz/ricecoder/tree/main/.kiro/specs)
+- [View Specs](https://github.com/moabualruz/ricecoder/tree/main/.ai/specs)
 - [View Source Code](https://github.com/moabualruz/ricecoder/tree/main/projects/ricecoder)
 - [View Tests](https://github.com/moabualruz/ricecoder/tree/main/projects/ricecoder/tests)
 

@@ -43,12 +43,12 @@ This page documents the production-grade operations surface that RiceGrep delive
 
 ## Testing Observability & Operations
 
-- `cargo test -p ricegrep vector::observability vector::alerting` ensures telemetry/alerting metrics are registered and increments counters/histograms as expected (per the context notes in `.kiro/specs/.../context/implementation-1.md` and `implementation-2.md`).
+- `cargo test -p ricegrep vector::observability vector::alerting` ensures telemetry/alerting metrics are registered and increments counters/histograms as expected (per the context notes in `.ai/specs/.../context/implementation-1.md` and `implementation-2.md`).
 - `cargo test -p ricegrep performance` covers statistical detectors and load-test instrumentation.
 - Operator-run smoke tests (curling `/metrics`, `/alerts`, `/admin/command`) verify that the API gateway wiring remains alive.
 
 ## References
 
-- `.kiro/specs/ricecode-ricegrep-ultrafast-hybrid-search/milestones/v1.2-operations-and-observability/` for requirements, design, and rollup details.
+- `.ai/specs/ricecode-ricegrep-ultrafast-hybrid-search/milestones/v1.2-operations-and-observability/` for requirements, design, and rollup details.
 - `projects/ricecoder/crates/ricegrep/src/api/http.rs`, `vector/observability.rs`, `vector/alerting.rs`, `admin.rs`, `benchmarking.rs`, and `performance.rs` for the implementation.
 - Wiki pages `RiceGrep.md` and this page for user-facing guidance.
